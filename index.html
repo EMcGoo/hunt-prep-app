@@ -635,7 +635,7 @@ html, body {
   color: #686850;
   font-size: 13px;
   font-weight: 600;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-body);
   padding: 8px 4px;
   cursor: pointer;
   transition: all 0.15s;
@@ -669,7 +669,7 @@ html, body {
   color: #c8c8a0;
   font-size: 15px;
   font-weight: 600;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-body);
   padding: 6px 10px;
   width: 80px;
   text-align: right;
@@ -687,7 +687,7 @@ html, body {
   gap: 10px;
 }
 .outlog-derived-label { font-size: 12px; color: #688050; flex: 1; }
-.outlog-derived-val { font-size: 20px; font-weight: 700; color: #90d060; font-family: 'Space Grotesk', sans-serif; }
+.outlog-derived-val { font-size: 20px; font-weight: 700; color: #90d060; font-family: var(--font-body); }
 .outlog-derived-unit { font-size: 11px; color: #688050; }
 .outlog-save-btn {
   width: 100%;
@@ -697,7 +697,7 @@ html, body {
   color: #90d060;
   font-size: 15px;
   font-weight: 700;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-body);
   padding: 13px;
   cursor: pointer;
   margin-bottom: 16px;
@@ -848,7 +848,7 @@ html, body {
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-body);
 }
 .rest-btn:active { background: #3a3a20; }
 .rest-timer-display {
@@ -912,7 +912,7 @@ html, body {
   border-radius: 8px;
   color: #888870;
   font-size: 13px;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-body);
   padding: 9px 4px;
   cursor: pointer;
   text-align: center;
@@ -959,7 +959,7 @@ html, body {
   font-size: 17px;
   padding: 6px 12px;
   cursor: pointer;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-body);
   line-height: 1;
 }
 .log-stepper button:active { background: #2a2a18; }
@@ -969,7 +969,7 @@ html, body {
   color: #c8c8a0;
   font-size: 14px;
   font-weight: 600;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-body);
 }
 
 /* Archery tally */
@@ -990,8 +990,8 @@ html, body {
 }
 .tally-box-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: #686850; }
 .tally-box-row { display: flex; align-items: center; gap: 8px; }
-.tally-val { font-size: 22px; font-weight: 700; color: #c8c8a0; min-width: 36px; text-align: center; font-family: 'Space Grotesk', sans-serif; }
-.tally-btn { background: #2a2a18; border: none; border-radius: 6px; color: #c8c8a0; font-size: 18px; padding: 4px 10px; cursor: pointer; font-family: 'Space Grotesk', sans-serif; }
+.tally-val { font-size: 22px; font-weight: 700; color: #c8c8a0; min-width: 36px; text-align: center; font-family: var(--font-body); }
+.tally-btn { background: #2a2a18; border: none; border-radius: 6px; color: #c8c8a0; font-size: 18px; padding: 4px 10px; cursor: pointer; font-family: var(--font-body); }
 .tally-accuracy {
   margin-top: 4px;
   font-size: 11px;
@@ -1010,7 +1010,7 @@ html, body {
   border-radius: 0 0 12px 12px;
   color: #c8c8a0;
   font-size: 13px;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-body);
   padding: 10px 14px;
   resize: none;
   box-sizing: border-box;
@@ -1105,6 +1105,9 @@ html, body {
   margin-top: 6px;
   font-weight: 600;
 }
+.hero-date { display: inline-block; position: relative; cursor: pointer; }
+.hero-date-edit { text-decoration: underline; color: #6a8a5a; }
+#hunt-date-input { position: absolute; inset: 0; opacity: 0; width: 100%; cursor: pointer; }
 .hero-progress-track {
   height: 4px;
   background: #1e2e18;
@@ -1190,7 +1193,7 @@ html, body {
 <div id="splash" class="screen active">
   <div class="splash-icon">🦌</div>
   <div class="splash-logo">ELK<br>CAMP</div>
-  <div class="splash-sub">Hunt Prep · Missoula</div>
+  <div class="splash-sub">Elk Hunt Prep</div>
   <button class="splash-btn" onclick="enterApp()">Let's Go</button>
 </div>
 
@@ -1223,13 +1226,13 @@ html, body {
         <div class="hero-countdown">
           <div class="hero-days-num" id="days-left">--</div>
           <div class="hero-days-label">days to opening day</div>
-          <div class="hero-date">Sep 15 · Elk Archery</div>
+          <label class="hero-date" for="hunt-date-input">Opening day <span id="hero-date-text">Sep 15</span> · <span class="hero-date-edit">change</span><input type="date" id="hunt-date-input" onchange="setHuntDate(this.value)"></label>
           <div class="hero-progress-track">
             <div class="hero-progress-fill" id="hero-progress-fill"></div>
           </div>
           <div class="hero-meta">
             <span>Wk <span id="current-week">1</span> of 21</span>
-            <span id="weeks-left">--</span> wks remaining
+            <span><span id="weeks-left">--</span> wks remaining</span>
           </div>
         </div>
       </div>
@@ -1826,7 +1829,7 @@ const WORKOUTS = {
     id: 'bagday',
     name: 'Whole Bag Day',
     icon: '💀',
-    meta: '40 min · 160 lb Rogue bag only — nothing else',
+    meta: '40 min · Heavy sandbag only — nothing else',
     tag: 'Savage',
     tagColor: 'badge-finisher',
     libTag: 'eq-sb',
@@ -1898,10 +1901,10 @@ const WORKOUTS = {
       {
         label: 'Ruck Load', badge: 'badge-a', title: 'Progressive Pack Weight', time: 'By phase',
         exercises: [
-          { name: 'Phase 1 (Weeks 1–6)', detail: 'Weeks 1–2: 25 lb, 60–75 min. Weeks 3–4: 25–30 lb, 75–90 min. Week 5: 30 lb, 2 hrs. Week 6 deload: no pack, easy hike 60 min.', equip: 'Pack', eqClass: 'eq-bw' },
-          { name: 'Phase 2 (Weeks 7–13)', detail: 'Weeks 7–8: 35–40 lb, 2–3 hrs. Weeks 9–10: 40–45 lb, 3 hrs with vertical gain. Weeks 11–12: 50 lb, 3–4 hrs with loaded descents. Week 13 deload: light pack, 60 min.', equip: 'Pack', eqClass: 'eq-bw', note: 'Start including downhill — this is where hunters get hurt' },
-          { name: 'Phase 3 (Weeks 14–18)', detail: 'Weeks 14–16: 50 lb, 4–5 hrs with vertical. Weeks 17–18: 50 lb, back-to-back weekend days to simulate multi-day hunt demands.', equip: 'Pack', eqClass: 'eq-bw' },
-          { name: 'Phase 4 Taper (Weeks 19–21)', detail: 'Week 19: 40 lb, 2 hrs. Week 20: 35 lb, 90 min. Week 21 hunt week: easy walk only, no heavy pack.', equip: 'Pack', eqClass: 'eq-bw' },
+          { name: 'Phase 1 Base (Weeks 1–6)', detail: 'Weeks 1–2: 25 lb, 60–75 min. Weeks 3–4: 25–30 lb, 75–90 min. Week 5: 30–35 lb, 2 hrs. Week 6 deload: light pack, easy 60 min.', equip: 'Pack', eqClass: 'eq-bw' },
+          { name: 'Phase 2 Build (Weeks 7–12)', detail: 'Weeks 7–9: 35–45 lb, 2–3 hrs with vertical gain. Weeks 10–11: 45–50 lb, 3–4 hrs with loaded descents. Week 12 deload: light pack, 60 min.', equip: 'Pack', eqClass: 'eq-bw', note: 'Start including downhill — this is where hunters get hurt' },
+          { name: 'Phase 3 Hunt Specific (Weeks 13–17)', detail: 'Weeks 13–14: 50 lb, 4–5 hrs with vertical. Weeks 15–16: 50 lb, back-to-back weekend days to simulate multi-day hunt demands. Week 17: partial deload.', equip: 'Pack', eqClass: 'eq-bw' },
+          { name: 'Phase 4 Taper (Weeks 18–21)', detail: 'Week 18: 40 lb, 2 hrs. Week 19: 35 lb, 90 min. Week 20: 30 lb, 60 min easy. Week 21 hunt week: easy walk only, no heavy pack.', equip: 'Pack', eqClass: 'eq-bw' },
         ]
       },
       {
@@ -2031,7 +2034,7 @@ const WORKOUTS = {
         label: 'Setup', badge: 'badge-warmup', title: 'Long Run Logistics', time: 'Pre-run',
         exercises: [
           { name: 'Water and Fuel', detail: 'Anything over 60 min needs water. Carry a bottle or hydration pack. Over 75 min, bring a gel or food. Bonking on a long run is miserable and unnecessary.', equip: 'Bodyweight', eqClass: 'eq-bw' },
-          { name: 'Pick Your Route', detail: 'Trail preferred. Elevation gain is a bonus — this builds the same cardiovascular system as rucking. Missoula has no shortage of options. Pick something interesting so you actually do it.', equip: 'Bodyweight', eqClass: 'eq-bw' },
+          { name: 'Pick Your Route', detail: 'Trail preferred. Elevation gain is a bonus — this builds the same cardiovascular system as rucking. Pick something interesting so you actually do it.', equip: 'Bodyweight', eqClass: 'eq-bw' },
         ]
       },
       {
@@ -2324,7 +2327,7 @@ const WORKOUTS = {
     id: 'stepups',
     name: 'Loaded Step-Ups',
     icon: '🪜',
-    meta: '20–60 min · MTI #1 hunt exercise · Pack + box height',
+    meta: '20–60 min · Top hunt-specific exercise · Pack + box height',
     tag: 'Hunt Specific',
     tagColor: 'badge-d',
     libTag: 'eq-kb',
@@ -2333,14 +2336,14 @@ const WORKOUTS = {
         label: 'Setup', badge: 'badge-warmup', title: 'Box + Load Selection', time: '3 min',
         exercises: [
           { name: 'Box Height by Phase', detail: 'Phase 1 (Wks 1–6): 12-inch box. Phase 2 (Wks 7–12): 16-inch box. Phase 3+ (Wks 13–21): 18–20-inch box. A 20-inch box is roughly the step height on technical mountain terrain. Do not jump to the highest box before your knees are ready.', equip: 'Box / Step', eqClass: 'eq-bw' },
-          { name: 'Pack Load by Phase', detail: 'Phase 1: 15–25 lb. Phase 2: 25–40 lb. Phase 3: 40–50 lb. Peak: simulate packout at 60–80 lb for short durations (15–20 min). Use your actual hunting pack and boots from day one — your feet need the same adaptation as the rest of you.', equip: 'Backpack', eqClass: 'eq-kb', note: 'MTI: this single exercise more than doubles load-carriage performance gains' },
+          { name: 'Pack Load by Phase', detail: 'Phase 1: 15–25 lb. Phase 2: 25–40 lb. Phase 3: 40–50 lb. Peak: simulate packout at 60–80 lb for short durations (15–20 min). Use your actual hunting pack and boots from day one — your feet need the same adaptation as the rest of you.', equip: 'Backpack', eqClass: 'eq-kb' },
           { name: 'Alternating Lead Foot', detail: 'Every step up, alternate which foot leads. Left, right, left, right. This is not optional — single-leg dominance under load causes asymmetric knee and hip stress. Alternate from the first rep.', equip: 'Bodyweight', eqClass: 'eq-bw' },
         ]
       },
       {
         label: 'Main Block', badge: 'badge-a', title: 'Continuous Step-Ups — Threshold Effort', time: '20–60 min',
         exercises: [
-          { name: 'Continuous Alternating Step-Ups', detail: 'Phase 1: 20 min continuous. Phase 2: 30–40 min continuous. Phase 3: 45–60 min continuous. Pace is determined by nasal breathing — if you break nasal breathing, slow down or reduce box height. This is cardiovascular and muscular training simultaneously. Rob Shaul (MTI): "If you only have 20 minutes, throw on a 40 lb pack and do threshold step-ups. That is the best thing you can do for elk hunting."', equip: 'Backpack + Box', eqClass: 'eq-kb', note: 'Nasal breathing required · Alternate feet every rep' },
+          { name: 'Continuous Alternating Step-Ups', detail: 'Phase 1: 20 min continuous. Phase 2: 30–40 min continuous. Phase 3: 45–60 min continuous. Pace is determined by nasal breathing — if you break nasal breathing, slow down or reduce box height. This is cardiovascular and muscular training simultaneously. If you only have 20 minutes, a loaded pack and threshold step-ups are one of the most hunt-specific sessions you can do.', equip: 'Backpack + Box', eqClass: 'eq-kb', note: 'Nasal breathing required · Alternate feet every rep' },
           { name: 'Heart Rate Target', detail: 'Zone 2–3 boundary: you can speak in short sentences but not hold a long conversation. On longer sessions (45+ min) you should feel it in your quads and glutes, not just your lungs. If your lungs are the limiter, slow down. If your legs are the limiter, good — that is the point.', equip: 'Bodyweight', eqClass: 'eq-bw' },
         ]
       },
@@ -2365,7 +2368,7 @@ const WORKOUTS = {
     id: 'legblaster',
     name: 'Leg Blaster / Eccentric',
     icon: '💥',
-    meta: '30 min · Downhill strength · Eccentric quad + MTI complex',
+    meta: '30 min · Downhill strength · Eccentric quad complex',
     tag: 'Strength',
     tagColor: 'badge-b',
     libTag: 'eq-bw',
@@ -2373,7 +2376,7 @@ const WORKOUTS = {
       {
         label: 'Why This Exists', badge: 'badge-warmup', title: 'The Descent Problem', time: '0 min',
         exercises: [
-          { name: 'MTI Warning — Do Not Skip', detail: 'Rob Shaul (MTI): "Without dedicated eccentric leg work, you will be crippled with soreness after the first big downhill." Descending under a 50 lb pack — whether on a ruck training day or packing out a bull — is the single highest-injury-risk movement in this program. This session is your insurance.', equip: 'Bodyweight', eqClass: 'eq-bw', note: 'MTI: eccentric leg work is non-negotiable for backcountry hunting prep' },
+          { name: 'Do Not Skip This Session', detail: 'Without dedicated eccentric leg work, the first big downhill under a pack can leave you badly sore for days. Descending under a 50 lb pack — whether on a ruck training day or packing out a bull — is the single highest-injury-risk movement in this program. This session is your insurance.', equip: 'Bodyweight', eqClass: 'eq-bw', note: 'Eccentric leg work is non-negotiable for backcountry hunting prep' },
         ]
       },
       {
@@ -2385,7 +2388,7 @@ const WORKOUTS = {
         ]
       },
       {
-        label: 'Block A', badge: 'badge-a', title: 'MTI Leg Blaster Complex', time: '15 min · 3–5 rounds',
+        label: 'Block A', badge: 'badge-a', title: 'Leg Blaster Complex', time: '15 min · 3–5 rounds',
         exercises: [
           { name: 'A1 — DB Lunge × 12 each leg', detail: '12 each side — DBs at sides, upright torso, full knee bend. Slow 3-count descent. The lunge is the foundational eccentric movement of this complex.', equip: 'Dumbbells', eqClass: 'eq-kb', note: 'Use same DBs throughout the complex — no rest between movements' },
           { name: 'A2 — Jump Squat × 10', detail: '10 reps — bodyweight, full squat down, explosive jump, soft landing. Land through toe-ball-heel. This is the plyometric/power component. Your quads will be burning from the lunges.', equip: 'Bodyweight', eqClass: 'eq-bw', note: 'Straight into A3' },
@@ -2457,8 +2460,7 @@ const WORKOUTS = {
 // 21-WEEK SCHEDULE DATA
 const SCHEDULE = [
   // ── PHASE 1: BASE (Weeks 1–6) ─────────────────────────────────────────────
-  // MTI objective: build aerobic base, introduce step-up pattern, balance habit
-  // Step-ups start week 1 at low load — MTI's #1 hunt-specific exercise
+  // Objective: build aerobic base, introduce step-up pattern, balance habit
   { week: 1, phase: 'Base', label: 'Establish the pattern — step-ups begin', note: '25 lb pack · 12″ box',
     days: ['fullbody','easyrun','stepups','upper','zone2','balance','rest'] },
   { week: 2, phase: 'Base', label: 'Add legblaster — downhill prep starts now', note: '25 lb pack',
@@ -2473,7 +2475,7 @@ const SCHEDULE = [
     days: ['upper','easyrun','balance','rest','archery','zone2','rest'] },
 
   // ── PHASE 2: BUILD (Weeks 7–12) ───────────────────────────────────────────
-  // MTI objective: increase step-up load, add intervals + hill sprints, archery 2×/week
+  // Objective: increase step-up load, add intervals + hill sprints, archery 2×/week
   { week: 7, phase: 'Build', label: 'Reload — heavier pack, interval run begins', note: '35–40 lb pack',
     days: ['fullbody','intervalrun','stepups','legblaster','archery','zone2','balance'] },
   { week: 8, phase: 'Build', label: 'Step-up duration climbs + archery under fatigue', note: '40 lb pack',
@@ -2488,7 +2490,7 @@ const SCHEDULE = [
     days: ['upper','easyrun','balance','rest','archery','zone2','rest'] },
 
   // ── PHASE 3: HUNT SPECIFIC (Weeks 13–17) ──────────────────────────────────
-  // MTI objective: long rucks, mini-events (ruck+shoot same day), step-ups maintained
+  // Objective: long rucks, mini-events (ruck+shoot same day), step-ups maintained
   { week: 13, phase: 'Hunt Specific', label: 'Long run + step-up combo week begins', note: '50 lb pack',
     days: ['fullbody','longrun','stepups','upper','archery','zone2','balance'] },
   { week: 14, phase: 'Hunt Specific', label: 'Mini-event Saturday: ruck then shoot', note: '50 lb · 4–5 hrs',
@@ -2501,7 +2503,7 @@ const SCHEDULE = [
     days: ['upper','easyrun','balance','rest','archery','zone2','rest'] },
 
   // ── PHASE 4: TAPER (Weeks 18–21) ──────────────────────────────────────────
-  // MTI objective: convert fitness to freshness — no new stimulus, keep archery sharp
+  // Objective: convert fitness to freshness — no new stimulus, keep archery sharp
   { week: 18, phase: 'Taper', label: 'Taper starts — volume drops 30%, intensity held', note: '40 lb pack',
     days: ['fullbody','easyrun','stepups','rest','archery','zone2','mobility'] },
   { week: 19, phase: 'Taper', label: 'Deep taper — legs feel alive and ready', note: '35 lb · 90 min',
@@ -2517,7 +2519,7 @@ const RUCK_DATA = [
   { weeks: 'Weeks 3–4', spec: '25–30 lb · 75–90 min', detail: 'Add 5 lb and 15 minutes. Find uneven terrain. Your first archery sessions are also this week — the combination of ruck load and shoulder work is intentional.' },
   { weeks: 'Week 5', spec: '30 lb · 2 hours', detail: 'First long ruck. If you feel strong in the last 30 minutes, the weight is right. If you are struggling at 60 minutes, it is too heavy.' },
   { weeks: 'Week 6 (Deload)', spec: 'Light pack · easy 60 min', detail: 'Deload week — easy hike only, no max effort. Let the body absorb 5 weeks of adaptation. This rest is why week 7 will feel surprisingly strong.' },
-  { weeks: 'Weeks 7–9', spec: '35–45 lb · 2–3 hrs', detail: 'Build phase. Significant jump in duration. This is where aerobic base builds in earnest. Add intentional vertical — Missoula has no shortage of hills. Slow down before losing nasal breathing.' },
+  { weeks: 'Weeks 7–9', spec: '35–45 lb · 2–3 hrs', detail: 'Build phase. Significant jump in duration. This is where aerobic base builds in earnest. Add intentional vertical — find the steepest hills near you. Slow down before losing nasal breathing.' },
   { weeks: 'Weeks 10–11', spec: '45–50 lb · 3–4 hrs with descents', detail: 'Critical phase: loaded descents start now. Downhill under 50 lbs is where hunters blow up their knees. Legblaster sessions are running parallel — the eccentric quad work here is specifically designed for this.' },
   { weeks: 'Week 12 (Deload)', spec: 'Light pack · easy 60 min', detail: 'Second deload before the hardest phase. Do not skip this. Recovery is not weakness — it is when adaptation actually happens.' },
   { weeks: 'Weeks 13–14', spec: '50 lb · 4–5 hrs with vertical', detail: 'Hunt Specific phase. Long rucks are the most specific hunt prep you can do. Week 14 Saturday is a mini-event: ruck, then shoot your bow. This simulates the actual hunt scenario.' },
@@ -2537,8 +2539,46 @@ let state = {
   sessionNotes: {}, // key: contextKey, value: note string
   sessionLogs: {},  // key: contextKey, value: { readiness, rir, rpe, arrows, hits, note, ts }
   outLogs: [],      // array of { type:'ruck'|'run', date, packLb, distMi, elevFt, durMin, rpe }
-  startDate: null,
+  completedAt: {},  // key -> local date (YYYY-MM-DD) the session was marked done
+  huntDate: null,   // YYYY-MM-DD opening day
+  startDate: null,  // kept for older saves; no longer drives the current week
 };
+
+// Local-time date helpers (toISOString() is UTC and flips the day in the evening)
+function isoDate(d) {
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+function parseISODate(s) {
+  const [y, m, d] = s.split('-').map(Number);
+  return new Date(y, m - 1, d);
+}
+function todayISO() { return isoDate(new Date()); }
+function weekStartISO(d = new Date()) {
+  const x = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  const dow = (x.getDay() + 6) % 7; // Monday = 0
+  x.setDate(x.getDate() - dow);
+  return isoDate(x);
+}
+function defaultHuntDate() {
+  const now = new Date();
+  let d = new Date(now.getFullYear(), 8, 15);
+  if (now > d) d = new Date(now.getFullYear() + 1, 8, 15);
+  return isoDate(d);
+}
+function escapeHTML(str) {
+  return String(str == null ? '' : str)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+function markDone(key, value) {
+  state.completedDays[key] = value;
+  if (!state.completedAt) state.completedAt = {};
+  state.completedAt[key] = todayISO();
+}
+function unmarkDone(key) {
+  delete state.completedDays[key];
+  if (state.completedAt) delete state.completedAt[key];
+}
 
 function loadState() {
   try {
@@ -2547,10 +2587,10 @@ function loadState() {
       const parsed = JSON.parse(saved);
       state = { ...state, ...parsed };
     }
-    if (!state.startDate) {
-      state.startDate = new Date().toISOString().split('T')[0];
-      saveState();
-    }
+    if (!state.completedAt) state.completedAt = {};
+    if (!state.huntDate) state.huntDate = defaultHuntDate();
+    if (!state.startDate) state.startDate = todayISO();
+    saveState();
   } catch(e) {}
 }
 
@@ -2561,20 +2601,29 @@ function saveState() {
 // ═══════════════════════════════════════════════
 // COMPUTED
 // ═══════════════════════════════════════════════
-function getCurrentWeek() {
-  const start = new Date(state.startDate);
-  const now = new Date();
-  const diff = Math.floor((now - start) / (7 * 24 * 60 * 60 * 1000));
-  return Math.min(Math.max(diff + 1, 1), 21);
+function getHuntDate() {
+  return parseISODate(state.huntDate || defaultHuntDate());
 }
 
 function getDaysToHunt() {
-  // 3rd week of September = ~Sep 15 of next/this year
   const now = new Date();
-  let huntYear = now.getFullYear();
-  let huntDate = new Date(huntYear, 8, 15); // Sep 15
-  if (now > huntDate) huntDate = new Date(huntYear + 1, 8, 15);
-  return Math.max(0, Math.ceil((huntDate - now) / (24 * 60 * 60 * 1000)));
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  return Math.max(0, Math.round((getHuntDate() - today) / (24 * 60 * 60 * 1000)));
+}
+
+// The 21-week plan is counted backward from opening day: week 21 is hunt week.
+function getCurrentWeek() {
+  const weeksOut = Math.ceil(getDaysToHunt() / 7);
+  return Math.min(Math.max(21 - weeksOut + 1, 1), 21);
+}
+
+function setHuntDate(value) {
+  if (!value) return;
+  state.huntDate = value;
+  saveState();
+  renderCountdown();
+  renderGuidedWeeks();
+  if (currentTab === 'stats') renderStats();
 }
 
 function getCompletedCount() {
@@ -2584,11 +2633,13 @@ function getCompletedCount() {
 function getStreak() {
   // Count consecutive weeks with at least 4/non-rest days completed
   let streak = 0;
-  for (let i = SCHEDULE.length - 1; i >= 0; i--) {
+  const cw = getCurrentWeek();
+  for (let i = cw - 1; i >= 0; i--) {
     const week = SCHEDULE[i];
     const nonRest = week.days.filter(d => d !== 'rest');
     const done = nonRest.filter((_, j) => state.completedDays[`w${week.week}-${DAY_KEYS[j]}`]).length;
     if (done >= Math.min(4, nonRest.length)) streak++;
+    else if (i === cw - 1) continue; // current week still in progress
     else break;
   }
   return streak;
@@ -2598,7 +2649,7 @@ function getWeeklyStats() {
   const currentWeek = getCurrentWeek();
   const week = SCHEDULE[currentWeek - 1];
   if (!week) return { gym: 0, runs: 0, walks: 0, total: 0, gymTotal: 0, runTotal: 0, walkTotal: 0 };
-  const gymTypes = ['fullbody','upper','legs','core','push','pull','bagday','archery','sprintday','conditioning','gripcarry','intervalrun','hillsprints','temporun'];
+  const gymTypes = ['fullbody','upper','legs','core','push','pull','bagday','archery','conditioning','gripcarry','stepups','legblaster','balance'];
   const runTypes = ['easyrun','temporun','intervalrun','longrun','hillsprints','sprintday'];
   const walkTypes = ['walk','zone2','activerecovery','mobility'];
   let gym = 0, runs = 0, walks = 0, gymTotal = 0, runTotal = 0, walkTotal = 0;
@@ -2657,6 +2708,10 @@ function renderCountdown() {
   if (daysEl) daysEl.textContent = days;
   if (weeksEl) weeksEl.textContent = weeks;
   if (cwEl) cwEl.textContent = currentWeek;
+  const hdt = document.getElementById('hero-date-text');
+  if (hdt) hdt.textContent = getHuntDate().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  const hdi = document.getElementById('hunt-date-input');
+  if (hdi) hdi.value = state.huntDate || defaultHuntDate();
 
   // Progress bar: weeks completed out of 21
   const fill = document.getElementById('hero-progress-fill');
@@ -2730,7 +2785,7 @@ function renderFreestyle() {
   const lib = document.getElementById('free-library');
 
   grid.innerHTML = DAY_KEYS.map((day, i) => {
-    const key = `free-${day}`;
+    const key = `free-${weekStartISO()}-${day}`;
     const done = state.completedDays[key];
     const dayData = done ? (WORKOUTS[done] || null) : null;
     return `<div class="fs-day ${done ? 'done' : ''}" onclick="openFreeDay('${day}')">
@@ -2914,27 +2969,27 @@ function renderStats() {
       <div class="stat-label">Days to Hunt</div>
     </div>
     <div class="stat-card">
-      <div class="stat-num">${Math.round((currentWeek / 21) * 100)}%</div>
+      <div class="stat-num">${Math.round(((currentWeek - 1) / 21) * 100)}%</div>
       <div class="stat-label">Program Done</div>
     </div>
   `;
 
   document.getElementById('phase-breakdown').innerHTML = `
     <div class="phase-card-stat" style="border-color:rgba(74,124,63,0.4)">
-      <h3>Phase 1 · Base Build · Weeks 1–6</h3>
-      <p>Establish the pattern. 3 sessions per week, daily walks, 2 Zone 2 hikes. Ruck builds from 25 to 35 lb. Deload at week 6.</p>
+      <h3>Phase 1 · Base · Weeks 1–6</h3>
+      <p>Establish the pattern. Step-ups, balance and leg blasters start early. Ruck builds from 25 to 35 lb. Archery enters in week 3. Deload in week 6.</p>
     </div>
     <div class="phase-card-stat" style="border-color:rgba(200,168,75,0.4)">
-      <h3>Phase 2 · Strength Build · Weeks 7–13</h3>
-      <p>Full load. Ruck climbs from 35 to 50 lb. Add vertical gain and loaded descents in weeks 11–12. Bag day introduced. Deload at week 13.</p>
+      <h3>Phase 2 · Build · Weeks 7–12</h3>
+      <p>Heavier pack (35 to 50 lb), intervals, hill sprints and bag day. Loaded descents start in weeks 10–11. Deload in week 12.</p>
     </div>
     <div class="phase-card-stat" style="border-color:rgba(139,32,32,0.4)">
-      <h3>Phase 3 · Hunt Specific · Weeks 14–18</h3>
-      <p>Ruck is the priority. 4–5 hour rucks with elevation. Back-to-back weekend rucks in weeks 17–18 to simulate multi-day hunt demands.</p>
+      <h3>Phase 3 · Hunt Specific · Weeks 13–17</h3>
+      <p>Long rucks at 50 lb with vertical, a ruck-then-shoot mini-event in week 14, back-to-back rucks in week 16. Partial deload in week 17.</p>
     </div>
     <div class="phase-card-stat" style="border-color:rgba(212,98,42,0.4)">
-      <h3>Phase 4 · Taper · Weeks 19–21</h3>
-      <p>Volume drops 30–60%. Keep intensity sharp. Arrive in September feeling like a coiled spring, not accumulated fatigue.</p>
+      <h3>Phase 4 · Taper · Weeks 18–21</h3>
+      <p>Volume drops, intensity stays sharp, archery stays daily. Arrive at opening day fresh, not carrying fatigue.</p>
     </div>
   `;
 
@@ -2944,8 +2999,8 @@ function renderStats() {
   for (let i = 20; i >= 0; i--) {
     const d = new Date(today);
     d.setDate(d.getDate() - i);
-    const key = `daily-${d.toISOString().split('T')[0]}`;
-    const done = state.completedDays[key];
+    const ds = isoDate(d);
+    const done = state.completedDays[`daily-${ds}`] || Object.values(state.completedAt || {}).includes(ds);
     const isToday = i === 0;
     streakHtml += `<div class="streak-dot ${done ? 'done' : isToday ? 'today' : ''}" title="${d.toDateString()}"></div>`;
   }
@@ -2963,7 +3018,8 @@ function openWorkout(workoutId, context) {
   const w = WORKOUTS[workoutId];
   if (!w) return;
   currentWorkoutId = workoutId;
-  currentWorkoutContext = context || null;
+  currentWorkoutContext = context || `daily-${todayISO()}`;
+  context = currentWorkoutContext;
 
   document.getElementById('workout-screen-title').textContent = w.name;
 
@@ -3077,7 +3133,7 @@ function openWorkout(workoutId, context) {
       <div class="session-notes-bar">
         <textarea class="session-notes-input" id="session-notes-input"
           placeholder="Notes — weight used, conditions, how it felt..."
-          rows="2">${savedNote}</textarea>
+          rows="2">${escapeHTML(savedNote)}</textarea>
       </div>
     </div>
     <div class="rest-timer-bar" id="rest-timer-bar">
@@ -3148,13 +3204,13 @@ function closeWorkout() {
 function toggleWorkoutDone() {
   if (!currentWorkoutId) return;
 
-  const key = currentWorkoutContext || `daily-${new Date().toISOString().split('T')[0]}`;
+  const key = currentWorkoutContext || `daily-${todayISO()}`;
   const isDone = state.completedDays[key] === currentWorkoutId;
 
   if (isDone) {
-    delete state.completedDays[key];
+    unmarkDone(key);
   } else {
-    state.completedDays[key] = currentWorkoutId;
+    markDone(key, currentWorkoutId);
   }
   saveState();
 
@@ -3352,10 +3408,10 @@ function renderSessionHistory() {
     if (log.arrows > 0) meta += (meta ? ' · ' : '') + `${log.hits}/${log.arrows} hits`;
     else if (log.rir !== undefined && ['fullbody','upper','legs','push','pull','core','bagday','stepups','legblaster','gripcarry'].includes(log.workoutId)) meta += (meta ? ' · ' : '') + `RIR ${log.rir}`;
     else if (log.rpe !== undefined && log.rpe !== 5) meta += (meta ? ' · ' : '') + `RPE ${log.rpe}`;
-    if (log.note) meta += (meta ? ' · ' : '') + log.note.slice(0, 30) + (log.note.length > 30 ? '…' : '');
+    if (log.note) meta += (meta ? ' · ' : '') + escapeHTML(log.note.slice(0, 30)) + (log.note.length > 30 ? '…' : '');
 
     const rClass = log.readiness > 0 ? READINESS_COLORS[log.readiness] : '';
-    return `<div class="log-history-item" onclick="openWorkout('${log.workoutId}')">
+    return `<div class="log-history-item" onclick="openWorkout('${log.workoutId}', '${key}')">
       <div class="log-history-icon">${w.icon}</div>
       <div class="log-history-info">
         <div class="log-history-name">${w.name}</div>
@@ -3413,9 +3469,9 @@ function handleDayTap(weekNum, dayKey, dayType) {
   if (dayType === 'rest' || dayType === 'walk' || dayType === 'hunt') {
     // Toggle done
     if (state.completedDays[contextKey]) {
-      delete state.completedDays[contextKey];
+      unmarkDone(contextKey);
     } else {
-      state.completedDays[contextKey] = dayType;
+      markDone(contextKey, dayType);
     }
     saveState();
     refreshCurrentTab();
@@ -3452,18 +3508,19 @@ function openSubstituteSheet(weekNum, dayKey, defaultType, contextKey) {
 function quickToggle(weekNum, dayKey, dayType) {
   const contextKey = `w${weekNum}-${dayKey}`;
   if (state.completedDays[contextKey]) {
-    delete state.completedDays[contextKey];
+    unmarkDone(contextKey);
   } else {
-    state.completedDays[contextKey] = dayType;
+    markDone(contextKey, dayType);
   }
   saveState();
   renderGuidedWeeks();
+  renderCountdown();
 }
 
 function openFreeDay(dayKey) {
   const sheet = document.getElementById('day-sheet');
   const dayLabel = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'][DAY_KEYS.indexOf(dayKey)];
-  const contextKey = `free-${dayKey}`;
+  const contextKey = `free-${weekStartISO()}-${dayKey}`;
 
   document.getElementById('sheet-title').textContent = dayLabel;
   document.getElementById('sheet-sub').textContent = 'Choose your session or mark done';
@@ -3493,9 +3550,9 @@ function openFreeDay(dayKey) {
 
 function toggleFreeDayDone(contextKey) {
   if (state.completedDays[contextKey]) {
-    delete state.completedDays[contextKey];
+    unmarkDone(contextKey);
   } else {
-    state.completedDays[contextKey] = 'rest';
+    markDone(contextKey, 'rest');
   }
   saveState();
   renderFreestyle();
@@ -3520,7 +3577,12 @@ function showTab(tab) {
     if (btn) btn.classList.toggle('active', t === tab);
   });
   if (tab === 'stats') renderStats();
-  if (tab === 'ruck') renderRuck();
+  if (tab === 'ruck') { renderRuck(); renderOutLogHistory(); }
+  if (tab === 'schedule') {
+    renderCountdown();
+    renderSessionHistory();
+    if (state.mode === 'guided') renderGuidedWeeks(); else renderFreestyle();
+  }
 }
 
 function setMode(mode) {
@@ -3534,6 +3596,7 @@ function setMode(mode) {
 }
 
 function refreshCurrentTab() {
+  renderCountdown();
   if (currentTab === 'schedule') {
     renderSessionHistory();
     if (state.mode === 'guided') renderGuidedWeeks();
@@ -3574,11 +3637,18 @@ function init() {
   initNavHistory();
 }
 
+// Offline support (network-first for the page, so updates show right away)
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  });
+}
+
 // Auto-skip splash for returning users
 document.addEventListener('DOMContentLoaded', function() {
   try {
     const saved = JSON.parse(localStorage.getItem('huntprep_state') || '{}');
-    if (saved.startDate) {
+    if (saved.startDate || saved.huntDate) {
       document.getElementById('splash').style.display = 'none';
       document.getElementById('app').style.display = 'flex';
       document.getElementById('app').classList.add('active');
