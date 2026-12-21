@@ -232,6 +232,30 @@ html, body {
   border-color: var(--gold);
   color: var(--gold);
 }
+.mode-toggle .mode-btn { font-size: 12px; padding: 12px 4px; letter-spacing: .5px; }
+
+/* ── KETTLEBELL PROGRAM ── */
+.kb-info {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  margin-bottom: 10px;
+}
+.kb-info summary {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--gold);
+  cursor: pointer;
+}
+.kb-info-body p { font-size: 13px; color: var(--text2); line-height: 1.6; margin-top: 8px; }
+.kb-info-body b { color: var(--text); }
+.kb-dice { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
+.kb-dice-out { font-weight: 600; color: var(--gold); }
+.kb-dice .rest-btn { flex: 0 0 auto; padding: 8px 14px; white-space: nowrap; }
 
 /* ── WEEK CARDS ── */
 .week-section-label {
@@ -1231,14 +1255,15 @@ html, body {
             <div class="hero-progress-fill" id="hero-progress-fill"></div>
           </div>
           <div class="hero-meta">
-            <span>Wk <span id="current-week">1</span> of 21</span>
+            <span>Wk <span id="current-week">1</span> of <span id="total-weeks">21</span></span>
             <span><span id="weeks-left">--</span> wks remaining</span>
           </div>
         </div>
       </div>
 
       <div class="mode-toggle">
-        <div class="mode-btn active" id="mode-guided" onclick="setMode('guided')">📋 Guided Program</div>
+        <div class="mode-btn active" id="mode-guided" onclick="setMode('guided')">📋 Guided</div>
+        <div class="mode-btn" id="mode-kb" onclick="setMode('kb')">🔔 Kettlebell</div>
         <div class="mode-btn" id="mode-free" onclick="setMode('free')">🎯 Freestyle</div>
       </div>
 
@@ -1289,6 +1314,11 @@ html, body {
       <!-- GUIDED PROGRAM -->
       <div id="guided-view">
         <div id="weeks-list"></div>
+      </div>
+
+      <!-- KETTLEBELL PROGRAM -->
+      <div id="kb-view" style="display:none;">
+        <div id="kb-weeks-list"></div>
       </div>
 
       <!-- FREESTYLE -->
@@ -1421,7 +1451,7 @@ html, body {
     </div>
     <div class="content">
       <div class="stats-grid" id="stats-grid"></div>
-      <div class="section-title">21-Week Phases</div>
+      <div class="section-title" id="phase-title">21-Week Phases</div>
       <div id="phase-breakdown"></div>
       <div class="section-title">Activity Streak (last 21 days)</div>
       <div class="streak-row" id="streak-row"></div>
@@ -2530,6 +2560,346 @@ const RUCK_DATA = [
   { weeks: 'Week 21 (Hunt)', spec: 'Walk only — no pack', detail: 'Do not ruck during hunt week. Walk to stay loose, shoot your bow daily, and get your head right. The 20 weeks of work are in your legs now. Trust it.' },
 ];
 
+
+// ═══════════════════════════════════════════════
+// KETTLEBELL PROGRAM (Pavel Tsatsouline / StrongFirst style)
+// 36 weeks counted back from opening day. Mon/Wed/Fri kettlebells,
+// Tue/Thu easy cardio, Sat long outing, Sun off.
+// ═══════════════════════════════════════════════
+const KB_LEN = 36;
+
+function kbDiceBtn(kind) {
+  return `<span class="kb-dice"><button class="rest-btn" onclick="event.stopPropagation(); rollKbDice('${kind}', this)">🎲 Roll</button><span class="kb-dice-out"></span></span>`;
+}
+
+function rollKbDice(kind, btn) {
+  const d = () => 1 + Math.floor(Math.random() * 6);
+  const out = btn.parentElement.querySelector('.kb-dice-out');
+  let text = '';
+  if (kind === '033') {
+    const a = d(), b = d();
+    const series = a === 1 ? 2 : a <= 3 ? 3 : a <= 5 ? 4 : 5;
+    const scheme = b <= 2 ? '5/4' : b <= 4 ? 'alternate 5/4 and 10/2' : '10/2';
+    text = `Rolled ${a} & ${b}: ${series} series of each exercise, ${scheme}`;
+  } else if (kind === 'rop') {
+    const a = d();
+    const mins = a <= 2 ? 6 : a <= 4 ? 9 : 12;
+    text = `Rolled ${a}: ${mins} min of swings`;
+  }
+  if (out) out.textContent = text;
+}
+
+const KB_WARMUP = {
+  label: 'Warm-up', badge: 'badge-warmup', title: 'S&S Mobility Circuit', time: '5 min · 3 rounds',
+  exercises: [
+    { name: 'Prying Goblet Squat', detail: '5 reps — sit deep between the heels, pry the knees out with the elbows, shift side to side.', equip: 'KB', eqClass: 'eq-kb' },
+    { name: 'Hip Bridge', detail: '5 reps — squeeze the glutes hard at the top, ribs down.', equip: 'Bodyweight', eqClass: 'eq-bw' },
+    { name: 'Halo', detail: '5 each way — circle a light bell around the head, keep the abs braced.', equip: 'Light KB', eqClass: 'eq-kb' },
+  ]
+};
+
+const KB_RULES_NOTE = 'Rest by the talk test: start the next set only when you can speak a short sentence. Stop at the first Stop Sign — speed drops, technique changes, effort above 8/10, or ragged breathing.';
+
+function kbRopWorkout(id, day, ladderText, swingText) {
+  return {
+    id, name: `Press Ladders · ${day}`, icon: '🔔', meta: `40–50 min · Rite of Passage ${day.toLowerCase()} day`,
+    tag: 'Kettlebell', tagColor: 'badge-a', libTag: 'eq-kb',
+    blocks: [
+      { label: 'Warm-up', badge: 'badge-warmup', title: 'Halos, Goblet Squats, Easy Swings', time: '5 min',
+        exercises: [
+          { name: 'Halo + Prying Goblet Squat', detail: '2 rounds of 5 each — light bell, loosen the shoulders and hips.', equip: 'Light KB', eqClass: 'eq-kb' },
+          { name: 'Easy Two-Arm Swings', detail: '2 × 10 — crisp but relaxed, just to open the hips.', equip: 'KB', eqClass: 'eq-kb' },
+        ] },
+      { label: 'Block A', badge: 'badge-a', title: 'Clean & Press Ladders + Pull-Ups', time: '20–30 min',
+        exercises: [
+          { name: 'Clean & Press Ladder', detail: `${ladderText} One rung = clean and press left, then right. A 1-2-3 ladder is 1 rep each arm, then 2, then 3. Short rest between rungs, a couple of minutes between ladders.`, equip: 'Press Bell', eqClass: 'eq-kb', note: 'Squeeze fists, glutes and abs before every press. Strict — no leg drive.' },
+          { name: 'Pull-Up (each rung)', detail: 'After each rung, do the same number of pull-ups. Dead hang, chin over the bar. Cap them at whatever rung you can do crisply.', equip: 'Pull Station', eqClass: 'eq-station' },
+        ] },
+      { label: 'Block B', badge: 'badge-b', title: 'Swings', time: '6–12 min',
+        exercises: [
+          { name: 'Swings', detail: swingText, equip: 'Swing Bell', eqClass: 'eq-kb', note: 'Sniff in on the backswing, sharp power breath at the top.' },
+        ] },
+    ]
+  };
+}
+
+function kb025Workout(id, name, pct, detail) {
+  return {
+    id, name: `Plan 025 · ${name}`, icon: '🔔', meta: `20–50 min · ${pct} swing volume`,
+    tag: 'Kettlebell', tagColor: 'badge-a', libTag: 'eq-kb',
+    blocks: [
+      KB_WARMUP,
+      { label: 'Block A', badge: 'badge-a', title: 'Swings on the Minute (A+A)', time: '20–50 min',
+        exercises: [
+          { name: '5 One-Arm Swings Every Minute', detail: detail, equip: 'Swing Bell', eqClass: 'eq-kb', note: 'Bell: one you can swing 100 times in 5 min (10 every 30 sec) at about half effort — explosive but relaxed.' },
+          { name: 'Progression', detail: 'When Friday reaches 50 sets, add a rep to every set (6 per minute) and build again. Long-term target: 10 reps every minute for 50 minutes. Do no other kettlebell conditioning in this phase.', equip: 'Plan', eqClass: 'eq-bw' },
+        ] },
+    ]
+  };
+}
+
+const KB_WORKOUTS = {
+  kb_ss: {
+    id: 'kb_ss', name: 'Simple & Sinister', icon: '🔔', meta: '20–30 min · 100 swings + 10 get-ups',
+    tag: 'Kettlebell', tagColor: 'badge-a', libTag: 'eq-kb',
+    blocks: [
+      KB_WARMUP,
+      { label: 'Block A', badge: 'badge-a', title: 'Swings — 10 × 10', time: '10–15 min',
+        exercises: [
+          { name: 'One-Arm Swing', detail: '10 sets of 10, alternating arms each set. Every second or third session, do two-arm swings with the same bell instead. Hike the bell back high, snap the hips to a standing plank, let it float to chest height.', equip: 'Swing Bell', eqClass: 'eq-kb', note: KB_RULES_NOTE },
+        ] },
+      { label: 'Block B', badge: 'badge-b', title: 'Turkish Get-Ups — 10 Singles', time: '8–10 min',
+        exercises: [
+          { name: 'Turkish Get-Up', detail: '10 singles, alternating sides (5 per side). Pick up and set down the bell with two hands. Wrist neutral, elbow locked, eyes on the bell, every step owned.', equip: 'Get-Up Bell', eqClass: 'eq-kb' },
+        ] },
+      { label: 'Progress', badge: 'badge-c', title: 'Step Loading', time: '',
+        exercises: [
+          { name: 'Moving Up a Bell', detail: 'Sets and reps never change — only the bell. Once you can do the full session with a bell on any day, move one set of 10 swings and one get-up per side to the next bell. Every week or two, move another set across.', equip: 'Plan', eqClass: 'eq-bw', note: 'Men: 16 kg (35 lb) → 24 kg (53 lb) → 32 kg (70 lb). Simple standard = 32 kg.' },
+        ] },
+      { label: 'Cool-down', badge: 'badge-cool', title: 'Decompress', time: '2 min',
+        exercises: [
+          { name: 'Dead Hang or Hip-Flexor Stretch', detail: '30–60 sec. Finish feeling better than when you started.', equip: 'Bodyweight', eqClass: 'eq-bw' },
+        ] },
+    ]
+  },
+
+  kb_rop_heavy: kbRopWorkout('kb_rop_heavy', 'Heavy',
+    'Your current ladders, for example 5 × (1-2-3). Progress only on this day: 3 ladders of 1-2-3 → add ladders up to 5 → lengthen the top rung up to 5 × (1-2-3-4-5) → move up a bell and restart at 3 × (1-2-3).',
+    `Roll a die: 1–2 = 6 min, 3–4 = 9 min, 5–6 = 12 min. Sets of 10 at talk-test pace. ${kbDiceBtn('rop')}`),
+  kb_rop_light: kbRopWorkout('kb_rop_light', 'Light',
+    'Same number of ladders as Heavy day, 2 rungs shorter — Heavy 5 × (1-2-3) becomes 5 × (1).',
+    '5 × 10 easy two-arm swings.'),
+  kb_rop_medium: kbRopWorkout('kb_rop_medium', 'Medium',
+    'Same number of ladders as Heavy day, 1 rung shorter — Heavy 5 × (1-2-3) becomes 5 × (1-2).',
+    `Roll a die: 1–2 = 6 min, 3–4 = 9 min, 5–6 = 12 min. Sets of 10 at talk-test pace. ${kbDiceBtn('rop')}`),
+
+  kb_025_med: kb025Workout('kb_025_med', 'Monday', '80%', "Do 80% of last Friday's set count. Alternate arms each minute. " + KB_RULES_NOTE),
+  kb_025_low: kb025Workout('kb_025_low', 'Wednesday', '60%', "Do 60% of last Friday's set count. Alternate arms each minute. " + KB_RULES_NOTE),
+  kb_025_test: kb025Workout('kb_025_test', 'Friday Test', '100%', 'Go until you fail the talk test or hit any Stop Sign. Count the sets — that number is your 100% for next week. Log it in the notes.'),
+
+  kb_strength_run: {
+    id: 'kb_strength_run', name: 'Light Strength + Easy Run', icon: '💪', meta: '60–75 min · ladders, squats, then run',
+    tag: 'Kettlebell', tagColor: 'badge-a', libTag: 'eq-kb',
+    blocks: [
+      { label: 'Block A', badge: 'badge-a', title: 'Easy Strength', time: '20 min',
+        exercises: [
+          { name: 'Clean & Press Ladders + Pull-Ups', detail: '3 ladders of 1-2-3, pull-ups matching each rung. Should feel like a ladder you could repeat.', equip: 'Press Bell', eqClass: 'eq-kb' },
+          { name: 'Goblet or Double Front Squat', detail: '3 × 5 — well short of a struggle.', equip: 'KB', eqClass: 'eq-kb' },
+        ] },
+      { label: 'Block B', badge: 'badge-b', title: 'Easy Run', time: '30–45 min',
+        exercises: [
+          { name: 'Easy Run', detail: 'Conversational, nasal-breathing pace.', equip: 'Bodyweight', eqClass: 'eq-bw' },
+        ] },
+    ]
+  },
+
+  kb_033c: {
+    id: 'kb_033c', name: 'Q&D 033C · Swings + Dips', icon: '🎲', meta: '12–30 min · power series by dice roll',
+    tag: 'Kettlebell', tagColor: 'badge-a', libTag: 'eq-kb',
+    blocks: [
+      KB_WARMUP,
+      { label: 'Roll', badge: 'badge-c', title: 'Set Today\'s Volume', time: '',
+        exercises: [
+          { name: 'Dice', detail: `Die 1 = series per exercise: 1 → 2, 2–3 → 3, 4–5 → 4, 6 → 5. Die 2 = rep scheme: 1–2 → 5/4, 3–4 → alternate, 5–6 → 10/2. Re-roll if you got the same scheme as last session. ${kbDiceBtn('033')}`, equip: 'Dice', eqClass: 'eq-bw', note: 'Weeks 27–28 ramp-in: 5/4 only (week 28 also allows alternating), 2–3 series, 80–90% power.' },
+        ] },
+      { label: 'Block A', badge: 'badge-a', title: 'Alternate Swing and Dip Series', time: '12–30 min',
+        exercises: [
+          { name: 'Swing Series (20 reps)', detail: '5/4 = 4 sets of 5, one every 30 sec. 10/2 = 2 sets of 10, one every minute. Every rep at maximum power with a sharp power breath at the top. Always start with swings.', equip: 'Power Bell', eqClass: 'eq-kb', note: 'Use the bell that gives you the most power — may be a heavier bell swung two-handed.' },
+          { name: 'Dip Series (20 reps)', detail: 'Same scheme as the swing series. Explosive, full depth only if your shoulders like it. Stop at the first slowdown — the talk test does not apply to small muscle groups.', equip: 'Dip Station', eqClass: 'eq-station', note: 'Rest about 1:20 after a 5/4 series, about 1:45 after a 10/2 series.' },
+        ] },
+      { label: 'Block B', badge: 'badge-b', title: 'Get-Ups', time: '5 min',
+        exercises: [
+          { name: 'Turkish Get-Up', detail: '3 per side, light bell, slow and owned.', equip: 'Light KB', eqClass: 'eq-kb' },
+        ] },
+    ]
+  },
+
+  kb_taper: {
+    id: 'kb_taper', name: 'Opener Week · 033 Taper', icon: '🎲', meta: '10–12 min · two series of 5/4',
+    tag: 'Kettlebell', tagColor: 'badge-a', libTag: 'eq-kb',
+    blocks: [
+      KB_WARMUP,
+      { label: 'Block A', badge: 'badge-a', title: 'Two Series Each', time: '10 min',
+        exercises: [
+          { name: 'Swings + Dips (or Push-Ups)', detail: '2 series of 5/4 each, alternating. Crisp and fast, nothing near fatigue. Nothing hard after Wednesday.', equip: 'KB + Dip Station', eqClass: 'eq-kb' },
+        ] },
+    ]
+  },
+
+  kb_run: {
+    id: 'kb_run', name: 'Easy Run', icon: '🏃', meta: '30–50 min · conversational pace', hideInLibrary: true,
+    tag: 'Cardio', tagColor: 'badge-b', libTag: 'eq-bw',
+    blocks: [
+      { label: 'Session', badge: 'badge-a', title: 'Easy Aerobic Run', time: '30–50 min',
+        exercises: [
+          { name: 'Easy Run', detail: 'Phase 1: 30–40 min. Phase 2: 40–50 min. Stay at a pace where you can breathe through your nose and talk. Pavel calls running just below the aerobic threshold the main tool for endurance.', equip: 'Bodyweight', eqClass: 'eq-bw' },
+        ] },
+    ]
+  },
+
+  kb_hike: {
+    id: 'kb_hike', name: 'Long Hike', icon: '🥾', meta: '60–90+ min · hills, talk-test pace', hideInLibrary: true,
+    tag: 'Cardio', tagColor: 'badge-b', libTag: 'eq-bw',
+    blocks: [
+      { label: 'Session', badge: 'badge-a', title: 'Long Outing', time: '60–90+ min',
+        exercises: [
+          { name: 'Hike, Snowshoe or Trail Run', detail: 'Phase 1: 60–90 min. Phases 2–3: 90 min+ with hills. Keep it conversational the whole way.', equip: 'Bodyweight', eqClass: 'eq-bw' },
+        ] },
+    ]
+  },
+
+  kb_ruck_stepups: {
+    id: 'kb_ruck_stepups', name: 'Ruck + Step-Ups', icon: '🪜', meta: '75–90 min · boots, pack, box',
+    tag: 'Ruck', tagColor: 'badge-b', libTag: 'eq-bw',
+    blocks: [
+      { label: 'Block A', badge: 'badge-a', title: 'Ruck', time: '60 min',
+        exercises: [
+          { name: 'Ruck in Hunting Boots + Pack', detail: 'Start light and add load gradually over the phase, always at a pace where you can hold a conversation.', equip: 'Pack', eqClass: 'eq-bw' },
+        ] },
+      { label: 'Block B', badge: 'badge-b', title: 'Loaded Step-Ups', time: '15–60 min',
+        exercises: [
+          { name: 'Step-Ups, 4-Minute Sets', detail: 'Vest or pack, knee-height box, steady metronome tempo. Start each set when heart rate falls to 65% of max. End the session at 88% of max, or when you start mouth-breathing or lose tempo. Start with 3–4 sets, build toward 15.', equip: 'Box + Pack', eqClass: 'eq-bw' },
+        ] },
+    ]
+  },
+
+  kb_mile: {
+    id: 'kb_mile', name: 'Kettlebell Mile + Easy Run', icon: '🔔', meta: '40–45 min · 24 kg suitcase carry',
+    tag: 'Kettlebell', tagColor: 'badge-a', libTag: 'eq-kb',
+    blocks: [
+      { label: 'Block A', badge: 'badge-a', title: 'Kettlebell Mile', time: '9–15 min',
+        exercises: [
+          { name: 'Suitcase Carry, 1 Mile', detail: 'One 24 kg (53 lb) bell, switch hands as needed. First build distance until you can finish the mile, then work on speed. ~15 min = fast walk, 9–11 min = very good, under 9 = very, very good.', equip: '24 kg KB', eqClass: 'eq-kb', note: 'Once a week at most. Log your time in the notes.' },
+        ] },
+      { label: 'Block B', badge: 'badge-b', title: 'Easy Run', time: '20–30 min',
+        exercises: [
+          { name: 'Easy Run', detail: 'Conversational pace.', equip: 'Bodyweight', eqClass: 'eq-bw' },
+        ] },
+    ]
+  },
+
+  kb_long_ruck: {
+    id: 'kb_long_ruck', name: 'Long Hill Ruck', icon: '🎒', meta: '90+ min · every hill and stairwell', hideInLibrary: true,
+    tag: 'Ruck', tagColor: 'badge-b', libTag: 'eq-bw',
+    blocks: [
+      { label: 'Session', badge: 'badge-a', title: 'Long Ruck', time: '90+ min',
+        exercises: [
+          { name: 'Hill Ruck', detail: 'Boots and pack you hunt in. Seek out every hill and stairwell. Conversational pace throughout.', equip: 'Pack', eqClass: 'eq-bw' },
+        ] },
+    ]
+  },
+};
+
+Object.assign(WORKOUTS, KB_WORKOUTS);
+
+const KB_PHASES = [
+  { name: 'Foundation', from: 1, to: 6, color: '#4a7c3f', text: 'Simple & Sinister on Mon/Wed/Fri: 100 swings + 10 get-ups. Week 1 doubles as a test week to pick your swing, get-up and press bells.' },
+  { name: 'Strength', from: 7, to: 18, color: '#c8a84b', text: 'Rite of Passage clean-and-press ladders with pull-ups on heavy, light and medium days. Goal: strict press approaching half your bodyweight.' },
+  { name: 'Strong Endurance', from: 19, to: 26, color: '#3a7a9a', text: 'Plan 025: 5 swings every minute on 80/60/100% days, light strength on Tue/Thu. Repeatable power with a bigger aerobic engine.' },
+  { name: 'Pre-Season', from: 27, to: 36, color: '#8b2020', text: 'Q&D 033C swings + dips, ruck + step-ups, a weekly kettlebell mile and a long Saturday hill ruck. Week 36 is opener week: taper.' },
+];
+
+const KB_DAYS = {
+  Foundation: ['kb_ss','kb_run','kb_ss','kb_run','kb_ss','kb_hike','rest'],
+  Strength: ['kb_rop_heavy','kb_run','kb_rop_light','kb_run','kb_rop_medium','kb_hike','rest'],
+  'Strong Endurance': ['kb_025_med','kb_strength_run','kb_025_low','kb_strength_run','kb_025_test','kb_hike','rest'],
+  'Pre-Season': ['kb_033c','kb_ruck_stepups','kb_033c','kb_mile','kb_033c','kb_long_ruck','rest'],
+};
+
+const KB_LABELS = {
+  1: ['Test week — pick your bells, learn the swing', 'Find swing, get-up and press bells'],
+  2: ['Own your swing bell', 'Talk-test rest · no clock'],
+  6: ['Phase 1 exit check', 'Full S&S with your swing bell?'],
+  7: ['Ladders begin: 3 × (1-2-3)', 'Press bell = 5–8 strict reps'],
+  12: ['Halfway — add ladders only when Heavy is crisp', 'Heavy day drives progress'],
+  18: ['Retest your press', 'Goal: ~half bodyweight'],
+  19: ['Find your Friday 100%', 'Bell: 100 swings in 5 min at ~50%'],
+  26: ['Retest the Simple standard', '100 swings / 5 min + 10 TGU / 10 min'],
+  27: ['Ramp-in: 5/4 only, 80–90% power', 'Ruck light · KB mile: build distance'],
+  28: ['Ramp-in: 5/4 + alternating', 'Hold back a little on power'],
+  29: ['Full dice, full power', 'Build ruck load gradually'],
+  32: ['Kettlebell mile benchmark', '24 kg · target 9–11 min'],
+  35: ['Last full week — sharp, not tired', 'Peak ruck load'],
+};
+
+const KB_SCHEDULE = Array.from({ length: KB_LEN }, (_, i) => {
+  const week = i + 1;
+  const phase = KB_PHASES.find(p => week >= p.from && week <= p.to);
+  const [label, note] = KB_LABELS[week] || ({
+    Foundation: ['Simple & Sinister — step load when ready', 'Move one set to the next bell'],
+    Strength: ['Heavy · Light · Medium ladders', 'Add a ladder or a rung on Heavy day'],
+    'Strong Endurance': ['Plan 025 — beat last Friday', '80% · 60% · 100%'],
+    'Pre-Season': ['033C + rucks + step-ups', 'Roll the dice Mon/Wed/Fri'],
+  })[phase.name];
+  if (week === KB_LEN) {
+    return { week, phase: 'OPENER WEEK', label: '🦌 Taper — the work is done', note: 'Nothing hard after Wednesday', hunt: true,
+      days: ['kb_taper','kb_run','kb_taper','rest','rest','hunt','hunt'] };
+  }
+  return { week, phase: phase.name, label, note, days: KB_DAYS[phase.name] };
+});
+
+// ── Plan helpers (guided 21-week vs kettlebell 36-week) ──
+function activePlan() { return state.mode === 'kb' ? 'kb' : 'guided'; }
+function planSchedule(plan) { return plan === 'kb' ? KB_SCHEDULE : SCHEDULE; }
+function planLen(plan) { return plan === 'kb' ? KB_LEN : 21; }
+function planKey(plan, weekNum, dayKey) { return `${plan === 'kb' ? 'kb' : 'w'}${weekNum}-${dayKey}`; }
+
+function renderKbWeeks() {
+  const plan = 'kb';
+  const currentWeek = getCurrentWeek(KB_LEN);
+  const container = document.getElementById('kb-weeks-list');
+  if (!container) return;
+  let html = `
+    <details class="kb-info">
+      <summary>How this program works</summary>
+      <div class="kb-info-body">
+        <p>A Pavel Tsatsouline-style year built from his published programs: Simple &amp; Sinister, Rite of Passage, StrongFirst Plan 025 and The Quick &amp; the Dead. Every week looks the same: kettlebells Mon/Wed/Fri, easy cardio Tue/Thu, a long outing Saturday, Sunday off.</p>
+        <p><b>The rules:</b> practice, don't work out · low reps · rest by the talk test · stop at the first Stop Sign (speed drops, form changes, effort above 8/10, ragged breathing) · no burn · finish fresher than you started.</p>
+        <p><b>Bells (men):</b> 16 kg (35 lb), 24 kg (53 lb), 32 kg (70 lb). Most start swinging the 24.</p>
+      </div>
+    </details>
+    <details class="kb-info">
+      <summary>Weekday grease-the-groove</summary>
+      <div class="kb-info-body">
+        <p>Instead of high-rep circuits, do one or two of these a few times a day on weekdays, at least 15 minutes apart: pull-ups or dips at <b>half your max</b>, 1–3 reps of a pistol squat progression, or 3–5 slow hanging leg raises. Never near failure.</p>
+        <p>Phase 2: skip pull-ups on ladder days. Phase 4: skip dips (033C covers them).</p>
+      </div>
+    </details>`;
+  let lastPhase = '';
+  KB_SCHEDULE.forEach(week => {
+    if (week.phase !== lastPhase) {
+      const p = KB_PHASES.find(x => x.name === week.phase);
+      const color = week.hunt ? '#c8a84b' : (p ? p.color : '#4a7c3f');
+      html += `<div class="week-section-label" style="color:${color}">${week.phase}</div>`;
+      lastPhase = week.phase;
+    }
+    const isCurrent = week.week === currentWeek;
+    const done = week.days.filter((_, i) => state.completedDays[planKey(plan, week.week, DAY_KEYS[i])]).length;
+    html += `<div class="week-card ${isCurrent ? 'current' : ''}" onclick="openWeek(${week.week}, 'kb')">
+      <div class="week-card-header">
+        <span class="week-num-badge" style="${week.hunt ? 'background:#c8a84b;color:#0f0f08' : ''}">WK ${week.week}</span>
+        <div class="week-info">
+          <div class="week-title-text">${week.label}</div>
+          <div class="week-meta">${week.note} · ${done}/${week.days.filter(d => d !== 'rest').length} done</div>
+        </div>
+      </div>
+      <div class="week-progress-row">
+        ${week.days.map((dayType, i) => {
+          const isDone = state.completedDays[planKey(plan, week.week, DAY_KEYS[i])];
+          const dtm = DAY_TYPE_MAP[dayType] || DAY_TYPE_MAP.rest;
+          return `<div class="day-dot ${isDone ? 'done' : dtm.dot}" title="${dtm.label}" onclick="event.stopPropagation(); quickToggle(${week.week}, '${DAY_KEYS[i]}', '${dayType}', 'kb')">${isDone ? '✓' : DAY_LABELS[i]}</div>`;
+        }).join('')}
+      </div>
+    </div>`;
+  });
+  html += `
+    <div class="phase-card-stat" style="border-color:rgba(200,168,75,0.4);margin-top:12px">
+      <h3>In season</h3>
+      <p>The hunting is the training. Two short sessions a week when you're home: 033C at 2 series of 5/4, or S&amp;S with fewer swing sets. Take 2–3 rest days after packing out meat. In December, return to S&amp;S and retest.</p>
+    </div>`;
+  container.innerHTML = html;
+}
+
 // ═══════════════════════════════════════════════
 // STATE
 // ═══════════════════════════════════════════════
@@ -2612,9 +2982,11 @@ function getDaysToHunt() {
 }
 
 // The 21-week plan is counted backward from opening day: week 21 is hunt week.
-function getCurrentWeek() {
+// The kettlebell plan works the same way over 36 weeks.
+function getCurrentWeek(len) {
+  len = len || planLen(activePlan());
   const weeksOut = Math.ceil(getDaysToHunt() / 7);
-  return Math.min(Math.max(21 - weeksOut + 1, 1), 21);
+  return Math.min(Math.max(len - weeksOut + 1, 1), len);
 }
 
 function setHuntDate(value) {
@@ -2623,6 +2995,7 @@ function setHuntDate(value) {
   saveState();
   renderCountdown();
   renderGuidedWeeks();
+  renderKbWeeks();
   if (currentTab === 'stats') renderStats();
 }
 
@@ -2633,11 +3006,13 @@ function getCompletedCount() {
 function getStreak() {
   // Count consecutive weeks with at least 4/non-rest days completed
   let streak = 0;
-  const cw = getCurrentWeek();
+  const plan = activePlan();
+  const sched = planSchedule(plan);
+  const cw = getCurrentWeek(planLen(plan));
   for (let i = cw - 1; i >= 0; i--) {
-    const week = SCHEDULE[i];
+    const week = sched[i];
     const nonRest = week.days.filter(d => d !== 'rest');
-    const done = nonRest.filter((_, j) => state.completedDays[`w${week.week}-${DAY_KEYS[j]}`]).length;
+    const done = week.days.filter((d, j) => d !== 'rest' && state.completedDays[planKey(plan, week.week, DAY_KEYS[j])]).length;
     if (done >= Math.min(4, nonRest.length)) streak++;
     else if (i === cw - 1) continue; // current week still in progress
     else break;
@@ -2646,15 +3021,16 @@ function getStreak() {
 }
 
 function getWeeklyStats() {
-  const currentWeek = getCurrentWeek();
-  const week = SCHEDULE[currentWeek - 1];
+  const plan = activePlan();
+  const currentWeek = getCurrentWeek(planLen(plan));
+  const week = planSchedule(plan)[currentWeek - 1];
   if (!week) return { gym: 0, runs: 0, walks: 0, total: 0, gymTotal: 0, runTotal: 0, walkTotal: 0 };
-  const gymTypes = ['fullbody','upper','legs','core','push','pull','bagday','archery','conditioning','gripcarry','stepups','legblaster','balance'];
-  const runTypes = ['easyrun','temporun','intervalrun','longrun','hillsprints','sprintday'];
-  const walkTypes = ['walk','zone2','activerecovery','mobility'];
+  const gymTypes = ['fullbody','upper','legs','core','push','pull','bagday','archery','conditioning','gripcarry','stepups','legblaster','balance','kb_ss','kb_rop_heavy','kb_rop_light','kb_rop_medium','kb_025_med','kb_025_low','kb_025_test','kb_strength_run','kb_033c','kb_taper','kb_mile'];
+  const runTypes = ['easyrun','temporun','intervalrun','longrun','hillsprints','sprintday','kb_run'];
+  const walkTypes = ['walk','zone2','activerecovery','mobility','kb_hike','kb_ruck_stepups','kb_long_ruck'];
   let gym = 0, runs = 0, walks = 0, gymTotal = 0, runTotal = 0, walkTotal = 0;
   week.days.forEach((d, i) => {
-    const done = !!state.completedDays[`w${currentWeek}-${DAY_KEYS[i]}`];
+    const done = !!state.completedDays[planKey(plan, currentWeek, DAY_KEYS[i])];
     if (gymTypes.includes(d)) { gymTotal++; if (done) gym++; }
     else if (runTypes.includes(d)) { runTotal++; if (done) runs++; }
     else if (walkTypes.includes(d)) { walkTotal++; if (done) walks++; }
@@ -2695,11 +3071,31 @@ const DAY_TYPE_MAP = {
   rest: { icon: '😴', label: 'Rest', dot: 'rest' },
   hunt: { icon: '🦌', label: 'HUNT', dot: 'workout' },
 };
+Object.assign(DAY_TYPE_MAP, {
+  kb_ss: { icon: '🔔', label: 'Simple & Sinister', dot: 'workout' },
+  kb_rop_heavy: { icon: '🔔', label: 'Ladders · Heavy', dot: 'workout' },
+  kb_rop_light: { icon: '🔔', label: 'Ladders · Light', dot: 'workout' },
+  kb_rop_medium: { icon: '🔔', label: 'Ladders · Medium', dot: 'workout' },
+  kb_025_med: { icon: '🔔', label: 'Plan 025 · 80%', dot: 'workout' },
+  kb_025_low: { icon: '🔔', label: 'Plan 025 · 60%', dot: 'workout' },
+  kb_025_test: { icon: '🔔', label: 'Plan 025 · 100%', dot: 'workout' },
+  kb_strength_run: { icon: '💪', label: 'Strength + Run', dot: 'workout' },
+  kb_033c: { icon: '🎲', label: '033C Swings + Dips', dot: 'workout' },
+  kb_taper: { icon: '🎲', label: '033 Taper', dot: 'workout' },
+  kb_run: { icon: '🏃', label: 'Easy Run', dot: 'zone2' },
+  kb_hike: { icon: '🥾', label: 'Long Hike', dot: 'zone2' },
+  kb_ruck_stepups: { icon: '🪜', label: 'Ruck + Step-Ups', dot: 'zone2' },
+  kb_mile: { icon: '🔔', label: 'KB Mile + Run', dot: 'workout' },
+  kb_long_ruck: { icon: '🎒', label: 'Long Hill Ruck', dot: 'zone2' },
+});
 
 function renderCountdown() {
   const days = getDaysToHunt();
   const weeks = Math.floor(days / 7);
-  const currentWeek = getCurrentWeek();
+  const len = planLen(activePlan());
+  const currentWeek = getCurrentWeek(len);
+  const totEl = document.getElementById('total-weeks');
+  if (totEl) totEl.textContent = len;
 
   // Hero countdown
   const daysEl = document.getElementById('days-left');
@@ -2716,7 +3112,7 @@ function renderCountdown() {
   // Progress bar: weeks completed out of 21
   const fill = document.getElementById('hero-progress-fill');
   if (fill) {
-    const pct = Math.min(100, Math.round(((currentWeek - 1) / 21) * 100));
+    const pct = Math.min(100, Math.round(((currentWeek - 1) / len) * 100));
     fill.style.width = pct + '%';
   }
 
@@ -2742,7 +3138,7 @@ function renderCountdown() {
 }
 
 function renderGuidedWeeks() {
-  const currentWeek = getCurrentWeek();
+  const currentWeek = getCurrentWeek(21);
   const container = document.getElementById('weeks-list');
   let html = '';
   let lastPhase = '';
@@ -2799,7 +3195,7 @@ function renderFreestyle() {
 }
 
 function renderLibraryCards() {
-  return Object.values(WORKOUTS).map(w => `
+  return Object.values(WORKOUTS).filter(w => !w.hideInLibrary).map(w => `
     <div class="lib-card" onclick="openWorkout('${w.id}')">
       <div class="lib-icon">${w.icon}</div>
       <div class="lib-name">${w.name}</div>
@@ -2951,8 +3347,10 @@ function renderRuck() {
 function renderStats() {
   const completed = getCompletedCount();
   const totalDays = getDaysToHunt();
-  const currentWeek = getCurrentWeek();
-  const weekData = SCHEDULE[currentWeek - 1];
+  const plan = activePlan();
+  const len = planLen(plan);
+  const currentWeek = getCurrentWeek(len);
+  const weekData = planSchedule(plan)[currentWeek - 1];
   const phaseName = weekData ? weekData.phase : 'Training';
 
   document.getElementById('stats-grid').innerHTML = `
@@ -2969,12 +3367,20 @@ function renderStats() {
       <div class="stat-label">Days to Hunt</div>
     </div>
     <div class="stat-card">
-      <div class="stat-num">${Math.round(((currentWeek - 1) / 21) * 100)}%</div>
+      <div class="stat-num">${Math.round(((currentWeek - 1) / len) * 100)}%</div>
       <div class="stat-label">Program Done</div>
     </div>
   `;
 
-  document.getElementById('phase-breakdown').innerHTML = `
+  const phaseTitle = document.getElementById('phase-title');
+  if (phaseTitle) phaseTitle.textContent = `${len}-Week Phases`;
+  if (plan === 'kb') {
+    document.getElementById('phase-breakdown').innerHTML = KB_PHASES.map((p, i) => `
+      <div class="phase-card-stat" style="border-color:${p.color}66">
+        <h3>Phase ${i + 1} · ${p.name} · Weeks ${p.from}–${p.to}</h3>
+        <p>${p.text}</p>
+      </div>`).join('');
+  } else document.getElementById('phase-breakdown').innerHTML = `
     <div class="phase-card-stat" style="border-color:rgba(74,124,63,0.4)">
       <h3>Phase 1 · Base · Weeks 1–6</h3>
       <p>Establish the pattern. Step-ups, balance and leg blasters start early. Ruck builds from 25 to 35 lb. Archery enters in week 3. Deload in week 6.</p>
@@ -3028,8 +3434,8 @@ function openWorkout(workoutId, context) {
   // Determine workout category for log panel type
   const LOG_TYPE = (() => {
     if (['archery'].includes(workoutId)) return 'archery';
-    if (['easyrun','temporun','intervalrun','longrun','hillsprints','sprintday','zone2'].includes(workoutId)) return 'endurance';
-    if (['stepups','legblaster'].includes(workoutId)) return 'strength-cardio';
+    if (['easyrun','temporun','intervalrun','longrun','hillsprints','sprintday','zone2','kb_run','kb_hike','kb_long_ruck','kb_mile'].includes(workoutId)) return 'endurance';
+    if (['stepups','legblaster','kb_ruck_stepups'].includes(workoutId)) return 'strength-cardio';
     return 'strength';
   })();
 
@@ -3431,8 +3837,8 @@ function renderSessionHistory() {
 // ═══════════════════════════════════════════════
 // WEEK DETAIL — opens sheet to pick a day
 // ═══════════════════════════════════════════════
-function openWeek(weekNum) {
-  const week = SCHEDULE[weekNum - 1];
+function openWeek(weekNum, plan = 'guided') {
+  const week = planSchedule(plan)[weekNum - 1];
   if (!week) return;
 
   const sheet = document.getElementById('day-sheet');
@@ -3444,12 +3850,12 @@ function openWeek(weekNum) {
     const dayKey = DAY_KEYS[i];
     const dayLabel = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'][i];
     const dtm = DAY_TYPE_MAP[dayType] || DAY_TYPE_MAP.rest;
-    const contextKey = `w${weekNum}-${dayKey}`;
+    const contextKey = planKey(plan, weekNum, dayKey);
     const isDone = !!state.completedDays[contextKey];
 
     const w = WORKOUTS[dayType];
 
-    optHtml += `<div class="sheet-option" onclick="handleDayTap(${weekNum}, '${dayKey}', '${dayType}')">
+    optHtml += `<div class="sheet-option" onclick="handleDayTap(${weekNum}, '${dayKey}', '${dayType}', '${plan}')">
       <span class="sheet-opt-icon">${isDone ? '✅' : dtm.icon}</span>
       <div class="sheet-opt-info">
         <div class="sheet-opt-name">${dayLabel} — ${dtm.label}</div>
@@ -3462,9 +3868,9 @@ function openWeek(weekNum) {
   sheet.classList.add('open');
 }
 
-function handleDayTap(weekNum, dayKey, dayType) {
+function handleDayTap(weekNum, dayKey, dayType, plan = 'guided') {
   closeSheet();
-  const contextKey = `w${weekNum}-${dayKey}`;
+  const contextKey = planKey(plan, weekNum, dayKey);
 
   if (dayType === 'rest' || dayType === 'walk' || dayType === 'hunt') {
     // Toggle done
@@ -3505,15 +3911,15 @@ function openSubstituteSheet(weekNum, dayKey, defaultType, contextKey) {
   sheet.classList.add('open');
 }
 
-function quickToggle(weekNum, dayKey, dayType) {
-  const contextKey = `w${weekNum}-${dayKey}`;
+function quickToggle(weekNum, dayKey, dayType, plan = 'guided') {
+  const contextKey = planKey(plan, weekNum, dayKey);
   if (state.completedDays[contextKey]) {
     unmarkDone(contextKey);
   } else {
     markDone(contextKey, dayType);
   }
   saveState();
-  renderGuidedWeeks();
+  if (plan === 'kb') renderKbWeeks(); else renderGuidedWeeks();
   renderCountdown();
 }
 
@@ -3581,26 +3987,38 @@ function showTab(tab) {
   if (tab === 'schedule') {
     renderCountdown();
     renderSessionHistory();
-    if (state.mode === 'guided') renderGuidedWeeks(); else renderFreestyle();
+    renderActiveSchedule();
   }
+}
+
+function applyModeUI(mode) {
+  ['guided','kb','free'].forEach(m => {
+    const btn = document.getElementById('mode-' + m);
+    if (btn) btn.classList.toggle('active', mode === m);
+    const view = document.getElementById(m + '-view');
+    if (view) view.style.display = mode === m ? 'block' : 'none';
+  });
+}
+
+function renderActiveSchedule() {
+  if (state.mode === 'kb') renderKbWeeks();
+  else if (state.mode === 'free') renderFreestyle();
+  else renderGuidedWeeks();
 }
 
 function setMode(mode) {
   state.mode = mode;
   saveState();
-  document.getElementById('mode-guided').classList.toggle('active', mode === 'guided');
-  document.getElementById('mode-free').classList.toggle('active', mode === 'free');
-  document.getElementById('guided-view').style.display = mode === 'guided' ? 'block' : 'none';
-  document.getElementById('free-view').style.display = mode === 'free' ? 'block' : 'none';
-  if (mode === 'free') renderFreestyle();
+  applyModeUI(mode);
+  renderActiveSchedule();
+  renderCountdown();
 }
 
 function refreshCurrentTab() {
   renderCountdown();
   if (currentTab === 'schedule') {
     renderSessionHistory();
-    if (state.mode === 'guided') renderGuidedWeeks();
-    else renderFreestyle();
+    renderActiveSchedule();
   } else if (currentTab === 'ruck') {
     renderOutLogHistory();
   } else if (currentTab === 'stats') {
@@ -3628,10 +4046,7 @@ function init() {
   renderOutLogHistory();
 
   // Set mode
-  document.getElementById('mode-guided').classList.toggle('active', state.mode === 'guided');
-  document.getElementById('mode-free').classList.toggle('active', state.mode === 'free');
-  document.getElementById('guided-view').style.display = state.mode === 'guided' ? 'block' : 'none';
-  document.getElementById('free-view').style.display = state.mode === 'free' ? 'block' : 'none';
+  applyModeUI(state.mode);
 
   showTab('schedule');
   initNavHistory();
