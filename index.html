@@ -336,6 +336,35 @@ html, body {
 .day-dot.ruck { border-color: var(--orange); color: var(--orange); }
 .day-dot.zone2 { border-color: var(--green2); color: var(--green2); }
 
+/* ── EXPANDING WEEK CARD ── */
+.week-chevron { margin-left: auto; color: var(--text3); font-size: 14px; transition: transform 0.2s; transform: rotate(-90deg); }
+.week-card.open .week-chevron { transform: rotate(0deg); color: var(--gold); }
+.week-day-list { margin-top: 10px; border-top: 1px solid var(--border); animation: weekOpen 0.18s ease-out; }
+@keyframes weekOpen { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+.week-day-row { display: flex; align-items: center; gap: 12px; padding: 10px 16px; border-bottom: 1px solid var(--border); cursor: pointer; }
+.week-day-row:last-child { border-bottom: none; }
+.week-day-row:active { background: var(--bg3); }
+.week-day-row .day-dot { flex: 0 0 32px; width: 32px; height: 32px; max-width: 32px; font-size: 9px; }
+.week-day-info { flex: 1; min-width: 0; }
+.week-day-name { font-size: 14px; font-weight: 600; color: var(--text); }
+.week-day-meta { font-size: 12px; color: var(--text3); margin-top: 2px; }
+.week-day-go { color: var(--text3); font-size: 18px; transition: transform 0.2s; }
+.week-day-row.open { border-bottom: none; }
+.week-day-row.open .week-day-go { transform: rotate(90deg); color: var(--gold); }
+.day-detail { margin: 0 12px 12px; padding: 4px 12px 12px; background: var(--bg3); border-radius: 10px; border-bottom: 1px solid var(--border); animation: weekOpen 0.18s ease-out; cursor: default; }
+.day-detail-block { padding-top: 10px; }
+.day-detail-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
+.day-detail-title { font-size: 13px; font-weight: 700; color: var(--text); flex: 1; min-width: 0; }
+.day-detail-time { font-size: 11px; color: var(--text3); }
+.day-detail-ex { padding: 6px 0 6px 2px; }
+.day-detail-ex-name { font-size: 13px; font-weight: 600; color: var(--gold); }
+.day-detail-ex-text { font-size: 12px; color: var(--text2); line-height: 1.5; margin-top: 2px; }
+.day-detail-ex-note { font-size: 11px; color: var(--text3); font-style: italic; margin-top: 3px; }
+.day-detail-actions { display: flex; gap: 8px; margin-top: 12px; }
+.day-detail-btn { flex: 1; padding: 11px 8px; border-radius: 8px; border: 1px solid var(--green2); background: var(--green); color: #fff; font-family: var(--font-display); font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; }
+.day-detail-btn.done { background: transparent; color: var(--green2); }
+.day-detail-btn.ghost { background: transparent; border-color: var(--border); color: var(--text2); }
+
 /* ── FREESTYLE CALENDAR ── */
 .freestyle-grid {
   display: grid;
@@ -2875,21 +2904,17 @@ function renderKbWeeks() {
     }
     const isCurrent = week.week === currentWeek;
     const done = week.days.filter((_, i) => state.completedDays[planKey(plan, week.week, DAY_KEYS[i])]).length;
-    html += `<div class="week-card ${isCurrent ? 'current' : ''}" onclick="openWeek(${week.week}, 'kb')">
+    const open = isWeekOpen('kb', week.week);
+    html += `<div class="week-card ${isCurrent ? 'current' : ''} ${open ? 'open' : ''}" onclick="toggleWeek(${week.week}, 'kb')">
       <div class="week-card-header">
         <span class="week-num-badge" style="${week.hunt ? 'background:#c8a84b;color:#0f0f08' : ''}">WK ${week.week}</span>
         <div class="week-info">
           <div class="week-title-text">${week.label}</div>
           <div class="week-meta">${week.note} · ${done}/${week.days.filter(d => d !== 'rest').length} done</div>
         </div>
+        <span class="week-chevron">▾</span>
       </div>
-      <div class="week-progress-row">
-        ${week.days.map((dayType, i) => {
-          const isDone = state.completedDays[planKey(plan, week.week, DAY_KEYS[i])];
-          const dtm = DAY_TYPE_MAP[dayType] || DAY_TYPE_MAP.rest;
-          return `<div class="day-dot ${isDone ? 'done' : dtm.dot}" title="${dtm.label}" onclick="event.stopPropagation(); quickToggle(${week.week}, '${DAY_KEYS[i]}', '${dayType}', 'kb')">${isDone ? '✓' : DAY_LABELS[i]}</div>`;
-        }).join('')}
-      </div>
+      ${renderWeekDays(week, 'kb')}
     </div>`;
   });
   html += `
@@ -3153,7 +3178,8 @@ function renderGuidedWeeks() {
     const isCurrent = week.week === currentWeek;
     const completedThisWeek = week.days.filter((_, i) => state.completedDays[`w${week.week}-${DAY_KEYS[i]}`]).length;
 
-    html += `<div class="week-card ${isCurrent ? 'current' : ''}" onclick="openWeek(${week.week})">
+    const open = isWeekOpen('guided', week.week);
+    html += `<div class="week-card ${isCurrent ? 'current' : ''} ${open ? 'open' : ''}" onclick="toggleWeek(${week.week}, 'guided')">
       <div class="week-card-header">
         <span class="week-num-badge" style="${week.deload ? 'background:#6b3a8b' : week.hunt ? 'background:#c8a84b;color:#0f0f08' : ''}">WK ${week.week}</span>
         <div class="week-info">
@@ -3161,15 +3187,9 @@ function renderGuidedWeeks() {
           <div class="week-meta">${week.note} · ${completedThisWeek}/${week.days.filter(d => d !== 'rest').length} done</div>
         </div>
         ${isCurrent ? `<button class="week-journal-btn" onclick="event.stopPropagation(); showTab('ruck')" title="Open Journal">📓</button>` : ''}
+        <span class="week-chevron">▾</span>
       </div>
-      <div class="week-progress-row">
-        ${week.days.map((dayType, i) => {
-          const isDone = state.completedDays[`w${week.week}-${DAY_KEYS[i]}`];
-          const dtm = DAY_TYPE_MAP[dayType] || DAY_TYPE_MAP.rest;
-          const dotClass = isDone ? 'done' : dtm.dot;
-          return `<div class="day-dot ${dotClass}" title="${dtm.label}" onclick="event.stopPropagation(); quickToggle(${week.week}, '${DAY_KEYS[i]}', '${dayType}')">${isDone ? '✓' : DAY_LABELS[i]}</div>`;
-        }).join('')}
-      </div>
+      ${renderWeekDays(week, 'guided')}
     </div>`;
   });
 
@@ -3837,6 +3857,87 @@ function renderSessionHistory() {
 // ═══════════════════════════════════════════════
 // WEEK DETAIL — opens sheet to pick a day
 // ═══════════════════════════════════════════════
+// Week cards expand in place: collapsed shows the 7 day bubbles,
+// expanded lists each day with its bubble. Tap the card again to collapse.
+const openWeeks = new Set();
+function isWeekOpen(plan, weekNum) { return openWeeks.has(`${plan}-${weekNum}`); }
+
+// Tapping a day row inside an open week expands that day's workout in place.
+const openDays = new Set();
+function rerenderPlan(plan) { if (plan === 'kb') renderKbWeeks(); else renderGuidedWeeks(); }
+function tapDayRow(weekNum, dayKey, dayType, plan) {
+  if (!WORKOUTS[dayType]) { handleDayTap(weekNum, dayKey, dayType, plan); return; }
+  const k = `${plan}-${weekNum}-${dayKey}`;
+  if (openDays.has(k)) openDays.delete(k); else openDays.add(k);
+  rerenderPlan(plan);
+}
+function toggleDayDone(weekNum, dayKey, dayType, plan) {
+  const key = planKey(plan, weekNum, dayKey);
+  if (state.completedDays[key]) unmarkDone(key); else markDone(key, dayType);
+  saveState();
+  rerenderPlan(plan);
+  renderCountdown();
+}
+function renderDayDetail(week, i, dayType, plan) {
+  const w = WORKOUTS[dayType];
+  const dayKey = DAY_KEYS[i];
+  const isDone = state.completedDays[planKey(plan, week.week, dayKey)];
+  const args = `${week.week}, '${dayKey}', '${dayType}', '${plan}'`;
+  return `<div class="day-detail" onclick="event.stopPropagation()">
+    ${w.blocks.map(block => `
+      <div class="day-detail-block">
+        <div class="day-detail-head">
+          <span class="block-badge ${block.badge}">${block.label}</span>
+          <span class="day-detail-title">${block.title}</span>
+          ${block.time ? `<span class="day-detail-time">${block.time}</span>` : ''}
+        </div>
+        ${block.exercises.map(ex => `
+          <div class="day-detail-ex">
+            <div class="day-detail-ex-name">${ex.name}</div>
+            <div class="day-detail-ex-text">${ex.detail}</div>
+            ${ex.note ? `<div class="day-detail-ex-note">${ex.note}</div>` : ''}
+          </div>`).join('')}
+      </div>`).join('')}
+    <div class="day-detail-actions">
+      <button class="day-detail-btn ${isDone ? 'done' : ''}" onclick="event.stopPropagation(); toggleDayDone(${args})">${isDone ? '✓ Completed' : 'Mark Complete'}</button>
+      <button class="day-detail-btn ghost" onclick="event.stopPropagation(); openWorkout('${dayType}', '${planKey(plan, week.week, dayKey)}')">Log & Timer ›</button>
+    </div>
+  </div>`;
+}
+
+function toggleWeek(weekNum, plan = 'guided') {
+  const k = `${plan}-${weekNum}`;
+  if (openWeeks.has(k)) openWeeks.delete(k); else openWeeks.add(k);
+  if (plan === 'kb') renderKbWeeks(); else renderGuidedWeeks();
+}
+
+function renderWeekDays(week, plan) {
+  const dot = (dayType, i) => {
+    const isDone = state.completedDays[planKey(plan, week.week, DAY_KEYS[i])];
+    const dtm = DAY_TYPE_MAP[dayType] || DAY_TYPE_MAP.rest;
+    return `<div class="day-dot ${isDone ? 'done' : dtm.dot}" title="${dtm.label}" onclick="event.stopPropagation(); quickToggle(${week.week}, '${DAY_KEYS[i]}', '${dayType}', '${plan}')">${isDone ? '✓' : DAY_LABELS[i]}</div>`;
+  };
+  if (!isWeekOpen(plan, week.week)) {
+    return `<div class="week-progress-row">${week.days.map(dot).join('')}</div>`;
+  }
+  const names = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+  return `<div class="week-day-list">${week.days.map((dayType, i) => {
+    const dtm = DAY_TYPE_MAP[dayType] || DAY_TYPE_MAP.rest;
+    const w = WORKOUTS[dayType];
+    const isDone = state.completedDays[planKey(plan, week.week, DAY_KEYS[i])];
+    const meta = isDone ? 'Completed ✓' : w ? w.meta : (dayType === 'rest' ? 'Rest day' : 'Tap to mark done');
+    const dayOpen = !!w && openDays.has(`${plan}-${week.week}-${DAY_KEYS[i]}`);
+    return `<div class="week-day-row ${dayOpen ? 'open' : ''}" onclick="event.stopPropagation(); tapDayRow(${week.week}, '${DAY_KEYS[i]}', '${dayType}', '${plan}')">
+      ${dot(dayType, i)}
+      <div class="week-day-info">
+        <div class="week-day-name">${names[i]} — ${dtm.label}</div>
+        <div class="week-day-meta">${meta}</div>
+      </div>
+      <span class="week-day-go">${w ? '›' : ''}</span>
+    </div>${dayOpen ? renderDayDetail(week, i, dayType, plan) : ''}`;
+  }).join('')}</div>`;
+}
+
 function openWeek(weekNum, plan = 'guided') {
   const week = planSchedule(plan)[weekNum - 1];
   if (!week) return;
