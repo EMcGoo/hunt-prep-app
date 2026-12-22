@@ -5,8 +5,8 @@
   "start_url": "/hunt-prep-app/",
   "scope": "/hunt-prep-app/",
   "display": "standalone",
-  "background_color": "#0f0f08",
-  "theme_color": "#1a1a0e",
+  "background_color": "#0c2021",
+  "theme_color": "#153a3b",
   "orientation": "portrait",
   "icons": [
     {

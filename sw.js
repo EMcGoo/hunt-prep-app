@@ -1,5 +1,5 @@
 // Bump this on every deploy so old cached files are cleared.
-const CACHE_NAME = 'huntprep-v5';
+const CACHE_NAME = 'huntprep-v6';
 const ASSETS = [
   '/hunt-prep-app/',
   '/hunt-prep-app/index.html',
