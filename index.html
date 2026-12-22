@@ -96,6 +96,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .wel-scene { background: #153a3b; padding-top: var(--safe-top); flex: none; }
 .wel-scene svg { display: block; width: 100%; height: auto; }
 .wel-tall svg { height: 52vh; }
+.wel-short svg { height: 216px; }
 .wel-body { padding: 10px 24px 24px; flex: 1; }
 .wel h1 { font: 700 42px/1 var(--font-display); color: #fff; }
 .wel p { font-size: 18px; color: var(--text2); margin-top: 14px; }
@@ -143,7 +144,10 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 #hunt-date-input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; }
 .hero-progress-track { height: 6px; background: #24403f; border-radius: 3px; margin: 2px 0 6px; overflow: hidden; }
 .hero-progress-fill { height: 100%; width: 0; min-width: 6px; background: var(--gold); border-radius: 3px; transition: width .6s ease; }
-.hero-meta { display: flex; justify-content: space-between; font-size: 14px; color: var(--text3); }
+.hero-meta { display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: var(--text3); }
+.start-btn { display: flex; gap: 8px; min-height: 44px; margin: -12px 0; padding: 0; border: 0; background: none; align-items: center; }
+.start-input { width: 100%; min-height: 52px; border-radius: 12px; border: 1.5px solid var(--line-strong); background: var(--bg); color: #fff; color-scheme: dark; padding: 0 14px; font-size: 18px; margin: 8px 0 14px; -webkit-appearance: none; appearance: none; }
+.start-label { display: block; font-weight: 600; margin-top: 16px; }
 
 /* ── MODES ── */
 .mode-toggle { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 16px 0; }
@@ -407,7 +411,7 @@ try {
     <div class="wel-scene wel-tall"><svg role="img" aria-label="Bull elk standing on a ridge" preserveAspectRatio="xMidYMax slice" viewBox="0 0 390 510"><use href="#scene-tall" width="390" height="510"/></svg></div>
     <div class="wel-body">
       <h1>Be ready on<br>opening day</h1>
-      <p>A 21-week plan that counts back from your hunt and builds the legs, lungs and strength to pack out what you tag.</p>
+      <p>A training plan that fits the weeks before your hunt and builds the legs, lungs and strength to pack out what you tag.</p>
     </div>
     <div class="wel-foot"><div class="wel-dots" role="img" aria-label="Step 1 of 3"><span class="on"></span><span></span><span></span></div><button class="btn-main" onclick="welcomeStep(2)">Next</button></div>
   </section>
@@ -423,12 +427,13 @@ try {
   </section>
   <section class="wel" id="wel-3">
     <div class="wel-top"><button class="wel-skip" onclick="finishWelcome(false)">Skip</button></div>
-    <div class="wel-scene"><svg viewBox="0 0 390 300" aria-hidden="true"><use href="#scene" width="390" height="300"/></svg></div>
+    <div class="wel-scene wel-short"><svg viewBox="0 0 390 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><use href="#scene-mid" width="390" height="300"/></svg></div>
     <div class="wel-body">
       <h1>When does your season open?</h1>
       <label for="wel-date">Opening day</label>
       <input type="date" id="wel-date" onchange="updateWelcomeCount()">
-      <div class="wel-count"><strong id="wel-days">--</strong><p id="wel-note"></p></div>
+      <div class="wel-count"><strong id="wel-days">--</strong><p>days away</p></div>
+      <div class="choice" id="wel-start"></div>
     </div>
     <div class="wel-foot"><div class="wel-dots" role="img" aria-label="Step 3 of 3"><span></span><span></span><span class="on"></span></div><button class="btn-main" onclick="finishWelcome(true)">Start training</button></div>
   </section>
@@ -469,7 +474,7 @@ try {
     <div class="content">
       <label class="hero-date" for="hunt-date-input"><span id="hero-date-text">Sep 15</span><span class="hero-date-edit">Change</span><input type="date" id="hunt-date-input" aria-label="Opening day" onchange="setHuntDate(this.value)"></label>
       <div class="hero-progress-track"><div class="hero-progress-fill" id="hero-progress-fill"></div></div>
-      <div class="hero-meta"><span id="hero-week"></span><span id="weeks-left"></span></div>
+      <div class="hero-meta"><button class="start-btn" onclick="openStartSheet()"><span id="hero-week"></span><span class="hero-date-edit">Change</span></button><span id="weeks-left"></span></div>
 
       <div class="mode-toggle">
         <button class="mode-btn active" id="mode-guided" onclick="setMode('guided')"><span data-ico="mountain"></span>Guided</button>
@@ -1795,24 +1800,24 @@ const SCHEDULE = [
     days: ['upper','easyrun','balance','rest','archery','zone2','rest'] },
   { week: 20, phase: 'Taper', label: 'Final tune-up — nothing heavy this week', note: '30 lb · 60 min easy',
     days: ['upper','easyrun','rest','balance','archery','zone2','rest'] },
-  { week: 21, phase: 'Hunt week', label: 'Stay loose — the work is done', note: 'September · elk season', hunt: true,
+  { week: 21, phase: 'Hunt week', label: 'Stay loose — the work is done', note: 'Your season opens', hunt: true,
     days: ['upper','walk','rest','rest','archery','hunt','hunt'] },
 ];
 
 const RUCK_DATA = [
-  { weeks: 'Weeks 1–2', spec: '25 lb · 60–75 min', detail: 'Establish the pattern. Use your actual hunting boots now — your feet need 21 weeks to adapt. Easy pace, nasal breathing only. Step-ups with the pack start week 1.' },
-  { weeks: 'Weeks 3–4', spec: '25–30 lb · 75–90 min', detail: 'Add 5 lb and 15 minutes. Find uneven terrain. Your first archery sessions are also this week — the combination of ruck load and shoulder work is intentional.' },
-  { weeks: 'Week 5', spec: '30 lb · 2 hours', detail: 'First long ruck. If you feel strong in the last 30 minutes, the weight is right. If you are struggling at 60 minutes, it is too heavy.' },
-  { weeks: 'Week 6 (Deload)', spec: 'Light pack · easy 60 min', detail: 'Deload week — easy hike only, no max effort. Let the body absorb 5 weeks of adaptation. This rest is why week 7 will feel surprisingly strong.' },
-  { weeks: 'Weeks 7–9', spec: '35–45 lb · 2–3 hrs', detail: 'Build phase. Significant jump in duration. This is where aerobic base builds in earnest. Add intentional vertical — find the steepest hills near you. Slow down before losing nasal breathing.' },
-  { weeks: 'Weeks 10–11', spec: '45–50 lb · 3–4 hrs with descents', detail: 'Critical phase: loaded descents start now. Downhill under 50 lbs is where hunters blow up their knees. Legblaster sessions are running parallel — the eccentric quad work here is specifically designed for this.' },
-  { weeks: 'Week 12 (Deload)', spec: 'Light pack · easy 60 min', detail: 'Second deload before the hardest phase. Do not skip this. Recovery is not weakness — it is when adaptation actually happens.' },
-  { weeks: 'Weeks 13–14', spec: '50 lb · 4–5 hrs with vertical', detail: 'Hunt Specific phase. Long rucks are the most specific hunt prep you can do. Week 14 Saturday is a mini-event: ruck, then shoot your bow. This simulates the actual hunt scenario.' },
-  { weeks: 'Weeks 15–16', spec: '50 lb · back-to-back days', detail: 'Weekend ruck Saturday AND Sunday. Consecutive hunt days under load. Day 2 always hurts more — now your body will recognize that feeling instead of being shocked by it.' },
-  { weeks: 'Week 17 (Deload)', spec: 'Light loads · partial deload', detail: 'Partial deload — step down to 70% volume. You are 4 weeks from September. The fitness is built. Everything from here is about feeling sharp.' },
-  { weeks: 'Weeks 18–19', spec: '35–40 lb · 60–90 min', detail: 'Taper phase. Drop pack weight and duration significantly. You are not building fitness anymore — you are converting all that work into freshness. Keep the intensity on short efforts.' },
-  { weeks: 'Week 20', spec: '30 lb · 60 min easy', detail: 'Final tune-up. One easy ruck to keep the legs moving. Nothing heavy. This week should feel almost too easy — that is exactly right.' },
-  { weeks: 'Week 21 (Hunt)', spec: 'Walk only — no pack', detail: 'Do not ruck during hunt week. Walk to stay loose, shoot your bow daily, and get your head right. The 20 weeks of work are in your legs now. Trust it.' },
+  { from: 1, to: 2, tag: '', spec: '25 lb · 60–75 min', detail: 'Establish the pattern. Use your actual hunting boots now — your feet need the time to adapt. Easy pace, nasal breathing only. Step-ups with the pack start week 1.' },
+  { from: 3, to: 4, tag: '', spec: '25–30 lb · 75–90 min', detail: 'Add 5 lb and 15 minutes. Find uneven terrain. Your first archery sessions start now too — the combination of ruck load and shoulder work is intentional.' },
+  { from: 5, to: 5, tag: '', spec: '30 lb · 2 hours', detail: 'First long ruck. If you feel strong in the last 30 minutes, the weight is right. If you are struggling at 60 minutes, it is too heavy.' },
+  { from: 6, to: 6, tag: 'deload', spec: 'Light pack · easy 60 min', detail: 'Deload week — easy hike only, no max effort. Let your body absorb the work so far. This rest is why next week will feel surprisingly strong.' },
+  { from: 7, to: 9, tag: '', spec: '35–45 lb · 2–3 hrs', detail: 'Build phase. Significant jump in duration. This is where aerobic base builds in earnest. Add intentional vertical — find the steepest hills near you. Slow down before losing nasal breathing.' },
+  { from: 10, to: 11, tag: '', spec: '45–50 lb · 3–4 hrs with descents', detail: 'Critical phase: loaded descents start now. Downhill under 50 lbs is where hunters blow up their knees. Legblaster sessions are running parallel — the eccentric quad work here is specifically designed for this.' },
+  { from: 12, to: 12, tag: 'deload', spec: 'Light pack · easy 60 min', detail: 'Second deload before the hardest phase. Do not skip this. Recovery is not weakness — it is when adaptation actually happens.' },
+  { from: 13, to: 14, tag: '', spec: '50 lb · 4–5 hrs with vertical', detail: 'Hunt Specific phase. Long rucks are the most specific hunt prep you can do. One Saturday is a mini-event: ruck, then shoot your bow. This simulates the actual hunt scenario.' },
+  { from: 15, to: 16, tag: '', spec: '50 lb · back-to-back days', detail: 'Weekend ruck Saturday AND Sunday. Consecutive hunt days under load. Day 2 always hurts more — now your body will recognize that feeling instead of being shocked by it.' },
+  { from: 17, to: 17, tag: 'deload', spec: 'Light loads · partial deload', detail: 'Partial deload — step down to 70% volume. Your season is close. The fitness is built. Everything from here is about feeling sharp.' },
+  { from: 18, to: 19, tag: '', spec: '35–40 lb · 60–90 min', detail: 'Taper phase. Drop pack weight and duration significantly. You are not building fitness anymore — you are converting all that work into freshness. Keep the intensity on short efforts.' },
+  { from: 20, to: 20, tag: '', spec: '30 lb · 60 min easy', detail: 'Final tune-up. One easy ruck to keep the legs moving. Nothing heavy. This week should feel almost too easy — that is exactly right.' },
+  { from: 21, to: 21, tag: 'hunt', spec: 'Walk only — no pack', detail: 'Do not ruck during hunt week. Walk to stay loose, shoot your bow daily, and get your head right. The work is in your legs now. Trust it.' },
 ];
 
 
@@ -2051,7 +2056,7 @@ const KB_PHASES = [
   { name: 'Foundation', from: 1, to: 6, color: '#4a7c3f', text: 'Simple & Sinister on Mon/Wed/Fri: 100 swings + 10 get-ups. Week 1 doubles as a test week to pick your swing, get-up and press bells.' },
   { name: 'Strength', from: 7, to: 18, color: '#c8a84b', text: 'Rite of Passage clean-and-press ladders with pull-ups on heavy, light and medium days. Goal: strict press approaching half your bodyweight.' },
   { name: 'Strong Endurance', from: 19, to: 26, color: '#3a7a9a', text: 'Plan 025: 5 swings every minute on 80/60/100% days, light strength on Tue/Thu. Repeatable power with a bigger aerobic engine.' },
-  { name: 'Pre-Season', from: 27, to: 36, color: '#8b2020', text: 'Q&D 033C swings + dips, ruck + step-ups, a weekly kettlebell mile and a long Saturday hill ruck. Week 36 is opener week: taper.' },
+  { name: 'Pre-Season', from: 27, to: 36, color: '#8b2020', text: 'Q&D 033C swings + dips, ruck + step-ups, a weekly kettlebell mile and a long Saturday hill ruck. The last week is a taper.' },
 ];
 
 const KB_DAYS = {
@@ -2087,7 +2092,7 @@ const KB_SCHEDULE = Array.from({ length: KB_LEN }, (_, i) => {
     'Pre-Season': ['033C + rucks + step-ups', 'Roll the dice Mon/Wed/Fri'],
   })[phase.name];
   if (week === KB_LEN) {
-    return { week, phase: 'Opener week', label: 'Taper — the work is done', note: 'Nothing hard after Wednesday', hunt: true,
+    return { week, phase: 'Final week', label: 'Taper — the work is done', note: 'Nothing hard after Wednesday', hunt: true,
       days: ['kb_taper','kb_run','kb_taper','rest','rest','hunt','hunt'] };
   }
   return { week, phase: phase.name, label, note, days: KB_DAYS[phase.name] };
@@ -2095,13 +2100,73 @@ const KB_SCHEDULE = Array.from({ length: KB_LEN }, (_, i) => {
 
 // ── Plan helpers (guided 21-week vs kettlebell 36-week) ──
 function activePlan() { return state.mode === 'kb' ? 'kb' : 'guided'; }
-function planSchedule(plan) { return plan === 'kb' ? KB_SCHEDULE : SCHEDULE; }
-function planLen(plan) { return plan === 'kb' ? KB_LEN : 21; }
+function planSchedule(plan) { return plan === 'kb' ? KB_SCHEDULE : fitPlan(planLen('guided')); }
+function planLen(plan) {
+  if (plan === 'kb') return KB_LEN;
+  if (!state.planStart) return 21;
+  return Math.max(1, weeksBetween(planStartDate('guided'), mondayOf(getHuntDate())) + 1);
+}
+
+// The Monday a plan begins. With no date chosen, it counts back so the last week is hunt week.
+function planStartDate(plan) {
+  const chosen = plan === 'kb' ? state.kbStart : state.planStart;
+  return chosen ? mondayOf(parseISODate(chosen)) : standardStart(plan, getHuntDate());
+}
+function standardStart(plan, hunt) { return addDays(mondayOf(hunt), -7 * ((plan === 'kb' ? KB_LEN : 21) - 1)); }
+
+// ── Fit the 21-week plan to the weeks a hunter has ──
+// Each list holds weeks of SCHEDULE. Shorter plans drop weeks but always start light,
+// never add more than about 10 lb of pack at a time, and end easy.
+// Under 12 weeks, the long 50 lb rucks are left out.
+const FIT = {
+  20: [1,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21],
+  19: [1,3,4,5,6,7,8,9,10,11,12,13,14,16,17,18,19,20,21],
+  18: [1,3,4,5,6,7,8,9,10,11,12,13,14,16,17,18,20,21],
+  17: [1,3,4,5,6,7,8,10,11,12,13,14,16,17,18,20,21],
+  16: [1,3,5,6,7,8,10,11,12,13,14,16,17,18,20,21],
+  15: [1,3,5,6,7,8,10,11,12,14,16,17,18,20,21],
+  14: [1,3,5,6,7,10,11,12,14,16,17,18,20,21],
+  13: [1,3,5,6,7,10,11,12,14,16,17,20,21],
+  12: [1,3,5,6,7,10,11,12,14,16,20,21],
+  11: [1,3,5,6,7,8,10,11,12,20,21],
+  10: [1,3,5,6,7,8,10,12,20,21],
+  9: [1,3,5,6,7,8,10,20,21],
+  8: [1,3,5,6,7,8,20,21],
+  7: [1,3,5,7,8,20,21],
+  6: [1,3,5,7,20,21],
+  5: [1,3,5,20,21],
+  4: [1,3,20,21],
+  3: [1,20,21],
+  2: [20,21],
+  1: [21],
+};
+const REPEAT_LABELS = {
+  3: 'Hold your base — steady rucks and archery',
+  4: 'Hold your base — tempo run week',
+  5: 'Hold your base — biggest week, then ease off',
+  6: 'Deload — let the work sink in',
+};
+function fitPlan(len) {
+  if (len === 21) return SCHEDULE.map(w => ({ ...w, from: w.week }));
+  let picks = FIT[len], repeats = [];
+  if (len > 21) {
+    // Extra weeks repeat the base between weeks 6 and 7, with an easy week every fourth or so
+    const extra = len - 21;
+    repeats = [[], [5], [5, 6], [4, 5, 6]][extra % 4].slice();
+    for (let i = 0; i < Math.floor(extra / 4); i++) repeats.push(3, 4, 5, 6);
+    picks = [1, 2, 3, 4, 5, 6, ...repeats, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21];
+  }
+  return picks.map((from, i) => {
+    const w = SCHEDULE[from - 1];
+    const repeated = len > 21 && i >= 6 && i < 6 + repeats.length;
+    return { ...w, from, week: i + 1, label: repeated || from === 6 ? REPEAT_LABELS[from] : w.label };
+  });
+}
 function planKey(plan, weekNum, dayKey) { return `${plan === 'kb' ? 'kb' : 'w'}${weekNum}-${dayKey}`; }
 
 function renderKbWeeks() {
   const plan = 'kb';
-  const currentWeek = getCurrentWeek(KB_LEN);
+  const currentWeek = getCurrentWeek('kb');
   const container = document.getElementById('kb-weeks-list');
   if (!container) return;
   let html = `
@@ -2147,6 +2212,8 @@ let state = {
   outLogs: [],      // array of { type:'ruck'|'run', date, packLb, distMi, elevFt, durMin, rpe }
   completedAt: {},  // key -> local date (YYYY-MM-DD) the session was marked done
   huntDate: null,   // YYYY-MM-DD opening day
+  planStart: null,  // YYYY-MM-DD chosen start of the hunt plan; null = count back 21 weeks
+  kbStart: null,    // the same for the kettlebell program; null = count back 36 weeks
   startDate: null,  // kept for older saves; no longer drives the current week
 };
 
@@ -2164,6 +2231,15 @@ function weekStartISO(d = new Date()) {
   const dow = (x.getDay() + 6) % 7; // Monday = 0
   x.setDate(x.getDate() - dow);
   return isoDate(x);
+}
+function mondayOf(d) { return addDays(d, -((d.getDay() + 6) % 7)); }
+function addDays(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
+function weeksBetween(a, b) { return Math.round((b - a) / (7 * 24 * 60 * 60 * 1000)); }
+function shortDate(d) { return d.toLocaleDateString('en-US', { month: 'long', day: 'numeric' }); }
+// "Start now" means this week, or next Monday once the week is nearly over (Friday on)
+function startNowDate() {
+  const now = new Date();
+  return addDays(mondayOf(now), (now.getDay() + 6) % 7 >= 4 ? 7 : 0);
 }
 function defaultHuntDate() {
   const now = new Date();
@@ -2217,27 +2293,23 @@ function getDaysToHunt() {
   return Math.max(0, Math.round((getHuntDate() - today) / (24 * 60 * 60 * 1000)));
 }
 
-// The 21-week plan is counted backward from opening day: week 21 is hunt week.
-// The kettlebell plan works the same way over 36 weeks.
-function getCurrentWeek(len) {
-  len = len || planLen(activePlan());
-  const weeksOut = Math.ceil(getDaysToHunt() / 7);
-  return Math.min(Math.max(len - weeksOut + 1, 1), len);
+// Weeks run Monday to Sunday, counted from the Monday the plan starts.
+function getCurrentWeek(plan = activePlan()) {
+  const week = weeksBetween(planStartDate(plan), mondayOf(new Date())) + 1;
+  return Math.min(Math.max(week, 1), planLen(plan));
 }
+function planStarted(plan) { return mondayOf(new Date()) >= planStartDate(plan); }
 
 function setHuntDate(value) {
   if (!value) return;
   state.huntDate = value;
   saveState();
+  openWeeks.clear();
+  openDays.clear();
   renderCountdown();
   renderGuidedWeeks();
   renderKbWeeks();
   if (currentTab === 'stats') renderStats();
-}
-
-function planStartText(hunt, len) {
-  const d = new Date(hunt.getFullYear(), hunt.getMonth(), hunt.getDate() - len * 7);
-  return d.toLocaleDateString('en-US', { month: 'long', day: 'numeric' });
 }
 
 function getCompletedCount() {
@@ -2249,7 +2321,7 @@ function getStreak() {
   let streak = 0;
   const plan = activePlan();
   const sched = planSchedule(plan);
-  const cw = getCurrentWeek(planLen(plan));
+  const cw = getCurrentWeek(plan);
   for (let i = cw - 1; i >= 0; i--) {
     const week = sched[i];
     const nonRest = week.days.filter(d => d !== 'rest');
@@ -2263,7 +2335,7 @@ function getStreak() {
 
 function getWeeklyStats() {
   const plan = activePlan();
-  const currentWeek = getCurrentWeek(planLen(plan));
+  const currentWeek = getCurrentWeek(plan);
   const week = planSchedule(plan)[currentWeek - 1];
   if (!week) return { gym: 0, runs: 0, walks: 0, total: 0, gymTotal: 0, runTotal: 0, walkTotal: 0 };
   const gymTypes = ['fullbody','upper','legs','core','push','pull','bagday','archery','conditioning','gripcarry','stepups','legblaster','balance','kb_ss','kb_rop_heavy','kb_rop_light','kb_rop_medium','kb_025_med','kb_025_low','kb_025_test','kb_strength_run','kb_033c','kb_taper','kb_mile'];
@@ -2333,22 +2405,23 @@ Object.assign(DAY_TYPE_MAP, {
 function renderCountdown() {
   const days = getDaysToHunt();
   const weeks = Math.floor(days / 7);
-  const len = planLen(activePlan());
-  const currentWeek = getCurrentWeek(len);
+  const plan = activePlan();
+  const len = planLen(plan);
+  const currentWeek = getCurrentWeek(plan);
 
   // Hero countdown
   const daysEl = document.getElementById('days-left');
   const weeksEl = document.getElementById('weeks-left');
   const hwEl = document.getElementById('hero-week');
   if (daysEl) daysEl.textContent = days;
-  if (weeksEl) weeksEl.textContent = weeks === 1 ? '1 week to go' : `${weeks} weeks to go`;
-  if (hwEl) hwEl.textContent = days > len * 7 ? `Plan starts ${planStartText(getHuntDate(), len)}` : `Week ${currentWeek} of ${len}`;
+  if (weeksEl) weeksEl.textContent = weeks > 1 ? `${weeks} weeks to go` : weeks === 1 ? '1 week to go' : days ? 'Almost here' : 'Good luck out there';
+  if (hwEl) hwEl.textContent = planStarted(plan) ? `Week ${currentWeek} of ${len}` : `Plan starts ${shortDate(planStartDate(plan))}`;
   const hdt = document.getElementById('hero-date-text');
   if (hdt) hdt.textContent = getHuntDate().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
   const hdi = document.getElementById('hunt-date-input');
   if (hdi) hdi.value = state.huntDate || defaultHuntDate();
 
-  // Progress bar: weeks completed out of 21
+  // Progress bar: weeks completed
   const fill = document.getElementById('hero-progress-fill');
   if (fill) {
     const pct = Math.min(100, Math.round(((currentWeek - 1) / len) * 100));
@@ -2401,17 +2474,17 @@ function weekCard(week, plan, currentWeek) {
 
 // Today's day button gets a gold outline once the plan is under way
 function isToday(plan, weekNum, i) {
-  const len = planLen(plan);
-  return getDaysToHunt() <= len * 7 && weekNum === getCurrentWeek(len) && i === (new Date().getDay() + 6) % 7;
+  return planStarted(plan) && todayISO() < isoDate(addDays(planStartDate(plan), planLen(plan) * 7))
+    && weekNum === getCurrentWeek(plan) && i === (new Date().getDay() + 6) % 7;
 }
 
 function renderGuidedWeeks() {
-  const currentWeek = getCurrentWeek(21);
+  const currentWeek = getCurrentWeek('guided');
   const container = document.getElementById('weeks-list');
   let html = '';
   let lastPhase = '';
 
-  SCHEDULE.forEach(week => {
+  planSchedule('guided').forEach(week => {
     if (week.phase !== lastPhase) {
       html += `<div class="week-section-label ${week.deload ? 'deload' : week.hunt ? 'hunt' : ''}">${week.phase}</div>`;
       lastPhase = week.phase;
@@ -2582,13 +2655,28 @@ function renderOutLogHistory() {
 
 function renderRuck() {
   const list = document.getElementById('ruck-list');
-  list.innerHTML = RUCK_DATA.map(r => `
+  list.innerHTML = RUCK_DATA.filter(r => weekRange(r.from, r.to)).map(r => `
     <div class="ruck-card">
-      <div class="ruck-week-badge">${r.weeks}</div>
+      <div class="ruck-week-badge">${weekRange(r.from, r.to)}${r.tag ? ` (${r.tag})` : ''}</div>
       <div class="ruck-spec">${r.spec}</div>
       <div class="ruck-detail">${r.detail}</div>
     </div>
   `).join('');
+}
+
+const PHASES = [
+  { name: 'Base', from: 1, to: 6, text: 'Establish the pattern. Step-ups, balance and leg blasters start early, and rucks build from 25 toward 35 lb. Ends with an easy week when there’s time.' },
+  { name: 'Build', from: 7, to: 12, text: 'A heavier pack, plus intervals, hill sprints and bag day as the weeks allow. Pack weight climbs from 35 lb.' },
+  { name: 'Hunt Specific', from: 13, to: 17, text: 'Long rucks at 50 lb with vertical, a ruck-then-shoot day and back-to-back rucks, then an easier week if your plan has room.' },
+  { name: 'Taper', from: 18, to: 21, text: 'Volume drops, intensity stays sharp, archery stays regular. Arrive at opening day fresh, not carrying fatigue.' },
+];
+// Where weeks from-to of the full schedule land in this hunter's plan, such as "Weeks 1–4"
+function weekRange(from, to) {
+  const at = planSchedule('guided').filter(w => w.from >= from && w.from <= to).map(w => w.week);
+  if (!at.length) return '';
+  const runs = [];
+  at.forEach(n => { const last = runs[runs.length - 1]; if (last && last[1] === n - 1) last[1] = n; else runs.push([n, n]); });
+  return `${at.length > 1 ? 'Weeks' : 'Week'} ${runs.map(([a, b]) => a === b ? a : `${a}–${b}`).join(', ')}`;
 }
 
 function renderStats() {
@@ -2596,7 +2684,7 @@ function renderStats() {
   const totalDays = getDaysToHunt();
   const plan = activePlan();
   const len = planLen(plan);
-  const currentWeek = getCurrentWeek(len);
+  const currentWeek = getCurrentWeek(plan);
   const weekData = planSchedule(plan)[currentWeek - 1];
   const phaseName = weekData ? weekData.phase : 'Training';
 
@@ -2628,29 +2716,10 @@ function renderStats() {
         <h3>${p.name}</h3>
         <p>${p.text}</p>
       </div>`).join('');
-  } else document.getElementById('phase-breakdown').innerHTML = `
-    <div class="phase-card-stat">
-      <div class="phase-weeks">Weeks 1–6</div>
-      <h3>Base</h3>
-      <p>Establish the pattern. Step-ups, balance and leg blasters start early. Ruck builds from 25 to 35 lb. Archery enters in week 3. Deload in week 6.</p>
-    </div>
-    <div class="phase-card-stat">
-      <div class="phase-weeks">Weeks 7–12</div>
-      <h3>Build</h3>
-      <p>Heavier pack (35 to 50 lb), intervals, hill sprints and bag day. Loaded descents start in weeks 10–11. Deload in week 12.</p>
-    </div>
-    <div class="phase-card-stat">
-      <div class="phase-weeks">Weeks 13–17</div>
-      <h3>Hunt Specific</h3>
-      <p>Long rucks at 50 lb with vertical, a ruck-then-shoot mini-event in week 14, back-to-back rucks in week 16. Partial deload in week 17.</p>
-    </div>
-    <div class="phase-card-stat">
-      <div class="phase-weeks">Weeks 18–21</div>
-      <h3>Taper</h3>
-      <p>Volume drops, intensity stays sharp, archery stays daily. Arrive at opening day fresh, not carrying fatigue.</p>
-    </div>
-  `;
-
+  } else document.getElementById('phase-breakdown').innerHTML = PHASES.map(p => {
+    const weeks = weekRange(p.from, p.to);
+    return weeks ? `<div class="phase-card-stat"><div class="phase-weeks">${weeks}</div><h3>${p.name}</h3><p>${p.text}</p></div>` : '';
+  }).join('');
   // Streak — last 21 days
   const today = new Date();
   let streakHtml = '';
@@ -3298,6 +3367,11 @@ function renderActiveSchedule() {
 function setMode(mode) {
   state.mode = mode;
   if (mode !== 'guided') state.freeMode = mode; // Freestyle reopens where you left it
+  // First time in the kettlebell program with under 36 weeks to go: begin at week 1, not partway in
+  if (mode === 'kb' && !state.kbSeen) {
+    state.kbSeen = true;
+    if (!state.kbStart && isoDate(planStartDate('kb')) < isoDate(startNowDate())) state.kbStart = isoDate(startNowDate());
+  }
   saveState();
   applyModeUI(mode);
   renderActiveSchedule();
@@ -3329,10 +3403,11 @@ function enterApp() {
 
 // ── Welcome (first launch, or replayed from Help) ──
 let welcomeAt = 1;
-function startWelcome() {
-  let date = defaultHuntDate();
-  if (state.huntDate) date = state.huntDate;
-  document.getElementById('wel-date').value = date;
+let welcomeFirst = false;   // only a first launch asks when to start; later it's under Change
+let welcomeStart = 'now';
+function startWelcome(first = false) {
+  welcomeFirst = first;
+  document.getElementById('wel-date').value = state.huntDate || defaultHuntDate();
   updateWelcomeCount();
   welcomeStep(1);
 }
@@ -3347,14 +3422,63 @@ function updateWelcomeCount() {
   const hunt = parseISODate(value);
   const days = Math.max(0, Math.round((hunt - parseISODate(todayISO())) / 86400000));
   document.getElementById('wel-days').textContent = days;
-  document.getElementById('wel-note').textContent = days > 147
-    ? `days away. Your 21-week plan starts ${planStartText(hunt, 21)}. Until then, use Freestyle to stay in shape.`
-    : `days away. You’ll start at week ${Math.max(1, Math.min(21, 22 - Math.ceil(days / 7)))} of 21.`;
+  const box = document.getElementById('wel-start');
+  box.style.display = welcomeFirst ? '' : 'none';
+  const options = startOptions('guided', hunt);
+  if (!options.some(o => o.id === welcomeStart)) welcomeStart = 'now';
+  box.innerHTML = options.map(o => startButton(o, o.id === welcomeStart, `pickWelcomeStart('${o.id}')`)).join('');
 }
+function pickWelcomeStart(id) { welcomeStart = id; updateWelcomeCount(); }
 function finishWelcome(saveDate) {
   const value = document.getElementById('wel-date').value;
+  const first = welcomeFirst;
+  welcomeFirst = false;
   enterApp();
-  if (saveDate && value) setHuntDate(value);
+  if (saveDate && value) state.huntDate = value;
+  if (first) {
+    const late = standardStart('guided', getHuntDate()) < startNowDate();
+    if (late || (saveDate && welcomeStart === 'now')) state.planStart = isoDate(startNowDate());
+  }
+  setHuntDate(state.huntDate);
+}
+
+// ── Choosing when the plan starts ──
+function startOptions(plan, hunt) {
+  const now = startNowDate(), standard = standardStart(plan, hunt);
+  const len = plan === 'kb' ? KB_LEN : Math.max(1, weeksBetween(now, mondayOf(hunt)) + 1);
+  const nowTitle = now > new Date() ? `Start Monday, ${shortDate(now)}` : 'Start this week';
+  const nowNote = plan === 'kb' ? '36 weeks from here, beginning at week 1'
+    : len > 21 ? `${len} weeks, with a longer base`
+    : len === 21 ? 'The full 21 weeks'
+    : `${len} week${len === 1 ? '' : 's'}, fitted to the time you have`;
+  const list = [{ id: 'now', date: now, title: nowTitle, note: nowNote }];
+  if (standard > now) list.push({ id: 'standard', date: null, title: `Start ${shortDate(standard)}`, note: plan === 'kb' ? 'Finishes the week of your hunt' : 'The standard 21 weeks' });
+  return list;
+}
+function startButton(o, active, action) {
+  return `<button class="choice-btn ${active ? 'active' : ''}" aria-pressed="${active}" onclick="${action}">${ico(o.id === 'now' ? 'bolt' : 'calendar')}<div><strong>${o.title}</strong><span>${o.note}</span></div></button>`;
+}
+function openStartSheet() {
+  const plan = activePlan();
+  const chosen = plan === 'kb' ? state.kbStart : state.planStart;
+  const current = isoDate(planStartDate(plan));
+  document.getElementById('sheet-title').textContent = plan === 'kb' ? 'Start the kettlebell program' : 'Start your plan';
+  document.getElementById('sheet-sub').textContent = `Weeks run Monday to Sunday. ${plan === 'kb' ? 'The program is always 36 weeks.' : 'The plan fits itself to the weeks before your hunt.'}`;
+  document.getElementById('sheet-options').innerHTML = `
+    <div class="choice">${startOptions(plan, getHuntDate()).map(o =>
+      startButton(o, o.date ? chosen && isoDate(o.date) === current : !chosen, `setPlanStart('${plan}', ${o.date ? `'${isoDate(o.date)}'` : 'null'})`)).join('')}</div>
+    <label class="start-label" for="start-input">Or pick a date</label>
+    <input class="start-input" type="date" id="start-input" value="${current}" ${plan === 'kb' ? '' : `max="${isoDate(getHuntDate())}"`}>
+    <button class="btn-main" onclick="setPlanStart('${plan}', document.getElementById('start-input').value)">Use this date</button>
+    <p class="sheet-sub" style="margin:14px 0 0">Days you’ve checked off stay with their week number.</p>`;
+  document.getElementById('day-sheet').classList.add('open');
+}
+function setPlanStart(plan, value) {
+  if (value === '') return;
+  if (plan !== 'kb' && value && value > state.huntDate) value = state.huntDate;
+  state[plan === 'kb' ? 'kbStart' : 'planStart'] = value;
+  closeSheet();
+  setHuntDate(state.huntDate);
 }
 function replayWelcome() {
   closeHelp();
@@ -3378,7 +3502,8 @@ function replayWelcome() {
 const FEEDBACK_EMAIL = '';
 const HELP = {
   schedule: { title: 'Plan help', items: [
-    ['Days to opening day', 'Counts down to your season opener. Tap Change to move the date, and your plan moves with it.'],
+    ['Days to opening day', 'Counts down to your season opener. Tap Change to move the date, and your plan refits itself.'],
+    ['When the plan starts', 'Tap Change beside the week or start date. Start this week, on any other date, or 21 weeks before opening day. Weeks run Monday to Sunday. More time adds base weeks, and less time gives you a shorter plan.'],
     ['Guided and Freestyle', 'Guided is your hunt plan. Freestyle lets you build your own week or follow the kettlebell program. The hunt countdown keeps running either way.'],
     ['Rings', 'What you’ve finished this week. 2/4 under Gym means two of four gym workouts are done. Rucks also counts hikes and easy recovery days.'],
     ['Day buttons', 'Tap a day to mark it done. Tap again to undo it. To see the workouts, tap the week to open it, then tap a day’s name.', 'legend'],
@@ -3451,7 +3576,7 @@ document.addEventListener('DOMContentLoaded', function() {
     if (saved.startDate || saved.huntDate) {
       enterApp();
     } else {
-      startWelcome();
+      startWelcome(true);
     }
   } catch(e) {}
 });
