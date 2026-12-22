@@ -1,11 +1,17 @@
 // Bump this on every deploy so old cached files are cleared.
-const CACHE_NAME = 'huntprep-v7';
+const CACHE_NAME = 'huntprep-v8';
 const ASSETS = [
   '/hunt-prep-app/',
   '/hunt-prep-app/index.html',
   '/hunt-prep-app/manifest.json',
   '/hunt-prep-app/icon-192.png',
   '/hunt-prep-app/icon-512.png',
+  '/hunt-prep-app/fonts/barlow-400.woff2',
+  '/hunt-prep-app/fonts/barlow-500.woff2',
+  '/hunt-prep-app/fonts/barlow-600.woff2',
+  '/hunt-prep-app/fonts/barlow-400-italic.woff2',
+  '/hunt-prep-app/fonts/barlow-condensed-600.woff2',
+  '/hunt-prep-app/fonts/barlow-condensed-700.woff2',
 ];
 
 self.addEventListener('install', event => {

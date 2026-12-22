@@ -17,8 +17,13 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
 <title>Elk Camp</title>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <style>
+@font-face { font-family: 'Barlow'; font-weight: 400; font-style: normal; font-display: swap; src: url(fonts/barlow-400.woff2) format('woff2'); }
+@font-face { font-family: 'Barlow'; font-weight: 500; font-style: normal; font-display: swap; src: url(fonts/barlow-500.woff2) format('woff2'); }
+@font-face { font-family: 'Barlow'; font-weight: 600; font-style: normal; font-display: swap; src: url(fonts/barlow-600.woff2) format('woff2'); }
+@font-face { font-family: 'Barlow'; font-weight: 400; font-style: italic; font-display: swap; src: url(fonts/barlow-400-italic.woff2) format('woff2'); }
+@font-face { font-family: 'Barlow Condensed'; font-weight: 600; font-style: normal; font-display: swap; src: url(fonts/barlow-condensed-600.woff2) format('woff2'); }
+@font-face { font-family: 'Barlow Condensed'; font-weight: 700; font-style: normal; font-display: swap; src: url(fonts/barlow-condensed-700.woff2) format('woff2'); }
 /* ── DUSK RIDGE ── deep green and gold, elk on a ridge at sunset */
 :root {
   --bg: #0c2021;
@@ -296,9 +301,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .kb-info-body { padding-bottom: 14px; }
 .kb-info-body p { font-size: 15px; color: var(--text2); margin-bottom: 8px; }
 .kb-info-body b { color: #fff; }
-.kb-dice { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 8px; }
-.kb-dice .rest-btn { padding: 0 16px; display: inline-flex; align-items: center; gap: 8px; }
-.kb-dice-out { font-weight: 600; color: var(--gold); }
 
 /* ── RECENT SESSIONS + JOURNAL ── */
 .log-history-list, .outlog-history-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
@@ -362,6 +364,60 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .help-legend { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 10px; text-align: center; font-size: 14px; }
 .help-legend .day-dot { display: grid; place-items: center; width: 44px; margin: 0 auto 4px; }
 #help-body { padding-bottom: 20px; }
+
+/* ── FULL PAGES: setup and agreement ── */
+.page-over, #splash, .sheet { overscroll-behavior: contain; }
+.page-over { display: none; position: fixed; inset: 0; z-index: 290; background: var(--bg); overflow-y: auto; }
+.page-over.open { display: block; }
+.page { display: flex; flex-direction: column; min-height: 100%; max-width: 540px; margin: 0 auto; }
+.page-top { display: grid; grid-template-columns: 72px 1fr 72px; align-items: center; padding: calc(10px + var(--safe-top)) 12px 6px; }
+.page-top .wel-skip { padding: 0; margin: 0; text-align: right; color: var(--text); }
+.page-step { text-align: center; font-size: 14px; color: var(--text3); }
+.page-body { flex: 1; padding: 8px 20px 20px; }
+.page-body h1 { font: 700 40px/1 var(--font-display); color: #fff; }
+.page-sub { font-size: 17px; color: var(--text2); margin-top: 8px; }
+.page-foot { position: sticky; bottom: 0; padding: 12px 20px calc(20px + var(--safe-bottom)); background: var(--bg); }
+.set-group { border: 0; margin-top: 24px; min-width: 0; }
+.set-group legend { font: 700 23px/1.1 var(--font-display); color: #fff; }
+.set-hint { font-size: 14px; color: var(--text2); margin-top: 3px; }
+.pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.pill { min-height: 48px; padding: 8px 16px; border-radius: 12px; border: 1.5px solid var(--line-strong); background: none; font-weight: 600; }
+.pill.active { background: var(--gold); border-color: var(--gold); color: var(--bg); }
+.gear-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 20px; }
+.gear { min-height: 76px; padding: 12px; border-radius: var(--radius); border: 1.5px solid var(--line-strong); background: none; display: flex; align-items: center; gap: 12px; text-align: left; font-weight: 600; line-height: 1.2; }
+.gear .ico { color: var(--gold); }
+.gear.active { background: var(--gold); border-color: var(--gold); color: var(--bg); }
+.gear.active .ico { color: var(--bg); }
+.agree-list { list-style: none; margin-top: 18px; }
+.agree-list li { display: flex; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); color: var(--text2); }
+.agree-list .ico { color: var(--gold); }
+.agree-list b { display: block; color: #fff; }
+.agree-check { display: flex; gap: 14px; align-items: flex-start; padding: 14px 0; font-weight: 600; cursor: pointer; }
+.agree-check input { flex: none; width: 28px; height: 28px; accent-color: var(--gold); }
+.btn-main:disabled { background: var(--card); color: var(--text3); cursor: default; }
+.btn-line { width: 100%; min-height: 48px; margin-top: 12px; border-radius: var(--radius-sm); border: 1.5px solid var(--gold); background: none; color: var(--gold); font: 700 19px/1 var(--font-display); }
+.btn-text { width: 100%; min-height: 48px; border: 0; background: none; color: var(--text2); font-weight: 600; }
+.set-row { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 12px; padding: 8px 0; border-top: 1px solid var(--line); }
+.set-row:first-child { border-top: 0; }
+.set-row strong { color: var(--text); font-weight: 600; }
+.sheet-link + .sheet-link { margin-top: 0; }
+.doc h3 { font: 700 21px/1.1 var(--font-display); color: #fff; margin-top: 18px; }
+.doc p { font-size: 16px; color: var(--text2); margin-top: 6px; }
+.doc b { color: #fff; }
+
+/* ── SWAP + SET LOG ── */
+.ex-acts { display: flex; gap: 8px; margin-top: 8px; }
+.ex-act { min-height: 44px; padding: 0 16px; border-radius: var(--radius-sm); border: 1.5px solid var(--line-strong); background: none; font-weight: 600; font-size: 15px; }
+.set-last { font-size: 14px; color: var(--teal); margin-top: 6px; }
+.set-tip, .tip { font-size: 15px; color: var(--gold-light); margin-top: 6px; }
+.tip { background: var(--card-quiet); border-radius: 12px; padding: 12px 14px; margin: 0 0 12px; }
+.set-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.set-chip { min-height: 44px; padding: 0 12px; border: 0; border-radius: var(--radius-sm); background: var(--gold); color: var(--bg); font-weight: 600; display: flex; align-items: center; gap: 8px; }
+.set-chip .ico { width: 15px; height: 15px; }
+.set-form { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; align-items: end; margin-top: 10px; }
+.set-form label { font-size: 14px; color: var(--text2); min-width: 0; }
+.set-form input { display: block; width: 100%; min-height: 48px; margin-top: 4px; border-radius: var(--radius-sm); border: 1.5px solid var(--line-strong); background: var(--bg); color: #fff; font-size: 18px; font-weight: 600; padding: 0 12px; -webkit-appearance: none; appearance: none; }
+.set-add { min-height: 48px; padding: 0 16px; border: 0; border-radius: var(--radius-sm); background: var(--gold); color: var(--bg); font: 700 18px/1 var(--font-display); }
 
 @media (prefers-reduced-motion: reduce) { .week-day-list, .day-detail { animation: none; } * { transition: none !important; } }
 </style>
@@ -435,7 +491,7 @@ try {
       <div class="wel-count"><strong id="wel-days">--</strong><p>days away</p></div>
       <div class="choice" id="wel-start"></div>
     </div>
-    <div class="wel-foot"><div class="wel-dots" role="img" aria-label="Step 3 of 3"><span></span><span></span><span class="on"></span></div><button class="btn-main" onclick="finishWelcome(true)">Start training</button></div>
+    <div class="wel-foot"><div class="wel-dots" role="img" aria-label="Step 3 of 3"><span></span><span></span><span class="on"></span></div><button class="btn-main" id="wel-go" onclick="finishWelcome(true)">Next</button></div>
   </section>
 </div>
 
@@ -640,11 +696,11 @@ try {
       <!-- RUCK GUIDE -->
       <div class="section-title">Ruck guide</div>
       <div class="research-note">
-        <strong>Research:</strong> Knapik (2012) meta-analysis found rucking produced the largest load-carriage effect size of any training modality — 1.7 SD vs 0.75 for strength alone. This is non-substitutable for September performance.
+        <strong>Why ruck?</strong> A 2012 review of 10 studies found that people got better at carrying loads mainly when their training included carrying a pack.
       </div>
       <div class="section-title">Zone 2 rule</div>
       <div class="ruck-card">
-        <div class="ruck-detail">Walk/hike at a pace where you can breathe through your nose and hold a conversation. Heart rate roughly 180 minus your age. If you're mouth breathing you're going too hard. Build the aerobic engine that carries you on day 5.</div>
+        <div class="ruck-detail">Walk/hike at a pace where you can breathe through your nose and hold a conversation. 180 minus your age is a rough heart rate guide. If you're mouth breathing you're going too hard. Build the aerobic engine that carries you on day 5.</div>
       </div>
       <div class="section-title">Ruck schedule</div>
       <div id="ruck-list"></div>
@@ -659,10 +715,22 @@ try {
     </div>
     <div class="content">
       <div class="stats-grid" id="stats-grid"></div>
+      <div class="section-title">Your lifts</div>
+      <div id="lift-list"></div>
       <div class="section-title" id="phase-title">Your 21 weeks</div>
       <div id="phase-breakdown"></div>
       <div class="section-title">Last 21 days</div>
       <div class="streak-row" id="streak-row"></div>
+      <div class="section-title">Your setup</div>
+      <div id="setup-card"></div>
+      <div class="section-title">Backup</div>
+      <div class="phase-card-stat">
+        <p>Your training lives only on this phone. Save a copy now and then, and before you switch phones. <span id="backup-note"></span></p>
+        <button class="btn-line" onclick="saveBackup()">Save a backup</button>
+        <button class="btn-line" onclick="document.getElementById('backup-input').click()">Restore a backup</button>
+        <input type="file" id="backup-input" accept=".json,application/json" aria-label="Backup file" style="display:none" onchange="readBackup(this)">
+        <button class="btn-text" onclick="askErase()">Erase everything</button>
+      </div>
     </div>
   </div>
 
@@ -688,12 +756,47 @@ try {
   </div>
 </div>
 
+<!-- SETUP -->
+<div class="page-over" id="setup" role="dialog" aria-modal="true" aria-label="Set up your plan"></div>
+
+<!-- AGREEMENT -->
+<div class="page-over" id="agree" role="dialog" aria-modal="true" aria-labelledby="agree-title">
+  <div class="page">
+    <div class="page-body" style="padding-top:calc(28px + var(--safe-top))">
+      <h1 id="agree-title">Before you train</h1>
+      <ul class="agree-list">
+        <li><span data-ico="heart"></span><div><b>See a doctor first</b>This app isn’t medical advice. Check with your doctor, above all if you have a health problem or you’ve been inactive.</div></li>
+        <li><span data-ico="timer"></span><div><b>Know when to stop</b>Stop if you have chest pain, trouble breathing, dizziness or sharp pain. Call 911 if it could be an emergency.</div></li>
+        <li><span data-ico="pack"></span><div><b>You take on the risk</b>Heavy packs, weights, rough ground, bows and firearms can hurt or kill you. By agreeing, you give up the right to sue us if you’re hurt, even if we were careless.</div></li>
+        <li><span data-ico="check"></span><div><b>Your data stays with you</b>What you enter is saved only on this phone.</div></li>
+      </ul>
+      <button class="sheet-link" onclick="openDoc('agreement')">Read the full agreement<span data-ico="chev"></span></button>
+      <button class="sheet-link" onclick="openDoc('privacy')">Read the privacy notice<span data-ico="chev"></span></button>
+    </div>
+    <div class="page-foot">
+      <label class="agree-check"><input type="checkbox" id="agree-box" onchange="document.getElementById('agree-btn').disabled = !this.checked"><span>I’m 18 or older, and I’ve read and accept the agreement and waiver.</span></label>
+      <button class="btn-main" id="agree-btn" disabled onclick="acceptAgreement()">Agree</button>
+    </div>
+  </div>
+</div>
+
+<!-- AGREEMENT, PRIVACY AND SOURCES TEXT -->
+<div class="sheet-overlay" id="doc-sheet" style="z-index:310" onclick="if (event.target === this) closeDoc()">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="doc-title">
+    <div class="sheet-head"><h2 class="sheet-title" id="doc-title"></h2><button class="round-btn" aria-label="Close" onclick="closeDoc()"><span data-ico="close"></span></button></div>
+    <div class="doc" id="doc-body"></div>
+  </div>
+</div>
+
 <!-- HELP SHEET -->
 <div class="sheet-overlay" id="help-sheet" onclick="if (event.target === this) closeHelp()">
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="help-title">
     <div class="sheet-head"><h2 class="sheet-title" id="help-title">Help</h2><button class="round-btn" aria-label="Close help" onclick="closeHelp()"><span data-ico="close"></span></button></div>
     <div id="help-body"></div>
     <button class="sheet-link" onclick="replayWelcome()">Replay the welcome<span data-ico="chev"></span></button>
+    <button class="sheet-link" onclick="openDoc('agreement')">Agreement and waiver<span data-ico="chev"></span></button>
+    <button class="sheet-link" onclick="openDoc('privacy')">Privacy<span data-ico="chev"></span></button>
+    <button class="sheet-link" onclick="openDoc('sources')">Sources<span data-ico="chev"></span></button>
     <div id="help-feedback"></div>
   </div>
 </div>
@@ -751,7 +854,7 @@ const WORKOUTS = {
     id: 'fullbody',
     name: 'Full Body',
     icon: 'bolt',
-    meta: '60 min · Research-tuned elk prep',
+    meta: '60 min · Strength from head to toe',
     tag: 'Full Body',
     tagColor: 'badge-a',
     libTag: 'eq-kb',
@@ -760,7 +863,7 @@ const WORKOUTS = {
         label: 'Warm-up', badge: 'badge-warmup', title: 'Shoulder + Hip + Posterior Chain', time: '7 min',
         exercises: [
           { name: 'Dead Hang + Scapular Pulls', detail: '2 × 30 sec — hang, retract shoulder blades without bending elbows, 1-sec hold. Activates lower trap before pulling load.', equip: 'Pull Station', eqClass: 'eq-station' },
-          { name: 'Band Pull-Apart — Diagonal Up, Palms Up', detail: '2 × 15 — diagonal-up direction maximizes upper, middle, and lower trap. Palm-up grip raises infraspinatus activation ~11% MVC.', equip: 'Bands', eqClass: 'eq-band', note: 'Research: Fukunaga 2022 — this exact variation' },
+          { name: 'Band Pull-Apart — Diagonal Up, Palms Up', detail: '2 × 15 — pull up and apart on a diagonal, palms up. Works the back of your shoulders.', equip: 'Bands', eqClass: 'eq-band' },
           { name: 'KB Goblet Squat + Pause', detail: '2 × 8 — one 45 lb KB, 3-sec hold at bottom. Mobilizes hips and ankles.', equip: '45 lb KB', eqClass: 'eq-kb' },
           { name: "World's Greatest Stretch", detail: '6 each side — lunge, elbow to floor, rotate overhead. Opens hips, t-spine, and ankles.', equip: 'Bodyweight', eqClass: 'eq-bw' },
         ]
@@ -768,29 +871,29 @@ const WORKOUTS = {
       {
         label: 'Block A', badge: 'badge-a', title: 'Weighted Pull-Up + Weighted Dip — Strength Anchor', time: '14 min · 4 rounds',
         exercises: [
-          { name: 'A1 — Weighted Pull-Up (Pronated Grip)', detail: '5–6 reps — pronated grip activates lower trap and lats more than supinated. 45 lb KB on belt or between feet. Dead hang every rep, 3-sec controlled descent.', equip: 'Pull Station + KB', eqClass: 'eq-station', note: 'Straight into A2 · Research: Youdas 2010 — 117% MVC lat activation' },
+          { name: 'A1 — Weighted Pull-Up (Pronated Grip)', detail: '5–6 reps — palms facing away. 45 lb KB on belt or between feet. Dead hang every rep, 3-sec controlled descent.', equip: 'Pull Station + KB', eqClass: 'eq-station', note: 'Straight into A2' },
           { name: 'A2 — Weighted Dip', detail: '6–8 reps — same KB. Limit depth to ~90° elbow flexion to protect anterior shoulder capsule. Forward lean for chest, full lockout. No bouncing.', equip: 'Dip Station + KB', eqClass: 'eq-station', note: 'Rest 90 sec, repeat A1' },
         ]
       },
       {
         label: 'Block B', badge: 'badge-b', title: 'Mountain Legs — BSS + Front Rack Squat', time: '14 min · 4 rounds',
         exercises: [
-          { name: 'B1 — KB Bulgarian Split Squat', detail: '8 each leg — KBs at sides or goblet, rear foot on chair/step. Eccentrically loads hip flexors under stretch. Highest VM activation (~85% MVC) of any unilateral exercise tested.', equip: 'KBs', eqClass: 'eq-kb', note: 'Straight into B2 · Research: Applied Sciences 2025' },
+          { name: 'B1 — KB Bulgarian Split Squat', detail: '8 each leg — KBs at sides or goblet, rear foot on chair/step. Lower slowly and drive up through the front heel.', equip: 'KBs', eqClass: 'eq-kb', note: 'Straight into B2' },
           { name: 'B2 — Double KB Front Rack Squat', detail: '8 reps — both 45 lb KBs racked, elbows high, full depth. Upright torso trains stability for steep terrain and shooting positions.', equip: '2 × 45 lb KB', eqClass: 'eq-kb', note: 'Rest 75 sec, repeat B1' },
         ]
       },
       {
         label: 'Block C', badge: 'badge-c', title: 'Carry Complex — Farmer + Suitcase', time: '10 min · 4 rounds',
         exercises: [
-          { name: 'C1 — Double KB Farmer Carry', detail: '50 ft — both 45 lb KBs, shoulders packed, walk tall. Biomechanically validated as a dynamic deadlift with gait loading — the closest gym analog to hiking with a pack.', equip: '2 × 45 lb KB', eqClass: 'eq-kb', note: 'Straight into C2' },
-          { name: 'C2 — KB Suitcase Carry', detail: '50 ft each side — one 70 lb KB, resist lateral lean. Greater quadratus lumborum and oblique activation per total load than bilateral farmer carry. Trains uneven terrain demands.', equip: '70 lb KB', eqClass: 'eq-kb', note: 'Rest 75 sec, repeat · Research: McGill 2009' },
+          { name: 'C1 — Double KB Farmer Carry', detail: '50 ft — both 45 lb KBs, shoulders packed, walk tall. Good practice for moving under load.', equip: '2 × 45 lb KB', eqClass: 'eq-kb', note: 'Straight into C2' },
+          { name: 'C2 — KB Suitcase Carry', detail: '50 ft each side — one 70 lb KB, resist lateral lean. Works the side of your core that keeps you upright on uneven ground.', equip: '70 lb KB', eqClass: 'eq-kb', note: 'Rest 75 sec, repeat' },
         ]
       },
       {
-        label: 'Block D', badge: 'badge-d', title: 'McGill Big-3 Core', time: '8 min · 3 rounds',
+        label: 'Block D', badge: 'badge-d', title: 'Core Three', time: '8 min · 3 rounds',
         exercises: [
-          { name: 'McGill Curl-Up', detail: '10-6-4 descending reps — one knee bent, hands under lumbar curve, head barely lifts. Loads rectus without spinal flexion stress.', equip: 'Bodyweight', eqClass: 'eq-bw', note: 'Research: Axler & McGill — validated for load-carriage transfer' },
-          { name: 'Side Plank', detail: '3 × 10-sec holds each side — elbow under shoulder, body straight. Highest QL and oblique activation with minimal spinal compression. Anti-lateral flexion for sideslope stability.', equip: 'Bodyweight', eqClass: 'eq-bw' },
+          { name: 'Curl-Up, One Knee Bent', detail: '10-6-4 descending reps — one knee bent, hands under lumbar curve, head barely lifts. Easier on your back than sit-ups.', equip: 'Bodyweight', eqClass: 'eq-bw' },
+          { name: 'Side Plank', detail: '3 × 10-sec holds each side — elbow under shoulder, body straight. Builds the side strength you need on sidehills.', equip: 'Bodyweight', eqClass: 'eq-bw' },
           { name: 'Bird-Dog', detail: '8 each side — opposite arm and leg, hold 8 sec at extension. Trains multifidus and erector under anti-extension load with limb movement. Same stability pattern as walking uphill under pack.', equip: 'Bodyweight', eqClass: 'eq-bw', note: 'Rest 45 sec, repeat' },
         ]
       },
@@ -798,14 +901,14 @@ const WORKOUTS = {
         label: 'Block E', badge: 'badge-e', title: 'Single-Leg Hinge + Sandbag Power', time: '7 min · 3 rounds',
         exercises: [
           { name: 'Single-Leg KB RDL', detail: '6 each side — 70 lb KB, slow and controlled. Single-leg eccentric hamstring strength — the injury prevention movement for steep descents under load.', equip: '70 lb KB', eqClass: 'eq-kb' },
-          { name: '160 lb Sandbag Clean to Shoulder', detail: '3 each side — from the floor, hip drive, pull high, load onto shoulder. EMG confirmed equivalent primary-mover activation to barbell clean with added core demand. This is hoisting a bull elk quarter.', equip: '160 lb Bag', eqClass: 'eq-sb', note: 'Rest 60 sec, repeat · Max 1x per 10–14 days on heavy version' },
+          { name: '160 lb Sandbag Clean to Shoulder', detail: '3 each side — from the floor, hip drive, pull high, load onto shoulder. This is hoisting a bull elk quarter.', equip: '160 lb Bag', eqClass: 'eq-sb', note: 'Rest 60 sec, repeat · Max 1x per 10–14 days on heavy version' },
         ]
       },
       {
         label: 'Finisher', badge: 'badge-finisher', title: 'KB Swings + Face Pull — 5 Min AMRAP', time: '5 min',
         exercises: [
-          { name: '70 lb KB Swings', detail: '15 reps — Lake & Lauder (2012): this exact load is the peak power inflection point hitting ~87% HRmax. Hip snap, float at top, breathe at hinge.', equip: '70 lb KB', eqClass: 'eq-kb' },
-          { name: 'Band Face Pull — Neutral Grip', detail: '15 reps — hook band at face height, pull to forehead, elbows high. Neutral grip maximizes posterior delt and infraspinatus. Cycle both for 5 min.', equip: 'Bands', eqClass: 'eq-band' },
+          { name: '70 lb KB Swings', detail: '15 reps — hip snap, float at top, breathe at hinge.', equip: '70 lb KB', eqClass: 'eq-kb' },
+          { name: 'Band Face Pull — Neutral Grip', detail: '15 reps — hook band at face height, pull to forehead, elbows high. Cycle both for 5 min.', equip: 'Bands', eqClass: 'eq-band' },
         ]
       },
       {
@@ -847,7 +950,7 @@ const WORKOUTS = {
       {
         label: 'Block B', badge: 'badge-b', title: 'Horizontal Push + Horizontal Pull', time: '14 min · 4 rounds',
         exercises: [
-          { name: 'B1 — Band Resisted Push-Up', detail: '12–15 reps — band across back held in each hand. Chest to floor every rep, full lockout. Band loads the lockout where push-ups get easy.', equip: 'Bands', eqClass: 'eq-band', note: 'Straight into B2 · Research: Calatayud 2015 — equivalent to bench press EMG' },
+          { name: 'B1 — Band Resisted Push-Up', detail: '12–15 reps — band across back held in each hand. Chest to floor every rep, full lockout. Band loads the lockout where push-ups get easy.', equip: 'Bands', eqClass: 'eq-band', note: 'Straight into B2' },
           { name: 'B2 — Inverted Row', detail: '12 reps — bar low on station, body straight, heels on ground, pull chest to bar. Squeeze scapula, hold 1 sec. Lower angle = harder.', equip: 'Pull Station', eqClass: 'eq-station', note: 'Rest 60 sec, repeat B1' },
         ]
       },
@@ -855,14 +958,14 @@ const WORKOUTS = {
         label: 'Block C', badge: 'badge-c', title: 'Shoulder + Arm + Upper Back', time: '12 min · 3 rounds',
         exercises: [
           { name: 'Single-Arm KB Overhead Press', detail: '8 each side — 45 lb KB, strict, no leg drive. Brace the opposite oblique hard. Lock out overhead, 3-sec descent.', equip: '45 lb KB', eqClass: 'eq-kb' },
-          { name: 'DB Curl + Band Tricep Pushdown', detail: '10 DB curls + 15 pushdowns — hook band high on station. Biceps and triceps back to back. Builds elbow stability for heavy carry sessions.', equip: 'DB + Bands', eqClass: 'eq-db' },
+          { name: 'DB Curl + Band Tricep Pushdown', detail: '10 DB curls + 15 pushdowns — hook band high on station. Biceps and triceps back to back. Builds elbow strength for heavy carry sessions.', equip: 'DB + Bands', eqClass: 'eq-db' },
           { name: 'DB Lateral Raise — Slow Eccentric', detail: '12 reps — 3-sec lowering every rep. Medial delt isolation. Pre-fatigued shoulders make moderate weight hit hard.', equip: 'Dumbbells', eqClass: 'eq-db', note: 'Rest 60 sec, repeat' },
         ]
       },
       {
         label: 'Block D', badge: 'badge-d', title: 'Farmer Carry Complex', time: '8 min · 4 rounds',
         exercises: [
-          { name: 'Double KB Farmer Carry', detail: '50 ft — both 45 lb KBs, shoulders packed, walk tall. Grip, traps, core simultaneously. Most underrated upper body exercise.', equip: '2 × 45 lb KB', eqClass: 'eq-kb', note: 'Straight into D2' },
+          { name: 'Double KB Farmer Carry', detail: '50 ft — both 45 lb KBs, shoulders packed, walk tall. Grip, traps, core simultaneously. Stay tall the whole way.', equip: '2 × 45 lb KB', eqClass: 'eq-kb', note: 'Straight into D2' },
           { name: 'KB Suitcase Carry', detail: '50 ft each side — one 70 lb KB, resist the lean. Different grip pattern from farmer carry. Lateral core demands of uneven terrain.', equip: '70 lb KB', eqClass: 'eq-kb', note: 'Rest 75 sec, repeat' },
         ]
       },
@@ -905,7 +1008,7 @@ const WORKOUTS = {
       {
         label: 'Block A', badge: 'badge-a', title: 'Bulgarian Split Squat — 5 rounds', time: '15 min',
         exercises: [
-          { name: 'KB Bulgarian Split Squat', detail: '10 each leg — KBs at sides or goblet, rear foot elevated. 5 rounds with 90 sec rest. Highest VM and hip flexor demand of any unilateral exercise. This is your mountain leg builder.', equip: 'KBs', eqClass: 'eq-kb', note: 'Research: Applied Sciences 2025 — ~85% MVC VMO' },
+          { name: 'KB Bulgarian Split Squat', detail: '10 each leg — KBs at sides or goblet, rear foot elevated. 5 rounds with 90 sec rest. This is your mountain leg builder.', equip: 'KBs', eqClass: 'eq-kb' },
         ]
       },
       {
@@ -923,16 +1026,16 @@ const WORKOUTS = {
         ]
       },
       {
-        label: 'Block D', badge: 'badge-d', title: 'Sandbag Squat + McGill Core', time: '8 min · 3 rounds',
+        label: 'Block D', badge: 'badge-d', title: 'Sandbag Squat + Core', time: '8 min · 3 rounds',
         exercises: [
-          { name: 'Sandbag Bear Hug Squat', detail: '6 reps — 160 lb bag bear hugged to chest. Shifting load forces core to work overtime. Completely different from barbell squats.', equip: '160 lb Bag', eqClass: 'eq-sb', note: 'Once per 10–14 days max on heavy version' },
-          { name: 'Side Plank', detail: '3 × 10-sec holds each side — highest QL activation for lateral core stability on uneven terrain.', equip: 'Bodyweight', eqClass: 'eq-bw', note: 'Rest 60 sec, repeat' },
+          { name: 'Sandbag Bear Hug Squat', detail: '6 reps — 160 lb bag bear hugged to chest. The bag shifts, so stay braced.', equip: '160 lb Bag', eqClass: 'eq-sb', note: 'Once per 10–14 days max on heavy version' },
+          { name: 'Side Plank', detail: '3 × 10-sec holds each side — side strength for uneven terrain.', equip: 'Bodyweight', eqClass: 'eq-bw', note: 'Rest 60 sec, repeat' },
         ]
       },
       {
         label: 'Finisher', badge: 'badge-finisher', title: '70 lb KB Swings — 5 Min', time: '5 min',
         exercises: [
-          { name: '70 lb KB Swings', detail: 'Every minute on the minute — 15 swings at the top of each minute for 5 min. Research-validated peak power load at ~87% HRmax. Pure posterior chain and conditioning.', equip: '70 lb KB', eqClass: 'eq-kb' },
+          { name: '70 lb KB Swings', detail: 'Every minute on the minute — 15 swings at the top of each minute for 5 min. Hips, back and conditioning.', equip: '70 lb KB', eqClass: 'eq-kb' },
         ]
       },
       {
@@ -950,7 +1053,7 @@ const WORKOUTS = {
     id: 'core',
     name: 'Core Dominant',
     icon: 'core',
-    meta: '45 min · McGill-based, anti-motion, carry endurance',
+    meta: '45 min · Core strength and carries',
     tag: 'Core',
     tagColor: 'badge-d',
     libTag: 'eq-bw',
@@ -959,15 +1062,15 @@ const WORKOUTS = {
         label: 'Warm-up', badge: 'badge-warmup', title: 'Spine Activation', time: '5 min',
         exercises: [
           { name: 'Cat-Cow', detail: '10 slow reps — spinal mobility before any loaded core work.', equip: 'Bodyweight', eqClass: 'eq-bw' },
-          { name: 'Dead Bug', detail: '8 each side — opposite arm and leg. Low back pressed to floor. Neural prep for the McGill work ahead.', equip: 'Bodyweight', eqClass: 'eq-bw' },
+          { name: 'Dead Bug', detail: '8 each side — opposite arm and leg. Low back pressed to floor. Gets your core ready.', equip: 'Bodyweight', eqClass: 'eq-bw' },
           { name: 'Band Pull-Apart', detail: '2 × 15 — upper back activation even in a core session.', equip: 'Bands', eqClass: 'eq-band' },
         ]
       },
       {
-        label: 'Block A', badge: 'badge-a', title: 'McGill Big-3 — Full Protocol', time: '12 min · 3 rounds',
+        label: 'Block A', badge: 'badge-a', title: 'Core Three', time: '12 min · 3 rounds',
         exercises: [
-          { name: 'McGill Curl-Up', detail: '10-6-4 descending reps — one knee bent, hands under lumbar, head barely lifts. No spinal flexion load. Protects the disc while building anterior core endurance.', equip: 'Bodyweight', eqClass: 'eq-bw', note: 'Research: Axler & McGill — 3,300 N compression from sit-ups vs minimal from curl-up' },
-          { name: 'Side Plank', detail: '3 × 10-sec holds each side — highest QL and oblique activation of any core exercise with minimal spinal compression. The anti-lateral flexion pattern.', equip: 'Bodyweight', eqClass: 'eq-bw' },
+          { name: 'Curl-Up, One Knee Bent', detail: '10-6-4 descending reps — one knee bent, hands under lumbar, head barely lifts. Easier on your back than sit-ups.', equip: 'Bodyweight', eqClass: 'eq-bw' },
+          { name: 'Side Plank', detail: '3 × 10-sec holds each side — keep a straight line from head to feet.', equip: 'Bodyweight', eqClass: 'eq-bw' },
           { name: 'Bird-Dog', detail: '8 each side, hold 8 sec — opposite arm and leg. Multifidus and erector under anti-extension load. The exact stability pattern of walking uphill under pack weight.', equip: 'Bodyweight', eqClass: 'eq-bw', note: 'Rest 45 sec, repeat block' },
         ]
       },
@@ -982,7 +1085,7 @@ const WORKOUTS = {
         label: 'Block C', badge: 'badge-c', title: 'Loaded Carry Core', time: '12 min · 4 rounds',
         exercises: [
           { name: 'Double KB Farmer Carry', detail: '50 ft — both 45 lb KBs. Core bracing under locomotion load. The carry is a plank that walks.', equip: '2 × 45 lb KB', eqClass: 'eq-kb', note: 'Straight into C2' },
-          { name: 'KB Suitcase Carry', detail: '50 ft each side — 70 lb KB, resist the lean. Lateral core demands exceed bilateral carry per total load.', equip: '70 lb KB', eqClass: 'eq-kb', note: 'Straight into C3' },
+          { name: 'KB Suitcase Carry', detail: '50 ft each side — 70 lb KB, resist the lean. Works the side of your core.', equip: '70 lb KB', eqClass: 'eq-kb', note: 'Straight into C3' },
           { name: 'Sandbag Bear Hug Walk', detail: '30 ft — 160 lb bag, squeeze, brace everything. Anterior core and grip endurance under maximum awkward load.', equip: '160 lb Bag', eqClass: 'eq-sb', note: 'Rest 90 sec, repeat · 1× per 10 days max' },
         ]
       },
@@ -1023,14 +1126,14 @@ const WORKOUTS = {
       {
         label: 'Block A', badge: 'badge-a', title: 'Weighted Dip + KB Overhead Press', time: '14 min · 4 rounds',
         exercises: [
-          { name: 'A1 — Weighted Dip', detail: '8 reps — 45 lb KB. Limit to ~90° depth. Forward lean, full lockout. Best compound push movement on the station.', equip: 'Dip Station + KB', eqClass: 'eq-station', note: 'Straight into A2' },
+          { name: 'A1 — Weighted Dip', detail: '8 reps — 45 lb KB. Limit to ~90° depth. Forward lean, full lockout. Chest, shoulders and triceps together.', equip: 'Dip Station + KB', eqClass: 'eq-station', note: 'Straight into A2' },
           { name: 'A2 — Single-Arm KB Overhead Press', detail: '8 each side — 45 lb KB, strict. Brace opposite oblique. Lock out overhead, 3-sec descent. Builds unilateral shoulder strength for pack stability.', equip: '45 lb KB', eqClass: 'eq-kb', note: 'Rest 75 sec, repeat A1' },
         ]
       },
       {
         label: 'Block B', badge: 'badge-b', title: 'Push-Up + Lateral Raise', time: '12 min · 4 rounds',
         exercises: [
-          { name: 'B1 — Band Resisted Push-Up', detail: '15 reps — band across back, chest to floor, full lockout. Equivalent to bench press EMG when band matched to 6RM load.', equip: 'Bands', eqClass: 'eq-band', note: 'Straight into B2' },
+          { name: 'B1 — Band Resisted Push-Up', detail: '15 reps — band across back, chest to floor, full lockout. Use a band that makes the last few reps hard.', equip: 'Bands', eqClass: 'eq-band', note: 'Straight into B2' },
           { name: 'B2 — DB Lateral Raise — Slow Eccentric', detail: '12 reps — 3-sec lowering. Medial delt isolation. Pre-fatigued after the dips and presses, even light weight will build.', equip: 'Dumbbells', eqClass: 'eq-db', note: 'Rest 60 sec, repeat B1' },
         ]
       },
@@ -1079,7 +1182,7 @@ const WORKOUTS = {
       {
         label: 'Block A', badge: 'badge-a', title: 'Weighted Pull-Up — Volume', time: '15 min · 4 rounds',
         exercises: [
-          { name: 'A1 — Weighted Pull-Up (Pronated)', detail: '5–6 reps — 45 lb KB. Dead hang, 3-sec descent. Best lat builder you have without a cable machine.', equip: 'Pull Station + KB', eqClass: 'eq-station', note: 'Straight into A2' },
+          { name: 'A1 — Weighted Pull-Up (Pronated)', detail: '5–6 reps — 45 lb KB. Dead hang, 3-sec descent. Builds your back.', equip: 'Pull Station + KB', eqClass: 'eq-station', note: 'Straight into A2' },
           { name: 'A2 — Inverted Row', detail: '12 reps — body straight, chest to bar, hold 1 sec. Horizontal pulling to complement vertical pull-ups. Mid-trap and rhomboid focus.', equip: 'Pull Station', eqClass: 'eq-station', note: 'Rest 75 sec, repeat A1' },
         ]
       },
@@ -1135,7 +1238,7 @@ const WORKOUTS = {
       {
         label: 'Block A', badge: 'badge-a', title: 'Sandbag Deadlift — Heavy Sets', time: '10 min · 5 sets',
         exercises: [
-          { name: 'Sandbag Deadlift', detail: '5 reps per set, 5 sets — grab the bag however you can, drive the hips, stand tall. Reset fully between reps. The unstable load makes this significantly harder than 160 lbs on a barbell. Rest 90 sec between sets.', equip: '160 lb Bag', eqClass: 'eq-sb', note: 'Research: EMG confirms sandbag deadlift core activation exceeds barbell at matched loads' },
+          { name: 'Sandbag Deadlift', detail: '5 reps per set, 5 sets — grab the bag however you can, drive the hips, stand tall. Reset fully between reps. The shifting bag is harder to hold than a bar. Rest 90 sec between sets.', equip: '160 lb Bag', eqClass: 'eq-sb' },
         ]
       },
       {
@@ -1148,7 +1251,7 @@ const WORKOUTS = {
       {
         label: 'Block C', badge: 'badge-c', title: 'Bear Hug Squat + Bear Hug Carry', time: '8 min · 3 rounds',
         exercises: [
-          { name: 'C1 — Sandbag Bear Hug Squat', detail: '5 reps — squeeze the bag tight, squat to depth. The shifting load taxes core and upper back beyond any barbell squat.', equip: '160 lb Bag', eqClass: 'eq-sb', note: 'Straight into C2' },
+          { name: 'C1 — Sandbag Bear Hug Squat', detail: '5 reps — squeeze the bag tight, squat to depth. The bag shifts, so stay braced.', equip: '160 lb Bag', eqClass: 'eq-sb', note: 'Straight into C2' },
           { name: 'C2 — Sandbag Bear Hug Carry', detail: '30 ft — brace everything, walk with intent. Set down, 10-sec breath, pick back up. Rest 90 sec then repeat.', equip: '160 lb Bag', eqClass: 'eq-sb', note: 'Rest 90 sec, repeat' },
         ]
       },
@@ -1183,8 +1286,8 @@ const WORKOUTS = {
       {
         label: 'The Rule', badge: 'badge-warmup', title: 'Zone 2 Pace — How to Know', time: 'All session',
         exercises: [
-          { name: 'Nasal Breathing Test', detail: 'If you cannot breathe through your nose the entire time, slow down. That is Zone 2. This pace feels almost too easy at first. That is correct.', equip: 'Bodyweight', eqClass: 'eq-bw', note: 'Research: Knapik 2012 — 1.7 SD effect size for rucking, highest of any training modality' },
-          { name: 'Heart Rate Target', detail: 'Roughly 180 minus your age in BPM. If you have a watch, stay in this zone the whole session. This builds fat oxidation capacity that no gym session can replicate.', equip: 'Bodyweight', eqClass: 'eq-bw' },
+          { name: 'Nasal Breathing Test', detail: 'If you cannot breathe through your nose the entire time, slow down. That is Zone 2. This pace feels almost too easy at first. That is correct.', equip: 'Bodyweight', eqClass: 'eq-bw' },
+          { name: 'Heart Rate Target', detail: 'Roughly 180 minus your age in BPM. If you have a watch, stay in this zone the whole session. It’s a rough guide, so trust your breathing first.', equip: 'Bodyweight', eqClass: 'eq-bw' },
           { name: 'Terrain', detail: 'Hike on uneven ground whenever possible. Expose your ankles, knees, and balance system to off-trail movement. Beaten paths are for everyone else.', equip: 'Bodyweight', eqClass: 'eq-bw' },
         ]
       },
@@ -1209,6 +1312,39 @@ const WORKOUTS = {
     ]
   },
 
+  rifle: {
+    id: 'rifle', name: 'Rifle Steadiness', icon: 'core', meta: '35 min · Positions, breathing and shooting tired', tag: 'Hunt Specific', tagColor: 'badge-a', libTag: 'eq-bw',
+    blocks: [
+      { label: 'Safety', badge: 'badge-a', title: 'Before you start', time: 'Every time',
+        exercises: [
+          { name: 'Clear the rifle', detail: 'Unload it, check the chamber and magazine twice, and put all ammunition in another room. Point it at a solid backstop. If anything interrupts you, check it again.', equip: 'Rifle', eqClass: 'eq-bw', note: 'No safe place to practice? Use a broomstick or trekking pole instead. Check your manual before you dry fire, above all with a muzzleloader.' },
+        ] },
+      { label: 'Warm-up', badge: 'badge-warmup', title: 'Hips, Back, Shoulders', time: '5 min',
+        exercises: [
+          { name: 'Cat-Cow', detail: '10 reps — slow, move your whole back.', equip: 'Bodyweight', eqClass: 'eq-bw' },
+          { name: 'Hip 90/90 Stretch', detail: '30 sec each side — sit tall. Good hips make sitting and kneeling shots steadier.', equip: 'Bodyweight', eqClass: 'eq-bw' },
+          { name: 'Thoracic Rotation', detail: '8 each side — open your chest toward the ceiling.', equip: 'Bodyweight', eqClass: 'eq-bw' },
+        ] },
+      { label: 'Block A', badge: 'badge-a', title: 'Hold Steady', time: '10 min · 2 rounds',
+        exercises: [
+          { name: 'Prone', detail: '30 sec — rest on your pack, breathe out, and settle the sights in the pause.', equip: 'Pack + Rifle', eqClass: 'eq-bw' },
+          { name: 'Sitting', detail: '30 sec each way — elbows inside your knees, not on the kneecaps.', equip: 'Rifle', eqClass: 'eq-bw' },
+          { name: 'Kneeling', detail: '30 sec each side — support elbow just in front of your knee.', equip: 'Rifle', eqClass: 'eq-bw' },
+          { name: 'Standing with sticks', detail: '20 sec — use poles, a tree or shooting sticks. Rest 30 sec between positions.', equip: 'Rifle', eqClass: 'eq-bw' },
+        ] },
+      { label: 'Block B', badge: 'badge-b', title: 'Shoot Tired', time: '12 min · 4 rounds',
+        exercises: [
+          { name: 'Fast Step-Ups', detail: '90 sec — get your heart rate up. Wear your pack once this feels easy.', equip: 'Step', eqClass: 'eq-bw' },
+          { name: 'Get into position', detail: '3 slow, careful trigger presses — drop to sitting, kneeling or your pack within 20 seconds. Wait for the pause between breaths.', equip: 'Rifle', eqClass: 'eq-bw', note: 'Change the position every round. Rest 60 sec.' },
+        ] },
+      { label: 'Finisher', badge: 'badge-finisher', title: 'Stay Steady', time: '6 min · 2 rounds',
+        exercises: [
+          { name: 'Side Plank', detail: '20 sec each side — straight line from head to feet.', equip: 'Bodyweight', eqClass: 'eq-bw' },
+          { name: 'Prone Y-T-W', detail: '8 of each — face down, lift your arms in each shape.', equip: 'Bodyweight', eqClass: 'eq-bw' },
+        ] },
+    ]
+  },
+
   // ── RUNNING WORKOUTS ──
   easyrun: {
     id: 'easyrun',
@@ -1229,7 +1365,7 @@ const WORKOUTS = {
       {
         label: 'Main Run', badge: 'badge-a', title: '30–45 Min Easy Trail Run', time: '30–45 min',
         exercises: [
-          { name: 'Effort-Based Pacing', detail: 'On trail, forget pace-per-mile. Effort is everything. Uphills: power hike if needed — hiking steep at Zone 2 is MORE effective than running and gasping. Downhills: let gravity help, stay light on your feet.', equip: 'Bodyweight', eqClass: 'eq-bw' },
+          { name: 'Effort-Based Pacing', detail: 'On trail, forget pace-per-mile. Effort is everything. Uphills: power hike if needed — hiking steep sections beats running and gasping. Downhills: let gravity help, stay light on your feet.', equip: 'Bodyweight', eqClass: 'eq-bw' },
           { name: 'Road vs Trail Pacing', detail: 'If you hit a road section, your pace will naturally speed up. Monitor breathing — if your mouth opens, ease off. Trail running is slower than road running at the same effort.', equip: 'Bodyweight', eqClass: 'eq-bw' },
           { name: 'Foot Strike on Trail', detail: 'Shorter stride, quicker turnover on technical ground. Land midfoot, not heel. Keep eyes scanning 6–10 ft ahead for roots and rocks. This exact movement pattern carries over to off-trail elk country.', equip: 'Bodyweight', eqClass: 'eq-bw' },
         ]
@@ -1271,7 +1407,7 @@ const WORKOUTS = {
       {
         label: 'Cool-Down', badge: 'badge-cool', title: 'Bring It Down', time: '10 min',
         exercises: [
-          { name: 'Easy Jog 10 Min', detail: 'Full easy effort back to start. Flushes lactate from the legs. Skip this and you will feel it tomorrow.', equip: 'Bodyweight', eqClass: 'eq-bw' },
+          { name: 'Easy Jog 10 Min', detail: 'Full easy effort back to start. Let your legs settle.', equip: 'Bodyweight', eqClass: 'eq-bw' },
           { name: 'Stretch', detail: 'Calves, quads, hip flexors. 45 sec each. Tempo runs tighten everything.', equip: 'Bodyweight', eqClass: 'eq-bw' },
         ]
       },
@@ -1304,7 +1440,7 @@ const WORKOUTS = {
       {
         label: 'Cool-Down', badge: 'badge-cool', title: 'Mandatory Recovery', time: '5–10 min',
         exercises: [
-          { name: 'Easy Walk or Jog 5–10 Min', detail: 'Intervals spike cortisol. The cool-down is when your body starts recovering. Do not skip it or jump straight in the car.', equip: 'Bodyweight', eqClass: 'eq-bw' },
+          { name: 'Easy Walk or Jog 5–10 Min', detail: 'Bring your heart rate down gradually. Do not skip it or jump straight in the car.', equip: 'Bodyweight', eqClass: 'eq-bw' },
           { name: 'Full Stretch', detail: 'Quads, calves, hip flexors, hamstrings. Intervals produce more soreness than easy runs. Spend 5 full minutes here.', equip: 'Bodyweight', eqClass: 'eq-bw' },
         ]
       },
@@ -1338,7 +1474,7 @@ const WORKOUTS = {
       {
         label: 'Cool-Down', badge: 'badge-cool', title: 'Recovery Matters More Here', time: '10 min',
         exercises: [
-          { name: 'Walk 10 Min', detail: 'Long runs stress the system more than any other run. Walk the last mile if you can. Immediate nutrition within 30 min of finishing — protein + carbs.', equip: 'Bodyweight', eqClass: 'eq-bw' },
+          { name: 'Walk 10 Min', detail: 'Long runs stress the system more than any other run. Walk the last mile if you can. Eat something with protein and carbs afterward.', equip: 'Bodyweight', eqClass: 'eq-bw' },
           { name: 'Full Body Stretch', detail: 'Hips, IT band, calves, quads, hamstrings. Spend more time here than after shorter runs. This is where next-day soreness is determined.', equip: 'Bodyweight', eqClass: 'eq-bw' },
         ]
       },
@@ -1392,16 +1528,16 @@ const WORKOUTS = {
       {
         label: 'Purpose', badge: 'badge-warmup', title: 'Why This Session Exists', time: 'All session',
         exercises: [
-          { name: 'Active Recovery vs Rest', detail: 'Total rest slows recovery more than light movement. Blood flow removes metabolic waste, delivers nutrients, and keeps joints mobile. This session should feel like a 3 out of 10 effort — never more.', equip: 'Bodyweight', eqClass: 'eq-bw' },
+          { name: 'Active Recovery vs Rest', detail: 'Light movement keeps you loose between hard days. This session should feel like a 3 out of 10 effort — never more.', equip: 'Bodyweight', eqClass: 'eq-bw' },
         ]
       },
       {
         label: 'Mobility Flow', badge: 'badge-a', title: 'Full Body Mobility', time: '15 min',
         exercises: [
-          { name: "World's Greatest Stretch", detail: '6 each side — lunge forward, elbow to floor, then rotate arm to ceiling. Best single movement for hips, t-spine, and ankles. Slow and controlled.', equip: 'Bodyweight', eqClass: 'eq-bw' },
+          { name: "World's Greatest Stretch", detail: '6 each side — lunge forward, elbow to floor, then rotate arm to ceiling. Good for hips, t-spine, and ankles. Slow and controlled.', equip: 'Bodyweight', eqClass: 'eq-bw' },
           { name: 'Hip 90/90 Stretch', detail: '60 sec each side — front leg and back leg both at 90°, sit tall, hold. Opens internal and external hip rotation. Essential for sideslope footing in elk country.', equip: 'Bodyweight', eqClass: 'eq-bw' },
           { name: 'Thoracic Rotation', detail: '10 each side — hands behind head, rotate upper back open. Hunters get stiff in the thoracic from glassing and sneaking. Keep it rotating.', equip: 'Bodyweight', eqClass: 'eq-bw' },
-          { name: 'Dead Hang', detail: '2 × 45 sec — full spinal decompression. After heavy pulling and carrying sessions, this undoes the compression. One of the highest ROI recovery movements.', equip: 'Pull Station', eqClass: 'eq-station' },
+          { name: 'Dead Hang', detail: '2 × 45 sec — full spinal decompression. After heavy pulling and carrying sessions, this undoes the compression. A simple way to loosen up.', equip: 'Pull Station', eqClass: 'eq-station' },
         ]
       },
       {
@@ -1409,7 +1545,7 @@ const WORKOUTS = {
         exercises: [
           { name: 'Easy 15-Min Walk', detail: 'Flat pace, comfortable. If outside on trail, even better. This is not a Zone 2 workout — just movement. Focus on how your body feels and what is tight.', equip: 'Bodyweight', eqClass: 'eq-bw' },
           { name: 'Band Pull-Aparts', detail: '3 × 15 — light band, diagonal-up, palms up. Shoulder health maintenance. Does not tax recovery at all.', equip: 'Bands', eqClass: 'eq-band' },
-          { name: 'McGill Bird-Dog', detail: '2 × 8 each side — slow, controlled. Core activation without load. Keeps the stabilizers awake on rest days.', equip: 'Bodyweight', eqClass: 'eq-bw' },
+          { name: 'Bird-Dog', detail: '2 × 8 each side — slow, controlled. Core activation without load. Keeps the stabilizers awake on rest days.', equip: 'Bodyweight', eqClass: 'eq-bw' },
         ]
       },
     ]
@@ -1435,7 +1571,7 @@ const WORKOUTS = {
         label: 'Carry Circuit', badge: 'badge-a', title: '4 Rounds — All Carry Variations', time: '24 min',
         exercises: [
           { name: 'Double KB Farmer Carry', detail: '75 ft — both 45 lb KBs, shoulders packed, tall posture. The bilateral loaded-gait pattern. Squeeze the handles like you are trying to leave marks.', equip: '2 × 45 lb KB', eqClass: 'eq-kb', note: 'Straight into next' },
-          { name: 'KB Suitcase Carry', detail: '50 ft each side — 70 lb KB, resist the lateral lean with your obliques. Switch sides at the halfway mark. Greater QL activation than farmer carry per total load.', equip: '70 lb KB', eqClass: 'eq-kb', note: 'Straight into next' },
+          { name: 'KB Suitcase Carry', detail: '50 ft each side — 70 lb KB, resist the lateral lean with your obliques. Switch sides at the halfway mark. Works the side of your core.', equip: '70 lb KB', eqClass: 'eq-kb', note: 'Straight into next' },
           { name: 'KB Overhead Carry', detail: '30 ft each side — 45 lb KB pressed overhead, locked out, walk tall. Core and shoulder stability under live load. The most demanding carry variation. Control the elbow — do not let it drift.', equip: '45 lb KB', eqClass: 'eq-kb', note: 'Straight into next' },
           { name: 'Sandbag Bear Hug Carry', detail: '50 ft — 160 lb bag, bear hug it at chest height, walk it. Tests grip, biceps, upper back, core all at once. This is a bull elk quarter out of a canyon.', equip: '160 lb Bag', eqClass: 'eq-sb', note: 'Rest 90 sec, repeat 4 rounds total' },
         ]
@@ -1468,7 +1604,7 @@ const WORKOUTS = {
       {
         label: 'Circuit', badge: 'badge-a', title: '4 Rounds — No Rest Between Exercises', time: '20 min',
         exercises: [
-          { name: '70 lb KB Swings × 15', detail: 'Hip snap, float at top, hike back through legs. Peak power at this load per Lake & Lauder (2012). Drives heart rate to ~87% HRmax within 2 rounds.', equip: '70 lb KB', eqClass: 'eq-kb', note: 'Straight into next' },
+          { name: '70 lb KB Swings × 15', detail: 'Hip snap, float at top, hike back through legs. Your heart rate will climb fast.', equip: '70 lb KB', eqClass: 'eq-kb', note: 'Straight into next' },
           { name: 'Push-Up × 15', detail: 'Chest to floor, full lockout. If band-resisted, even better. Keeps upper body moving while heart rate is elevated from swings.', equip: 'Bodyweight', eqClass: 'eq-bw', note: 'Straight into next' },
           { name: 'KB Goblet Squat × 12', detail: '45 lb KB, full depth, elbows inside knees. Legs under metabolic stress from swings. This combination trains the exact overlap between strength and conditioning.', equip: '45 lb KB', eqClass: 'eq-kb', note: 'Straight into next' },
           { name: 'Band Pull-Apart × 15', detail: 'Diagonal-up, palms up. Shoulder health rep while breathing hard. Keeps the session productive for shoulder integrity, not just cardio.', equip: 'Bands', eqClass: 'eq-band', note: 'Rest 60 sec, repeat 4 rounds' },
@@ -1569,7 +1705,7 @@ const WORKOUTS = {
         label: 'Block D', badge: 'badge-d', title: 'Ankle Mobility', time: '7 min',
         exercises: [
           { name: 'Ankle Circles + Flexion', detail: '20 each direction — seated, circle the ankles, then toe-up/toe-down flexion. Ankle mobility is the first thing to fail on steep technical terrain. Work it every week.', equip: 'Bodyweight', eqClass: 'eq-bw' },
-          { name: 'Wall Ankle Stretch (Knee to Wall)', detail: '10 each side — stand close to wall, drive knee forward past toes while keeping heel down. The single best ankle dorsiflexion stretch for hiking performance.', equip: 'Bodyweight', eqClass: 'eq-bw' },
+          { name: 'Wall Ankle Stretch (Knee to Wall)', detail: '10 each side — stand close to wall, drive knee forward past toes while keeping heel down. Loosens the ankles for steep ground.', equip: 'Bodyweight', eqClass: 'eq-bw' },
           { name: 'Banded Ankle Mobilization', detail: '10 reps each side — band around ankle at heel, anchored low behind you, drive knee forward. Joint traction + mobilization combined. Feel the front of the ankle open.', equip: 'Bands', eqClass: 'eq-band' },
         ]
       },
@@ -1617,7 +1753,7 @@ const WORKOUTS = {
     id: 'stepups',
     name: 'Loaded Step-Ups',
     icon: 'steps',
-    meta: '20–60 min · Top hunt-specific exercise · Pack + box height',
+    meta: '20–60 min · The best practice for climbing · Pack + box height',
     tag: 'Hunt Specific',
     tagColor: 'badge-d',
     libTag: 'eq-kb',
@@ -1656,7 +1792,7 @@ const WORKOUTS = {
 
   legblaster: {
     id: 'legblaster',
-    name: 'Leg Blaster / Eccentric',
+    name: 'Downhill Legs',
     icon: 'blast',
     meta: '30 min · Downhill strength · Eccentric quad complex',
     tag: 'Strength',
@@ -1666,7 +1802,7 @@ const WORKOUTS = {
       {
         label: 'Why This Exists', badge: 'badge-warmup', title: 'The Descent Problem', time: '0 min',
         exercises: [
-          { name: 'Do Not Skip This Session', detail: 'Without dedicated eccentric leg work, the first big downhill under a pack can leave you badly sore for days. Descending under a 50 lb pack — whether on a ruck training day or packing out a bull — is the single highest-injury-risk movement in this program. This session is your insurance.', equip: 'Bodyweight', eqClass: 'eq-bw', note: 'Eccentric leg work is non-negotiable for backcountry hunting prep' },
+          { name: 'Do Not Skip This Session', detail: 'Without dedicated eccentric leg work, the first big downhill under a pack can leave you badly sore for days. Going downhill under a heavy pack — whether on a ruck training day or packing out a bull — is hard on knees and quads. This session is your insurance.', equip: 'Bodyweight', eqClass: 'eq-bw', note: 'Eccentric leg work is non-negotiable for backcountry hunting prep' },
         ]
       },
       {
@@ -1678,7 +1814,7 @@ const WORKOUTS = {
         ]
       },
       {
-        label: 'Block A', badge: 'badge-a', title: 'Leg Blaster Complex', time: '15 min · 3–5 rounds',
+        label: 'Block A', badge: 'badge-a', title: 'Leg Complex', time: '15 min · 3–5 rounds',
         exercises: [
           { name: 'A1 — DB Lunge × 12 each leg', detail: '12 each side — DBs at sides, upright torso, full knee bend. Slow 3-count descent. The lunge is the foundational eccentric movement of this complex.', equip: 'Dumbbells', eqClass: 'eq-kb', note: 'Use same DBs throughout the complex — no rest between movements' },
           { name: 'A2 — Jump Squat × 10', detail: '10 reps — bodyweight, full squat down, explosive jump, soft landing. Land through toe-ball-heel. This is the plyometric/power component. Your quads will be burning from the lunges.', equip: 'Bodyweight', eqClass: 'eq-bw', note: 'Straight into A3' },
@@ -1690,15 +1826,15 @@ const WORKOUTS = {
         label: 'Block B', badge: 'badge-b', title: 'Slow Step-Down — Eccentric Control', time: '8 min · 3 rounds',
         exercises: [
           { name: 'Slow Box Step-Down × 10 each leg', detail: '10 each side — stand on a 12–16 inch box, step one foot down to the floor using a 5-count eccentric (5 full seconds to lower). The standing leg does all the work. This is the most direct simulation of descending terrain under load. Do not hold the wall — balance is part of the exercise.', equip: 'Box / Step', eqClass: 'eq-bw', note: '5-sec eccentric · This is where elk hunters blow up their quads on day 2 of a hunt' },
-          { name: 'Nordic Hamstring Curl × 5', detail: '5 reps — kneel, anchor feet under something heavy, fall forward controlling with hamstrings. The gold-standard eccentric hamstring exercise. Start with 3–5 reps max — these are harder than they look. Hamstring injury prevention for downhill running and rucking.', equip: 'Bodyweight', eqClass: 'eq-bw', note: 'Rest 90 sec, repeat round' },
+          { name: 'Nordic Hamstring Curl × 5', detail: '5 reps — kneel, anchor feet under something heavy, fall forward controlling with hamstrings. Builds hamstrings that can brake you downhill. Start with 3–5 reps max — these are harder than they look. Hamstring injury prevention for downhill running and rucking.', equip: 'Bodyweight', eqClass: 'eq-bw', note: 'Rest 90 sec, repeat round' },
         ]
       },
       {
         label: 'Cool-Down', badge: 'badge-cool', title: 'Essential After Eccentric Work', time: '7 min',
         exercises: [
-          { name: 'Pigeon Pose', detail: '90 sec each side — glute and hip flexor recovery after the lunge complex. Do not skip this after leg blasters.', equip: 'Bodyweight', eqClass: 'eq-bw' },
+          { name: 'Pigeon Pose', detail: '90 sec each side — glute and hip flexor recovery after the lunge complex. Do not skip this after this session.', equip: 'Bodyweight', eqClass: 'eq-bw' },
           { name: 'Couch Stretch', detail: '90 sec each side — deep quad/hip flexor release. The muscles hammered hardest in this session.', equip: 'Bodyweight', eqClass: 'eq-bw' },
-          { name: 'Ice Bath or Cold Water Option', detail: 'Eccentric work causes more DOMS than concentric. 10–15 min cold water immersion (50–60°F) reduces soreness significantly. Not required, but recommended the first few times you do this session.', equip: 'Bodyweight', eqClass: 'eq-bw', note: 'Optional but highly recommended for the first 2–3 leg blaster sessions' },
+          { name: 'Ice Bath or Cold Water Option', detail: 'A cool bath may take a little of the edge off soreness. Keep it to about 10 minutes at 50 to 60°F, and skip it if you have heart or blood pressure problems.', equip: 'Bodyweight', eqClass: 'eq-bw', note: 'Optional' },
         ]
       },
     ]
@@ -1716,7 +1852,7 @@ const WORKOUTS = {
       {
         label: 'Why This Matters', badge: 'badge-warmup', title: 'The Terrain Problem', time: '0 min',
         exercises: [
-          { name: 'The Research Case', detail: 'Wang et al. (2023, Clinical Rehabilitation, 17 studies): proprioceptive training reduces lateral ankle sprains by 41% (RR 0.59). In people with prior ankle sprains, it reduces re-injury by 51% (RR 0.49). A twisted ankle at mile 8 into elk country ends your hunt. This 20-minute session is the highest ROI injury prevention work in this program.', equip: 'Bodyweight', eqClass: 'eq-bw', note: 'Research: Wang et al. 2023 — 41% ankle sprain reduction' },
+          { name: 'Why Balance Work', detail: 'A 2023 review of 17 studies found that balance training cut ankle sprains by about 4 in 10, and by about half in people who had sprained one before. A twisted ankle miles from the truck can end your hunt.', equip: 'Bodyweight', eqClass: 'eq-bw' },
         ]
       },
       {
@@ -1730,7 +1866,7 @@ const WORKOUTS = {
       {
         label: 'Block B', badge: 'badge-b', title: 'Loaded Single-Leg Work', time: '8 min · 3 rounds',
         exercises: [
-          { name: 'B1 — Single-Leg KB RDL, Slow', detail: '8 each side — 35–45 lb KB, 4-sec descent, 2-sec hold at bottom. The gold-standard hip hinge for single-leg stability and hamstring eccentric strength. Each rep trains the exact balance demand of stepping over a log or crossing a creek on one foot under a pack.', equip: 'KB', eqClass: 'eq-kb', note: 'Straight into B2' },
+          { name: 'B1 — Single-Leg KB RDL, Slow', detail: '8 each side — 35–45 lb KB, 4-sec descent, 2-sec hold at bottom. Good for single-leg stability and hamstring eccentric strength. Each rep trains the exact balance demand of stepping over a log or crossing a creek on one foot under a pack.', equip: 'KB', eqClass: 'eq-kb', note: 'Straight into B2' },
           { name: 'B2 — Step-Up to Balance Hold', detail: '8 each side — step up onto a box, bring the trailing knee to 90° and hold for 3 sec at the top before stepping down. The balance hold at the top is the proprioception training component. The step-up is already in the program — this adds the stability demand.', equip: 'Box / Step', eqClass: 'eq-bw', note: 'Rest 60 sec, repeat round' },
         ]
       },
@@ -1753,7 +1889,7 @@ const SCHEDULE = [
   // Objective: build aerobic base, introduce step-up pattern, balance habit
   { week: 1, phase: 'Base', label: 'Establish the pattern — step-ups begin', note: '25 lb pack · 12″ box',
     days: ['fullbody','easyrun','stepups','upper','zone2','balance','rest'] },
-  { week: 2, phase: 'Base', label: 'Add legblaster — downhill prep starts now', note: '25 lb pack',
+  { week: 2, phase: 'Base', label: 'Add Downhill Legs — downhill prep starts now', note: '25 lb pack',
     days: ['fullbody','easyrun','stepups','legblaster','zone2','balance','activerecovery'] },
   { week: 3, phase: 'Base', label: 'Archery enters — shoot 2×/week from here', note: '30 lb pack',
     days: ['fullbody','archery','stepups','upper','archery','zone2','rest'] },
@@ -1785,7 +1921,7 @@ const SCHEDULE = [
     days: ['fullbody','longrun','stepups','upper','archery','zone2','balance'] },
   { week: 14, phase: 'Hunt Specific', label: 'Mini-event Saturday: ruck then shoot', note: '50 lb · 4–5 hrs',
     days: ['fullbody','intervalrun','stepups','legblaster','archery','zone2','rest'] },
-  { week: 15, phase: 'Hunt Specific', label: 'Hill sprints + legblaster — peak downhill prep', note: '50 lb pack',
+  { week: 15, phase: 'Hunt Specific', label: 'Hill sprints + Downhill Legs — peak downhill prep', note: '50 lb pack',
     days: ['fullbody','hillsprints','stepups','legblaster','archery','zone2','balance'] },
   { week: 16, phase: 'Hunt Specific', label: 'Back-to-back long rucks + archery', note: '50 lb · back-to-back',
     days: ['upper','longrun','stepups','rest','archery','zone2','zone2'] },
@@ -1810,7 +1946,7 @@ const RUCK_DATA = [
   { from: 5, to: 5, tag: '', spec: '30 lb · 2 hours', detail: 'First long ruck. If you feel strong in the last 30 minutes, the weight is right. If you are struggling at 60 minutes, it is too heavy.' },
   { from: 6, to: 6, tag: 'deload', spec: 'Light pack · easy 60 min', detail: 'Deload week — easy hike only, no max effort. Let your body absorb the work so far. This rest is why next week will feel surprisingly strong.' },
   { from: 7, to: 9, tag: '', spec: '35–45 lb · 2–3 hrs', detail: 'Build phase. Significant jump in duration. This is where aerobic base builds in earnest. Add intentional vertical — find the steepest hills near you. Slow down before losing nasal breathing.' },
-  { from: 10, to: 11, tag: '', spec: '45–50 lb · 3–4 hrs with descents', detail: 'Critical phase: loaded descents start now. Downhill under 50 lbs is where hunters blow up their knees. Legblaster sessions are running parallel — the eccentric quad work here is specifically designed for this.' },
+  { from: 10, to: 11, tag: '', spec: '45–50 lb · 3–4 hrs with descents', detail: 'Critical phase: loaded descents start now. Downhill under 50 lbs is where hunters blow up their knees. Downhill Legs sessions are running parallel — the eccentric quad work here is specifically designed for this.' },
   { from: 12, to: 12, tag: 'deload', spec: 'Light pack · easy 60 min', detail: 'Second deload before the hardest phase. Do not skip this. Recovery is not weakness — it is when adaptation actually happens.' },
   { from: 13, to: 14, tag: '', spec: '50 lb · 4–5 hrs with vertical', detail: 'Hunt Specific phase. Long rucks are the most specific hunt prep you can do. One Saturday is a mini-event: ruck, then shoot your bow. This simulates the actual hunt scenario.' },
   { from: 15, to: 16, tag: '', spec: '50 lb · back-to-back days', detail: 'Weekend ruck Saturday AND Sunday. Consecutive hunt days under load. Day 2 always hurts more — now your body will recognize that feeling instead of being shocked by it.' },
@@ -1822,229 +1958,230 @@ const RUCK_DATA = [
 
 
 // ═══════════════════════════════════════════════
-// KETTLEBELL PROGRAM (Pavel Tsatsouline / StrongFirst style)
-// 36 weeks counted back from opening day. Mon/Wed/Fri kettlebells,
-// Tue/Thu easy cardio, Sat long outing, Sun off.
+// KETTLEBELL PROGRAM
+// Our own 36 weeks. Mon/Wed/Fri kettlebells, Tue/Thu easy cardio,
+// Sat long outing, Sun off. Built from common methods: swings, get-ups,
+// presses, carries and timed sets.
 // ═══════════════════════════════════════════════
 const KB_LEN = 36;
 
-function kbDiceBtn(kind) {
-  return `<span class="kb-dice"><button class="rest-btn" onclick="event.stopPropagation(); rollKbDice('${kind}', this)">${ico('dice')}Roll</button><span class="kb-dice-out"></span></span>`;
-}
-
-function rollKbDice(kind, btn) {
-  const d = () => 1 + Math.floor(Math.random() * 6);
-  const out = btn.parentElement.querySelector('.kb-dice-out');
-  let text = '';
-  if (kind === '033') {
-    const a = d(), b = d();
-    const series = a === 1 ? 2 : a <= 3 ? 3 : a <= 5 ? 4 : 5;
-    const scheme = b <= 2 ? '5/4' : b <= 4 ? 'alternate 5/4 and 10/2' : '10/2';
-    text = `Rolled ${a} & ${b}: ${series} series of each exercise, ${scheme}`;
-  } else if (kind === 'rop') {
-    const a = d();
-    const mins = a <= 2 ? 6 : a <= 4 ? 9 : 12;
-    text = `Rolled ${a}: ${mins} min of swings`;
-  }
-  if (out) out.textContent = text;
-}
+const KB_STOP = 'Rest until you can talk in full sentences. End the block when the bell slows down or your form changes.';
 
 const KB_WARMUP = {
-  label: 'Warm-up', badge: 'badge-warmup', title: 'S&S Mobility Circuit', time: '5 min · 3 rounds',
+  label: 'Warm-up', badge: 'badge-warmup', title: 'Hips, Shoulders, Core', time: '5 min · 2 rounds',
   exercises: [
-    { name: 'Prying Goblet Squat', detail: '5 reps — sit deep between the heels, pry the knees out with the elbows, shift side to side.', equip: 'KB', eqClass: 'eq-kb' },
-    { name: 'Hip Bridge', detail: '5 reps — squeeze the glutes hard at the top, ribs down.', equip: 'Bodyweight', eqClass: 'eq-bw' },
-    { name: 'Halo', detail: '5 each way — circle a light bell around the head, keep the abs braced.', equip: 'Light KB', eqClass: 'eq-kb' },
+    { name: 'Goblet Squat and Hold', detail: '6 reps — light bell at your chest, 2-second pause at the bottom, heels down.', equip: 'Light KB', eqClass: 'eq-kb' },
+    { name: 'Hip Bridge', detail: '10 reps — squeeze at the top for a second.', equip: 'Bodyweight', eqClass: 'eq-bw' },
+    { name: 'Halo', detail: '6 each way — circle a light bell around your head without leaning.', equip: 'Light KB', eqClass: 'eq-kb' },
+    { name: 'Plank', detail: '20 sec — ribs down, glutes tight.', equip: 'Bodyweight', eqClass: 'eq-bw' },
   ]
 };
 
-const KB_RULES_NOTE = 'Rest by the talk test: start the next set only when you can speak a short sentence. Stop at the first Stop Sign — speed drops, technique changes, effort above 8/10, or ragged breathing.';
-
-function kbRopWorkout(id, day, ladderText, swingText) {
-  return {
-    id, name: `Press Ladders · ${day}`, icon: 'kettle', meta: `40–50 min · Rite of Passage ${day.toLowerCase()} day`,
-    tag: 'Kettlebell', tagColor: 'badge-a', libTag: 'eq-kb',
-    blocks: [
-      { label: 'Warm-up', badge: 'badge-warmup', title: 'Halos, Goblet Squats, Easy Swings', time: '5 min',
-        exercises: [
-          { name: 'Halo + Prying Goblet Squat', detail: '2 rounds of 5 each — light bell, loosen the shoulders and hips.', equip: 'Light KB', eqClass: 'eq-kb' },
-          { name: 'Easy Two-Arm Swings', detail: '2 × 10 — crisp but relaxed, just to open the hips.', equip: 'KB', eqClass: 'eq-kb' },
-        ] },
-      { label: 'Block A', badge: 'badge-a', title: 'Clean & Press Ladders + Pull-Ups', time: '20–30 min',
-        exercises: [
-          { name: 'Clean & Press Ladder', detail: `${ladderText} One rung = clean and press left, then right. A 1-2-3 ladder is 1 rep each arm, then 2, then 3. Short rest between rungs, a couple of minutes between ladders.`, equip: 'Press Bell', eqClass: 'eq-kb', note: 'Squeeze fists, glutes and abs before every press. Strict — no leg drive.' },
-          { name: 'Pull-Up (each rung)', detail: 'After each rung, do the same number of pull-ups. Dead hang, chin over the bar. Cap them at whatever rung you can do crisply.', equip: 'Pull Station', eqClass: 'eq-station' },
-        ] },
-      { label: 'Block B', badge: 'badge-b', title: 'Swings', time: '6–12 min',
-        exercises: [
-          { name: 'Swings', detail: swingText, equip: 'Swing Bell', eqClass: 'eq-kb', note: 'Sniff in on the backswing, sharp power breath at the top.' },
-        ] },
-    ]
-  };
-}
-
-function kb025Workout(id, name, pct, detail) {
-  return {
-    id, name: `Plan 025 · ${name}`, icon: 'kettle', meta: `20–50 min · ${pct} swing volume`,
-    tag: 'Kettlebell', tagColor: 'badge-a', libTag: 'eq-kb',
-    blocks: [
-      KB_WARMUP,
-      { label: 'Block A', badge: 'badge-a', title: 'Swings on the Minute (A+A)', time: '20–50 min',
-        exercises: [
-          { name: '5 One-Arm Swings Every Minute', detail: detail, equip: 'Swing Bell', eqClass: 'eq-kb', note: 'Bell: one you can swing 100 times in 5 min (10 every 30 sec) at about half effort — explosive but relaxed.' },
-          { name: 'Progression', detail: 'When Friday reaches 50 sets, add a rep to every set (6 per minute) and build again. Long-term target: 10 reps every minute for 50 minutes. Do no other kettlebell conditioning in this phase.', equip: 'Plan', eqClass: 'eq-bw' },
-        ] },
-    ]
-  };
-}
-
 const KB_WORKOUTS = {
-  kb_ss: {
-    id: 'kb_ss', name: 'Simple & Sinister', icon: 'kettle', meta: '20–30 min · 100 swings + 10 get-ups',
+  kb_base: {
+    id: 'kb_base', name: 'Swing and Get-Up', icon: 'kettle', meta: '30 min · The two lifts everything else builds on',
     tag: 'Kettlebell', tagColor: 'badge-a', libTag: 'eq-kb',
     blocks: [
       KB_WARMUP,
-      { label: 'Block A', badge: 'badge-a', title: 'Swings — 10 × 10', time: '10–15 min',
+      { label: 'Block A', badge: 'badge-a', title: 'Swings', time: '12 min · 6 to 9 sets',
         exercises: [
-          { name: 'One-Arm Swing', detail: '10 sets of 10, alternating arms each set. Every second or third session, do two-arm swings with the same bell instead. Hike the bell back high, snap the hips to a standing plank, let it float to chest height.', equip: 'Swing Bell', eqClass: 'eq-kb', note: KB_RULES_NOTE },
+          { name: 'Two-Hand Kettlebell Swing', detail: '12 reps — hike the bell back, snap your hips, stand tall. Your arms only guide it. Start with 6 sets and add a set each week up to 9.', equip: 'KB', eqClass: 'eq-kb', note: KB_STOP },
         ] },
-      { label: 'Block B', badge: 'badge-b', title: 'Turkish Get-Ups — 10 Singles', time: '8–10 min',
+      { label: 'Block B', badge: 'badge-b', title: 'Get-Ups', time: '8 min · 3 rounds',
         exercises: [
-          { name: 'Turkish Get-Up', detail: '10 singles, alternating sides (5 per side). Pick up and set down the bell with two hands. Wrist neutral, elbow locked, eyes on the bell, every step owned.', equip: 'Get-Up Bell', eqClass: 'eq-kb' },
+          { name: 'Turkish Get-Up', detail: '1 each side — slow, eyes on the bell, elbow locked. Learn it with no weight, then a shoe balanced on your fist, then a light bell.', equip: 'Light KB', eqClass: 'eq-kb', note: 'Rest a minute between rounds.' },
         ] },
-      { label: 'Progress', badge: 'badge-c', title: 'Step Loading', time: '',
+      { label: 'Finisher', badge: 'badge-finisher', title: 'Carry', time: '4 min · 2 rounds',
         exercises: [
-          { name: 'Moving Up a Bell', detail: 'Sets and reps never change — only the bell. Once you can do the full session with a bell on any day, move one set of 10 swings and one get-up per side to the next bell. Every week or two, move another set across.', equip: 'Plan', eqClass: 'eq-bw', note: 'Men: 16 kg (35 lb) → 24 kg (53 lb) → 32 kg (70 lb). Simple standard = 32 kg.' },
-        ] },
-      { label: 'Cool-down', badge: 'badge-cool', title: 'Decompress', time: '2 min',
-        exercises: [
-          { name: 'Dead Hang or Hip-Flexor Stretch', detail: '30–60 sec. Finish feeling better than when you started.', equip: 'Bodyweight', eqClass: 'eq-bw' },
+          { name: 'One-Side Kettlebell Carry', detail: '100 ft each side — walk tall and don’t lean.', equip: 'KB', eqClass: 'eq-kb' },
         ] },
     ]
   },
 
-  kb_rop_heavy: kbRopWorkout('kb_rop_heavy', 'Heavy',
-    'Your current ladders, for example 5 × (1-2-3). Progress only on this day: 3 ladders of 1-2-3 → add ladders up to 5 → lengthen the top rung up to 5 × (1-2-3-4-5) → move up a bell and restart at 3 × (1-2-3).',
-    `Roll a die: 1–2 = 6 min, 3–4 = 9 min, 5–6 = 12 min. Sets of 10 at talk-test pace. ${kbDiceBtn('rop')}`),
-  kb_rop_light: kbRopWorkout('kb_rop_light', 'Light',
-    'Same number of ladders as Heavy day, 2 rungs shorter — Heavy 5 × (1-2-3) becomes 5 × (1).',
-    '5 × 10 easy two-arm swings.'),
-  kb_rop_medium: kbRopWorkout('kb_rop_medium', 'Medium',
-    'Same number of ladders as Heavy day, 1 rung shorter — Heavy 5 × (1-2-3) becomes 5 × (1-2).',
-    `Roll a die: 1–2 = 6 min, 3–4 = 9 min, 5–6 = 12 min. Sets of 10 at talk-test pace. ${kbDiceBtn('rop')}`),
+  kb_strong: {
+    id: 'kb_strong', name: 'Press and Squat', icon: 'kettle', meta: '45 min · Your strength day',
+    tag: 'Kettlebell', tagColor: 'badge-a', libTag: 'eq-kb',
+    blocks: [
+      KB_WARMUP,
+      { label: 'Block A', badge: 'badge-a', title: 'Press + Pull', time: '18 min · 5 rounds',
+        exercises: [
+          { name: 'Strict Kettlebell Press', detail: '3–5 reps each side — squeeze your glutes, no leg drive, lower it slowly. When all 5 rounds reach 5 reps, go up a bell and start again at 3.', equip: 'KB', eqClass: 'eq-kb' },
+          { name: 'Weighted Pull-Up', detail: '3–5 reps — full hang every rep, stop one short of a struggle.', equip: 'Pull Station', eqClass: 'eq-station', note: 'Rest 90 sec between rounds.' },
+        ] },
+      { label: 'Block B', badge: 'badge-b', title: 'Squat + Swing', time: '14 min · 4 rounds',
+        exercises: [
+          { name: 'Kettlebell Front Squat', detail: '6 reps — one or two bells at your chest, full depth, elbows up.', equip: 'KB', eqClass: 'eq-kb' },
+          { name: 'Two-Hand Kettlebell Swing', detail: '15 reps — crisp, hips only.', equip: 'KB', eqClass: 'eq-kb', note: KB_STOP },
+        ] },
+    ]
+  },
+  kb_easy: {
+    id: 'kb_easy', name: 'Easy Skill Day', icon: 'kettle', meta: '30 min · Lighter bells, clean reps',
+    tag: 'Kettlebell', tagColor: 'badge-a', libTag: 'eq-kb',
+    blocks: [
+      KB_WARMUP,
+      { label: 'Block A', badge: 'badge-a', title: 'Practice Circuit', time: '20 min · 3 rounds',
+        exercises: [
+          { name: 'Strict Kettlebell Press', detail: '5 reps each side — one bell lighter than your strength day.', equip: 'Light KB', eqClass: 'eq-kb' },
+          { name: 'One-Arm Kettlebell Row', detail: '8 reps each side — free hand on a bench or your knee.', equip: 'KB', eqClass: 'eq-kb' },
+          { name: 'Turkish Get-Up', detail: '1 each side — slow and tidy.', equip: 'Light KB', eqClass: 'eq-kb' },
+          { name: 'One-Side Kettlebell Carry', detail: '100 ft each side — walk tall.', equip: 'KB', eqClass: 'eq-kb', note: 'This should feel easy. You should finish fresher than you started.' },
+        ] },
+    ]
+  },
+  kb_volume: {
+    id: 'kb_volume', name: 'Press Ladders and Swings', icon: 'kettle', meta: '45 min · More reps, moderate weight',
+    tag: 'Kettlebell', tagColor: 'badge-a', libTag: 'eq-kb',
+    blocks: [
+      KB_WARMUP,
+      { label: 'Block A', badge: 'badge-a', title: 'Clean and Press Ladder', time: '16 min · 3 to 4 ladders',
+        exercises: [
+          { name: 'Clean and Press Ladder', detail: '2, 3, then 4 reps each side — clean once, press the reps, swap sides, then climb to the next number. Rest a minute between numbers.', equip: 'KB', eqClass: 'eq-kb', note: 'Start with 3 ladders. Add the fourth when every press is smooth.' },
+        ] },
+      { label: 'Block B', badge: 'badge-b', title: 'Swings on the Clock', time: '10 min',
+        exercises: [
+          { name: 'One-Arm Kettlebell Swing', detail: '10 reps at the start of each minute — change hands each minute. Rest whatever time is left.', equip: 'KB', eqClass: 'eq-kb', note: KB_STOP },
+        ] },
+      { label: 'Finisher', badge: 'badge-finisher', title: 'Split Squat', time: '6 min · 2 rounds',
+        exercises: [
+          { name: 'Kettlebell Split Squat', detail: '8 reps each leg — bell at your chest, slow on the way down.', equip: 'KB', eqClass: 'eq-kb' },
+        ] },
+    ]
+  },
 
-  kb_025_med: kb025Workout('kb_025_med', 'Monday', '80%', "Do 80% of last Friday's set count. Alternate arms each minute. " + KB_RULES_NOTE),
-  kb_025_low: kb025Workout('kb_025_low', 'Wednesday', '60%', "Do 60% of last Friday's set count. Alternate arms each minute. " + KB_RULES_NOTE),
-  kb_025_test: kb025Workout('kb_025_test', 'Friday Test', '100%', 'Go until you fail the talk test or hit any Stop Sign. Count the sets — that number is your 100% for next week. Log it in the notes.'),
-
+  kb_engine_long: {
+    id: 'kb_engine_long', name: 'Swing Engine, Long', icon: 'kettle', meta: '35–45 min · Repeatable power',
+    tag: 'Kettlebell', tagColor: 'badge-a', libTag: 'eq-kb',
+    blocks: [
+      KB_WARMUP,
+      { label: 'Block A', badge: 'badge-a', title: 'Swings on the Clock', time: '16 to 30 min',
+        exercises: [
+          { name: 'One-Arm Kettlebell Swing', detail: '8 reps at the start of each minute — change hands each minute. Start at 16 minutes and add 2 minutes a week, up to 30.', equip: 'KB', eqClass: 'eq-kb', note: 'Stop for the day when you can’t talk before the next set, or the bell slows down.' },
+        ] },
+      { label: 'Finisher', badge: 'badge-finisher', title: 'Core', time: '6 min · 2 rounds',
+        exercises: [
+          { name: 'Side Plank', detail: '30 sec each side — straight line from head to heels.', equip: 'Bodyweight', eqClass: 'eq-bw' },
+          { name: 'Bird-Dog', detail: '8 each side — slow, reach long.', equip: 'Bodyweight', eqClass: 'eq-bw' },
+        ] },
+    ]
+  },
+  kb_engine_short: {
+    id: 'kb_engine_short', name: 'Swing Engine, Short', icon: 'kettle', meta: '25–30 min · Fewer sets, plus carries',
+    tag: 'Kettlebell', tagColor: 'badge-a', libTag: 'eq-kb',
+    blocks: [
+      KB_WARMUP,
+      { label: 'Block A', badge: 'badge-a', title: 'Swings on the Clock', time: '10 min',
+        exercises: [
+          { name: 'One-Arm Kettlebell Swing', detail: '8 reps at the start of each minute — same bell as your long day, for 10 minutes only.', equip: 'KB', eqClass: 'eq-kb' },
+        ] },
+      { label: 'Block B', badge: 'badge-b', title: 'Carry + Get-Up', time: '10 min · 3 rounds',
+        exercises: [
+          { name: 'One-Side Kettlebell Carry', detail: '150 ft each side — walk tall.', equip: 'KB', eqClass: 'eq-kb' },
+          { name: 'Turkish Get-Up', detail: '1 each side — slow and tidy.', equip: 'Light KB', eqClass: 'eq-kb' },
+        ] },
+    ]
+  },
   kb_strength_run: {
-    id: 'kb_strength_run', name: 'Light Strength + Easy Run', icon: 'dumbbell', meta: '60–75 min · ladders, squats, then run',
+    id: 'kb_strength_run', name: 'Light Strength + Easy Run', icon: 'dumbbell', meta: '55 min · A short lift, then run',
     tag: 'Kettlebell', tagColor: 'badge-a', libTag: 'eq-kb',
     blocks: [
-      { label: 'Block A', badge: 'badge-a', title: 'Easy Strength', time: '20 min',
+      { label: 'Block A', badge: 'badge-a', title: 'Easy Strength', time: '18 min · 3 rounds',
         exercises: [
-          { name: 'Clean & Press Ladders + Pull-Ups', detail: '3 ladders of 1-2-3, pull-ups matching each rung. Should feel like a ladder you could repeat.', equip: 'Press Bell', eqClass: 'eq-kb' },
-          { name: 'Goblet or Double Front Squat', detail: '3 × 5 — well short of a struggle.', equip: 'KB', eqClass: 'eq-kb' },
+          { name: 'Strict Kettlebell Press', detail: '4 reps each side — a weight you could press 8 times.', equip: 'KB', eqClass: 'eq-kb' },
+          { name: 'Pull-Up', detail: '4 reps — stop well short of a struggle.', equip: 'Pull Station', eqClass: 'eq-station' },
+          { name: 'Goblet Squat', detail: '6 reps — smooth and deep.', equip: 'KB', eqClass: 'eq-kb' },
         ] },
-      { label: 'Block B', badge: 'badge-b', title: 'Easy Run', time: '30–45 min',
+      { label: 'Block B', badge: 'badge-b', title: 'Easy Run', time: '30–40 min',
         exercises: [
-          { name: 'Easy Run', detail: 'Conversational, nasal-breathing pace.', equip: 'Bodyweight', eqClass: 'eq-bw' },
+          { name: 'Easy Run', detail: 'A pace where you can talk the whole way.', equip: 'Bodyweight', eqClass: 'eq-bw' },
         ] },
     ]
   },
 
-  kb_033c: {
-    id: 'kb_033c', name: 'Q&D 033C · Swings + Dips', icon: 'dice', meta: '12–30 min · power series by dice roll',
+  kb_power: {
+    id: 'kb_power', name: 'Hard and Fast', icon: 'bolt', meta: '30 min · Short, explosive sets with full rest',
     tag: 'Kettlebell', tagColor: 'badge-a', libTag: 'eq-kb',
     blocks: [
       KB_WARMUP,
-      { label: 'Roll', badge: 'badge-c', title: 'Set Today\'s Volume', time: '',
+      { label: 'Block A', badge: 'badge-a', title: 'Power Swings + Push', time: '15 to 24 min · 10 to 16 rounds',
         exercises: [
-          { name: 'Dice', detail: `Die 1 = series per exercise: 1 → 2, 2–3 → 3, 4–5 → 4, 6 → 5. Die 2 = rep scheme: 1–2 → 5/4, 3–4 → alternate, 5–6 → 10/2. Re-roll if you got the same scheme as last session. ${kbDiceBtn('033')}`, equip: 'Dice', eqClass: 'eq-bw', note: 'Weeks 27–28 ramp-in: 5/4 only (week 28 also allows alternating), 2–3 series, 80–90% power.' },
+          { name: 'Heavy Kettlebell Swing', detail: '6 reps — as fast and strong as you can.', equip: 'KB', eqClass: 'eq-kb' },
+          { name: 'Fast Push-Up', detail: '6 reps — push the floor away hard. Use dips if you have bars and good shoulders.', equip: 'Bodyweight', eqClass: 'eq-bw', note: 'Start a new round every 90 seconds. Begin with 10 rounds and add 1 or 2 a week. Stop when you slow down.' },
         ] },
-      { label: 'Block A', badge: 'badge-a', title: 'Alternate Swing and Dip Series', time: '12–30 min',
+      { label: 'Finisher', badge: 'badge-finisher', title: 'Get-Ups', time: '5 min · 2 rounds',
         exercises: [
-          { name: 'Swing Series (20 reps)', detail: '5/4 = 4 sets of 5, one every 30 sec. 10/2 = 2 sets of 10, one every minute. Every rep at maximum power with a sharp power breath at the top. Always start with swings.', equip: 'Power Bell', eqClass: 'eq-kb', note: 'Use the bell that gives you the most power — may be a heavier bell swung two-handed.' },
-          { name: 'Dip Series (20 reps)', detail: 'Same scheme as the swing series. Explosive, full depth only if your shoulders like it. Stop at the first slowdown — the talk test does not apply to small muscle groups.', equip: 'Dip Station', eqClass: 'eq-station', note: 'Rest about 1:20 after a 5/4 series, about 1:45 after a 10/2 series.' },
-        ] },
-      { label: 'Block B', badge: 'badge-b', title: 'Get-Ups', time: '5 min',
-        exercises: [
-          { name: 'Turkish Get-Up', detail: '3 per side, light bell, slow and owned.', equip: 'Light KB', eqClass: 'eq-kb' },
+          { name: 'Turkish Get-Up', detail: '1 each side — light bell, slow.', equip: 'Light KB', eqClass: 'eq-kb' },
         ] },
     ]
   },
-
   kb_taper: {
-    id: 'kb_taper', name: 'Opener Week · 033 Taper', icon: 'dice', meta: '10–12 min · two series of 5/4',
-    tag: 'Kettlebell', tagColor: 'badge-a', libTag: 'eq-kb',
+    id: 'kb_taper', name: 'Sharpen Up', icon: 'bolt', meta: '15 min · A few fast sets, then stop',
+    tag: 'Kettlebell', tagColor: 'badge-a', libTag: 'eq-kb', hideInLibrary: true,
     blocks: [
       KB_WARMUP,
-      { label: 'Block A', badge: 'badge-a', title: 'Two Series Each', time: '10 min',
+      { label: 'Block A', badge: 'badge-a', title: 'Fast and Fresh', time: '8 min · 5 rounds',
         exercises: [
-          { name: 'Swings + Dips (or Push-Ups)', detail: '2 series of 5/4 each, alternating. Crisp and fast, nothing near fatigue. Nothing hard after Wednesday.', equip: 'KB + Dip Station', eqClass: 'eq-kb' },
+          { name: 'Two-Hand Kettlebell Swing', detail: '6 reps — fast, nowhere near tired.', equip: 'KB', eqClass: 'eq-kb' },
+          { name: 'Fast Push-Up', detail: '6 reps — crisp.', equip: 'Bodyweight', eqClass: 'eq-bw', note: 'Nothing hard after Wednesday.' },
         ] },
     ]
   },
 
   kb_run: {
-    id: 'kb_run', name: 'Easy Run', icon: 'run', meta: '30–50 min · conversational pace', hideInLibrary: true,
-    tag: 'Cardio', tagColor: 'badge-b', libTag: 'eq-bw',
+    id: 'kb_run', name: 'Easy Run', icon: 'run', meta: '30–50 min · A pace you can talk at', hideInLibrary: true,
+    tag: 'Cardio', tagColor: 'badge-c', libTag: 'eq-bw',
     blocks: [
-      { label: 'Session', badge: 'badge-a', title: 'Easy Aerobic Run', time: '30–50 min',
+      { label: 'Session', badge: 'badge-a', title: 'Easy Run', time: '30–50 min',
         exercises: [
-          { name: 'Easy Run', detail: 'Phase 1: 30–40 min. Phase 2: 40–50 min. Stay at a pace where you can breathe through your nose and talk. Pavel calls running just below the aerobic threshold the main tool for endurance.', equip: 'Bodyweight', eqClass: 'eq-bw' },
+          { name: 'Easy Run', detail: 'Start at 30 minutes and build toward 50. Walk the steep parts. If you can’t talk, slow down.', equip: 'Bodyweight', eqClass: 'eq-bw' },
         ] },
     ]
   },
-
   kb_hike: {
-    id: 'kb_hike', name: 'Long Hike', icon: 'boot', meta: '60–90+ min · hills, talk-test pace', hideInLibrary: true,
-    tag: 'Cardio', tagColor: 'badge-b', libTag: 'eq-bw',
+    id: 'kb_hike', name: 'Long Hike', icon: 'boot', meta: '60–90+ min · Hills at a talking pace', hideInLibrary: true,
+    tag: 'Cardio', tagColor: 'badge-c', libTag: 'eq-bw',
     blocks: [
       { label: 'Session', badge: 'badge-a', title: 'Long Outing', time: '60–90+ min',
         exercises: [
-          { name: 'Hike, Snowshoe or Trail Run', detail: 'Phase 1: 60–90 min. Phases 2–3: 90 min+ with hills. Keep it conversational the whole way.', equip: 'Bodyweight', eqClass: 'eq-bw' },
+          { name: 'Hike, Snowshoe or Trail Run', detail: 'Begin around an hour and work up to 90 minutes or more, with hills.', equip: 'Bodyweight', eqClass: 'eq-bw' },
         ] },
     ]
   },
-
   kb_ruck_stepups: {
-    id: 'kb_ruck_stepups', name: 'Ruck + Step-Ups', icon: 'steps', meta: '75–90 min · boots, pack, box',
+    id: 'kb_ruck_stepups', name: 'Ruck + Step-Ups', icon: 'steps', meta: '60–80 min · Boots, pack, step', hideInLibrary: true,
     tag: 'Ruck', tagColor: 'badge-b', libTag: 'eq-bw',
     blocks: [
-      { label: 'Block A', badge: 'badge-a', title: 'Ruck', time: '60 min',
+      { label: 'Block A', badge: 'badge-a', title: 'Ruck', time: '45 min',
         exercises: [
-          { name: 'Ruck in Hunting Boots + Pack', detail: 'Start light and add load gradually over the phase, always at a pace where you can hold a conversation.', equip: 'Pack', eqClass: 'eq-bw' },
+          { name: 'Ruck in Your Hunting Boots', detail: 'Start light and add a little every week or two. Keep a pace you can talk at.', equip: 'Pack', eqClass: 'eq-bw' },
         ] },
-      { label: 'Block B', badge: 'badge-b', title: 'Loaded Step-Ups', time: '15–60 min',
+      { label: 'Block B', badge: 'badge-b', title: 'Step-Ups With a Pack', time: '15–35 min · 3 to 7 sets',
         exercises: [
-          { name: 'Step-Ups, 4-Minute Sets', detail: 'Vest or pack, knee-height box, steady metronome tempo. Start each set when heart rate falls to 65% of max. End the session at 88% of max, or when you start mouth-breathing or lose tempo. Start with 3–4 sets, build toward 15.', equip: 'Box + Pack', eqClass: 'eq-bw' },
+          { name: 'Step-Ups', detail: '4 min steady, 1 min rest — a step or bench up to knee height. Start with 3 sets and add one every week or so.', equip: 'Box + Pack', eqClass: 'eq-bw', note: 'Switch your lead foot every step.' },
         ] },
     ]
   },
-
-  kb_mile: {
-    id: 'kb_mile', name: 'Kettlebell Mile + Easy Run', icon: 'kettle', meta: '40–45 min · 24 kg suitcase carry',
+  kb_carry: {
+    id: 'kb_carry', name: 'Long Carry + Easy Run', icon: 'kettle', meta: '40 min · One bell, switching hands',
     tag: 'Kettlebell', tagColor: 'badge-a', libTag: 'eq-kb',
     blocks: [
-      { label: 'Block A', badge: 'badge-a', title: 'Kettlebell Mile', time: '9–15 min',
+      { label: 'Block A', badge: 'badge-a', title: 'Long Carry', time: '10–15 min',
         exercises: [
-          { name: 'Suitcase Carry, 1 Mile', detail: 'One 24 kg (53 lb) bell, switch hands as needed. First build distance until you can finish the mile, then work on speed. ~15 min = fast walk, 9–11 min = very good, under 9 = very, very good.', equip: '24 kg KB', eqClass: 'eq-kb', note: 'Once a week at most. Log your time in the notes.' },
+          { name: 'Long Kettlebell Carry', detail: '10 min — carry one bell at your side and switch hands before your grip goes. Build to 15 minutes, then try a heavier bell.', equip: 'KB', eqClass: 'eq-kb', note: 'Write your distance in the notes.' },
         ] },
       { label: 'Block B', badge: 'badge-b', title: 'Easy Run', time: '20–30 min',
         exercises: [
-          { name: 'Easy Run', detail: 'Conversational pace.', equip: 'Bodyweight', eqClass: 'eq-bw' },
+          { name: 'Easy Run', detail: 'A pace where you can talk.', equip: 'Bodyweight', eqClass: 'eq-bw' },
         ] },
     ]
   },
-
   kb_long_ruck: {
-    id: 'kb_long_ruck', name: 'Long Hill Ruck', icon: 'pack', meta: '90+ min · every hill and stairwell', hideInLibrary: true,
+    id: 'kb_long_ruck', name: 'Long Hill Ruck', icon: 'pack', meta: '90+ min · Find the hills', hideInLibrary: true,
     tag: 'Ruck', tagColor: 'badge-b', libTag: 'eq-bw',
     blocks: [
       { label: 'Session', badge: 'badge-a', title: 'Long Ruck', time: '90+ min',
         exercises: [
-          { name: 'Hill Ruck', detail: 'Boots and pack you hunt in. Seek out every hill and stairwell. Conversational pace throughout.', equip: 'Pack', eqClass: 'eq-bw' },
+          { name: 'Hill Ruck', detail: 'Wear the boots and pack you hunt in. Go up and down as much as you can, at a pace you can talk at.', equip: 'Pack', eqClass: 'eq-bw' },
         ] },
     ]
   },
@@ -2053,54 +2190,478 @@ const KB_WORKOUTS = {
 Object.assign(WORKOUTS, KB_WORKOUTS);
 
 const KB_PHASES = [
-  { name: 'Foundation', from: 1, to: 6, color: '#4a7c3f', text: 'Simple & Sinister on Mon/Wed/Fri: 100 swings + 10 get-ups. Week 1 doubles as a test week to pick your swing, get-up and press bells.' },
-  { name: 'Strength', from: 7, to: 18, color: '#c8a84b', text: 'Rite of Passage clean-and-press ladders with pull-ups on heavy, light and medium days. Goal: strict press approaching half your bodyweight.' },
-  { name: 'Strong Endurance', from: 19, to: 26, color: '#3a7a9a', text: 'Plan 025: 5 swings every minute on 80/60/100% days, light strength on Tue/Thu. Repeatable power with a bigger aerobic engine.' },
-  { name: 'Pre-Season', from: 27, to: 36, color: '#8b2020', text: 'Q&D 033C swings + dips, ruck + step-ups, a weekly kettlebell mile and a long Saturday hill ruck. The last week is a taper.' },
+  { name: 'Foundation', from: 1, to: 6, text: 'Learn the swing and the get-up, and add a set of swings each week. Use week 1 to find your bells.' },
+  { name: 'Strength', from: 7, to: 18, text: 'One strength day, one easy skill day and one higher-rep day each week, with pull-ups and squats.' },
+  { name: 'Engine', from: 19, to: 26, text: 'Swings on the clock. The long days grow by 2 minutes a week so you can keep producing power.' },
+  { name: 'Hunt Ready', from: 27, to: 36, text: 'Short, explosive days, plus rucks, step-ups, long carries and a long hill ruck. The last week is a taper.' },
 ];
 
 const KB_DAYS = {
-  Foundation: ['kb_ss','kb_run','kb_ss','kb_run','kb_ss','kb_hike','rest'],
-  Strength: ['kb_rop_heavy','kb_run','kb_rop_light','kb_run','kb_rop_medium','kb_hike','rest'],
-  'Strong Endurance': ['kb_025_med','kb_strength_run','kb_025_low','kb_strength_run','kb_025_test','kb_hike','rest'],
-  'Pre-Season': ['kb_033c','kb_ruck_stepups','kb_033c','kb_mile','kb_033c','kb_long_ruck','rest'],
+  Foundation: ['kb_base','kb_run','kb_base','kb_run','kb_base','kb_hike','rest'],
+  Strength: ['kb_strong','kb_run','kb_easy','kb_run','kb_volume','kb_hike','rest'],
+  Engine: ['kb_engine_long','kb_strength_run','kb_engine_short','kb_run','kb_engine_long','kb_hike','rest'],
+  'Hunt Ready': ['kb_power','kb_ruck_stepups','kb_easy','kb_carry','kb_power','kb_long_ruck','rest'],
 };
 
 const KB_LABELS = {
-  1: ['Test week — pick your bells, learn the swing', 'Find swing, get-up and press bells'],
-  2: ['Own your swing bell', 'Talk-test rest · no clock'],
-  6: ['Phase 1 exit check', 'Full S&S with your swing bell?'],
-  7: ['Ladders begin: 3 × (1-2-3)', 'Press bell = 5–8 strict reps'],
-  12: ['Halfway — add ladders only when Heavy is crisp', 'Heavy day drives progress'],
-  18: ['Retest your press', 'Goal: ~half bodyweight'],
-  19: ['Find your Friday 100%', 'Bell: 100 swings in 5 min at ~50%'],
-  26: ['Retest the Simple standard', '100 swings / 5 min + 10 TGU / 10 min'],
-  27: ['Ramp-in: 5/4 only, 80–90% power', 'Ruck light · KB mile: build distance'],
-  28: ['Ramp-in: 5/4 + alternating', 'Hold back a little on power'],
-  29: ['Full dice, full power', 'Build ruck load gradually'],
-  32: ['Kettlebell mile benchmark', '24 kg · target 9–11 min'],
-  35: ['Last full week — sharp, not tired', 'Peak ruck load'],
+  1: ['Find your bells', 'A swing bell, and a light one for get-ups'],
+  2: ['Own the swing', 'Hips do the work, arms guide'],
+  6: ['Foundation check', '9 clean sets of 12 swings?'],
+  7: ['Strength starts', 'Pick a bell you can press 5 times'],
+  12: ['Halfway through strength', 'Retest your press, then go up if it’s easy'],
+  18: ['Press test', 'Compare it with week 7'],
+  19: ['Onto the clock', '16 minutes on long days'],
+  26: ['Engine check', '30 minutes on the clock?'],
+  27: ['Power starts', '10 rounds, light rucks'],
+  28: ['Add a little', '11 or 12 rounds'],
+  32: ['Long carry test', 'How far in 15 minutes?'],
+  35: ['Last full week', 'Sharp, not tired'],
 };
 
 const KB_SCHEDULE = Array.from({ length: KB_LEN }, (_, i) => {
   const week = i + 1;
   const phase = KB_PHASES.find(p => week >= p.from && week <= p.to);
   const [label, note] = KB_LABELS[week] || ({
-    Foundation: ['Simple & Sinister — step load when ready', 'Move one set to the next bell'],
-    Strength: ['Heavy · Light · Medium ladders', 'Add a ladder or a rung on Heavy day'],
-    'Strong Endurance': ['Plan 025 — beat last Friday', '80% · 60% · 100%'],
-    'Pre-Season': ['033C + rucks + step-ups', 'Roll the dice Mon/Wed/Fri'],
+    Foundation: ['Swings and get-ups', 'One more set of swings than last week'],
+    Strength: ['Press, squat, pull', 'Add reps first, then weight'],
+    Engine: ['Swings on the clock', '2 more minutes on long days'],
+    'Hunt Ready': ['Power and packs', 'Add a round, or a little pack weight'],
   })[phase.name];
   if (week === KB_LEN) {
-    return { week, phase: 'Final week', label: 'Taper — the work is done', note: 'Nothing hard after Wednesday', hunt: true,
+    return { week, phase: 'Final week', label: 'Taper: the work is done', note: 'Nothing hard after Wednesday', hunt: true,
       days: ['kb_taper','kb_run','kb_taper','rest','rest','hunt','hunt'] };
   }
   return { week, phase: phase.name, label, note, days: KB_DAYS[phase.name] };
 });
 
+// ═══════════════════════════════════════════════
+// FITTING WORKOUTS TO THE HUNTER
+// state.profile is null for plans made before setup existed: those keep the original
+// workouts exactly as written. With a profile, every exercise that needs gear,
+// strength or healthy joints is picked from a ladder below: the first rung that
+// fits wins, so rungs run from hardest or best-equipped to simplest.
+// A sturdy backpack and a stair or bench are assumed; everything else is asked.
+// ═══════════════════════════════════════════════
+const GEAR = [
+  ['db', 'Dumbbells', 'dumbbell'], ['kb', 'One kettlebell', 'kettle'], ['kb2', 'Two matching kettlebells', 'kettle'],
+  ['barbell', 'Barbell and plates', 'dumbbell'], ['pullup', 'Pull-up bar', 'up'], ['dip', 'Dip bars', 'down'],
+  ['bands', 'Resistance bands', 'heart'], ['sandbag', 'Sandbag', 'bag'], ['mace', 'Mace', 'core'],
+];
+const TANK = 'Pick a weight that leaves 2 good reps in the tank.';
+
+// n name, g gear (all needed; "a|b" means either), l lowest level, x skip with these sore spots, r reps, t how
+const LADDERS = {
+  vpull: { area: 'pull', log: true, rungs: [
+    { n: 'Weighted Pull-Up', g: ['pullup', 'kb|db|sandbag|barbell'], l: 3, x: ['shoulders'], r: '5–6 reps', t: 'Hang the weight from a belt or load your pack. Full hang every rep, lower for 3 seconds.' },
+    { n: 'Pull-Up', g: ['pullup'], l: 2, r: 'Stop 2 short of your best', t: 'Full hang every rep, chin over the bar.' },
+    { n: 'Band-Assisted Pull-Up', g: ['pullup', 'bands'], l: 1, r: '6–8 reps', t: 'Loop a band over the bar and put a foot or knee in it. Use a lighter band as you get stronger.' },
+    { n: 'Slow Pull-Up Lower', g: ['pullup'], l: 1, x: ['shoulders'], r: '3–5 reps', t: 'Step up so your chin is over the bar, then lower yourself for 5 seconds.' },
+    { n: 'Band Pulldown', g: ['bands'], l: 1, r: '12–15 reps', t: 'Anchor the band over a closed door or a beam. Pull your elbows down to your ribs.' },
+    { n: 'One-Arm Dumbbell Row', g: ['db'], l: 1, r: '10 reps each side', t: `Free hand on a bench. ${TANK}` },
+    { n: 'One-Arm Kettlebell Row', g: ['kb'], l: 1, r: '10 reps each side', t: `Free hand on a bench. ${TANK}` },
+    { n: 'One-Arm Pack Row', g: [], l: 1, r: '12 reps each side', t: 'Free hand on a bench or chair. Load your pack until the last few reps are hard.' },
+  ] },
+  hpull: { area: 'pull', log: true, rungs: [
+    { n: 'Barbell Row', g: ['barbell'], l: 2, x: ['back'], r: '8–10 reps', t: `Hinge over, flat back, pull to your ribs. ${TANK}` },
+    { n: 'Double Kettlebell Row', g: ['kb2'], l: 2, x: ['back'], r: '8–10 reps', t: `Hinge over, flat back, drive your elbows behind you. ${TANK}` },
+    { n: 'Supported Dumbbell Row', g: ['db'], l: 1, r: '10 reps each side', t: `Knee and hand on a bench, pull to your hip. ${TANK}` },
+    { n: 'Supported Kettlebell Row', g: ['kb'], l: 1, r: '10 reps each side', t: `Knee and hand on a bench, pull to your hip. ${TANK}` },
+    { n: 'Band Row', g: ['bands'], l: 1, r: '12–15 reps', t: 'Anchor the band at chest height, squeeze your shoulder blades for a second.' },
+    { n: 'Two-Hand Pack Row', g: [], l: 1, x: ['back'], r: '12 reps', t: 'Hinge over with a flat back and pull a loaded pack to your belly.' },
+    { n: 'Face-Down Row Squeeze', g: [], l: 1, r: '12 reps', t: 'Lie face down, lift your arms and squeeze your elbows toward your hips for 2 seconds.' },
+  ] },
+  dip: { area: 'push', log: true, rungs: [
+    { n: 'Weighted Dip', g: ['dip', 'kb|db'], l: 3, x: ['shoulders'], r: '6–8 reps', t: 'Stop when your elbows reach a right angle. No bouncing.' },
+    { n: 'Dip', g: ['dip'], l: 2, x: ['shoulders'], r: 'Stop 2 short of your best', t: 'Stop when your elbows reach a right angle.' },
+    { n: 'Dumbbell Floor Press', g: ['db'], l: 1, r: '8–10 reps', t: `Lie on the floor, elbows about 45° from your sides. ${TANK}` },
+    { n: 'Kettlebell Floor Press', g: ['kb'], l: 1, r: '8–10 reps each side', t: `Lie on the floor and press one side at a time. ${TANK}` },
+    { n: 'Close-Hand Push-Up', g: [], l: 2, x: ['shoulders'], r: 'Stop 2 short of your best', t: 'Hands under your shoulders, elbows close to your sides.' },
+    { n: 'Close-Hand Counter Push-Up', g: [], l: 1, r: '8–12 reps', t: 'Hands close together on a sturdy counter or bench. Lower the surface as you get stronger.' },
+  ] },
+  hpush: { area: 'push', log: true, rungs: [
+    { n: 'Band Push-Up', g: ['bands'], l: 2, x: ['shoulders'], r: '10–15 reps', t: 'Band across your back, an end in each hand. Chest to the floor, full lockout.' },
+    { n: 'Push-Up', g: [], l: 2, r: 'Stop 2 short of your best', t: 'Chest to the floor, body in one line. Raise your feet when it gets easy.' },
+    { n: 'Counter Push-Up', g: [], l: 1, r: '8–15 reps', t: 'Hands on a sturdy counter or bench, body in one line. Lower the surface as you get stronger.' },
+  ] },
+  ohp: { area: 'push', log: true, rungs: [
+    { n: 'One-Arm Kettlebell Press', g: ['kb'], l: 1, x: ['shoulders'], r: '6–8 reps each side', t: `Stand tall, no leg drive, lower slowly. ${TANK}` },
+    { n: 'One-Arm Dumbbell Press', g: ['db'], l: 1, x: ['shoulders'], r: '6–8 reps each side', t: `Stand tall, no leg drive, lower slowly. ${TANK}` },
+    { n: 'Barbell Press', g: ['barbell'], l: 2, x: ['shoulders', 'back'], r: '5–6 reps', t: `Squeeze your glutes, press straight up. ${TANK}` },
+    { n: 'Band Press', g: ['bands'], l: 1, x: ['shoulders'], r: '10–12 reps', t: 'Stand on the band and press it overhead.' },
+    { n: 'Pike Push-Up', g: [], l: 2, x: ['shoulders'], r: '6–10 reps', t: 'Hips high, lower the top of your head toward the floor.' },
+    { n: 'Face-Down Overhead Reach', g: [], l: 1, r: '10 reps', t: 'Lie face down, arms overhead, thumbs up. Lift your arms and hold for 2 seconds.' },
+  ] },
+  squat: { area: 'legs', log: true, rungs: [
+    { n: 'Squat to a Chair', only: ['knees'], g: [], l: 1, r: '10–12 reps', t: 'Sit back until you just touch the chair, then stand. Use a higher seat if it hurts.' },
+    { n: 'Barbell Front Squat', g: ['barbell'], l: 3, x: ['back', 'knees'], r: '5–8 reps', t: `Elbows high, chest tall. ${TANK}` },
+    { n: 'Double Kettlebell Front Squat', g: ['kb2'], l: 2, x: ['back', 'knees'], r: '6–8 reps', t: `Bells at your shoulders, elbows up, full depth. ${TANK}` },
+    { n: 'Dumbbell Goblet Squat', g: ['db'], l: 1, x: ['knees'], r: '10–12 reps', t: `Hold one dumbbell at your chest. ${TANK}` },
+    { n: 'Kettlebell Goblet Squat', g: ['kb'], l: 1, x: ['knees'], r: '10–12 reps', t: `Hold the bell at your chest, elbows inside your knees. ${TANK}` },
+    { n: 'Sandbag Hug Squat', g: ['sandbag'], l: 2, x: ['back', 'knees'], r: '6–8 reps', t: 'Hug the bag tight and sit down between your heels.' },
+    { n: 'Squat Wearing Your Pack', g: [], l: 1, x: ['back', 'knees'], r: '12–15 reps', t: 'Load your pack until the last few reps are hard.' },
+    { n: 'Slow Squat', g: [], l: 1, x: ['knees'], r: '12–15 reps', t: 'Take 3 seconds to lower. Go as deep as you can with your heels down.' },
+  ] },
+  split: { area: 'legs', log: true, rungs: [
+    { n: 'One-Leg Hip Bridge', only: ['knees'], g: [], l: 1, r: '10 reps each leg', t: 'Lie on your back, drive through one heel and squeeze at the top.' },
+    { n: 'Rear-Foot-Raised Split Squat', g: ['db|kb'], l: 2, x: ['knees'], r: '8 reps each leg', t: `Back foot on a chair or step, weight at your sides. ${TANK}` },
+    { n: 'Pack Split Squat', g: [], l: 2, x: ['knees', 'back'], r: '10 reps each leg', t: 'Wear your pack, back foot on the floor. Lower slowly.' },
+    { n: 'Split Squat', g: [], l: 1, x: ['knees'], r: '8–10 reps each leg', t: 'Take 3 seconds to lower. Hold a wall for balance if you need it.' },
+  ] },
+  hinge: { area: 'legs', log: true, rungs: [
+    { n: 'Bird-Dog, Slow', only: ['back'], g: [], l: 1, r: '8 reps each side', t: 'On hands and knees, reach the opposite arm and leg. Hold for 3 seconds.' },
+    { n: 'One-Leg Kettlebell Deadlift', g: ['kb'], l: 2, x: ['back'], r: '6–8 reps each side', t: `Flat back, slow on the way down. ${TANK}` },
+    { n: 'One-Leg Dumbbell Deadlift', g: ['db'], l: 2, x: ['back'], r: '6–8 reps each side', t: `Flat back, slow on the way down. ${TANK}` },
+    { n: 'Dumbbell Romanian Deadlift', g: ['db'], l: 1, x: ['back'], r: '8–10 reps', t: `Push your hips back, flat back, feel your hamstrings. ${TANK}` },
+    { n: 'Kettlebell Romanian Deadlift', g: ['kb'], l: 1, x: ['back'], r: '8–10 reps', t: `Push your hips back, flat back, feel your hamstrings. ${TANK}` },
+    { n: 'One-Leg Reach', g: [], l: 1, x: ['back'], r: '8 reps each side', t: 'Stand on one leg and reach for the floor with a flat back. Touch a wall if you need to.' },
+  ] },
+  dead: { area: 'legs', log: true, rungs: [
+    { n: 'Hip Bridge', only: ['back'], g: [], l: 1, r: '15 reps', t: 'Lie on your back, drive through your heels, squeeze for a second at the top.' },
+    { n: 'Barbell Deadlift', g: ['barbell'], l: 2, x: ['back'], r: '5 reps', t: `Flat back, reset every rep. ${TANK}` },
+    { n: 'Double Kettlebell Deadlift', g: ['kb2'], l: 1, x: ['back'], r: '8 reps', t: `Bells between your feet, flat back, stand tall. ${TANK}` },
+    { n: 'Dumbbell Deadlift', g: ['db'], l: 1, x: ['back'], r: '8–10 reps', t: `Weights at your sides, flat back, stand tall. ${TANK}` },
+    { n: 'Kettlebell Deadlift', g: ['kb'], l: 1, x: ['back'], r: '10 reps', t: `Bell between your feet, flat back, stand tall. ${TANK}` },
+    { n: 'Pack Deadlift', g: [], l: 1, x: ['back'], r: '12 reps', t: 'Grab a loaded pack by its straps, flat back, stand tall.' },
+  ] },
+  power: { area: 'legs', log: true, rungs: [
+    { n: 'Fast Hip Bridge', only: ['back'], g: [], l: 1, r: '20 reps', t: 'Drive up fast, lower with control.' },
+    { n: 'Kettlebell Swing', g: ['kb'], l: 2, x: ['back'], r: '15 reps', t: 'Snap your hips and stand tall. Your arms only guide the bell. Pick one you can swing crisply for every set.' },
+    { n: 'Dumbbell Swing', g: ['db'], l: 2, x: ['back'], r: '15 reps', t: 'Hold one dumbbell by the end. Snap your hips and stand tall.' },
+    { n: 'Band Pull-Through', g: ['bands'], l: 1, x: ['back'], r: '15 reps', t: 'Anchor the band low behind you, reach back between your legs and snap your hips forward.' },
+    { n: 'Quick Kettlebell Deadlift', g: ['kb'], l: 1, x: ['back'], r: '12 reps', t: 'Stand up fast, lower with control, flat back.' },
+    { n: 'Fast Hip Bridge', g: [], l: 1, r: '20 reps', t: 'Lie on your back, drive up fast, lower with control.' },
+  ] },
+  carry: { area: 'legs', log: true, rungs: [
+    { n: 'Two-Hand Kettlebell Carry', g: ['kb2'], l: 1, x: ['back'], r: '50 ft', t: `Shoulders back, walk tall. ${TANK.replace('2 good reps', 'a little')}` },
+    { n: 'Two-Hand Dumbbell Carry', g: ['db'], l: 1, x: ['back'], r: '50 ft', t: `Shoulders back, walk tall. ${TANK.replace('2 good reps', 'a little')}` },
+    { n: 'Water Jug Carry', g: [], l: 1, r: '75 ft', t: 'A full jug or a loaded grocery bag in each hand. Walk tall. A gallon of water weighs about 8 lb.' },
+  ] },
+  suitcase: { area: 'legs', log: true, rungs: [
+    { n: 'One-Side Kettlebell Carry', g: ['kb'], l: 1, x: ['back'], r: '50 ft each side', t: 'Carry it on one side and don’t lean.' },
+    { n: 'One-Side Dumbbell Carry', g: ['db'], l: 1, x: ['back'], r: '50 ft each side', t: 'Carry it on one side and don’t lean.' },
+    { n: 'One-Side Jug Carry', g: [], l: 1, r: '75 ft each side', t: 'Carry a full jug on one side and don’t lean.' },
+  ] },
+  ohcarry: { area: 'push', log: true, rungs: [
+    { n: 'Overhead Kettlebell Carry', g: ['kb'], l: 2, x: ['shoulders'], r: '30 ft each side', t: 'Elbow locked, ribs down, a weight you fully control.' },
+    { n: 'Overhead Dumbbell Carry', g: ['db'], l: 2, x: ['shoulders'], r: '30 ft each side', t: 'Elbow locked, ribs down, a weight you fully control.' },
+    { n: 'High Plank Walkout', g: [], l: 1, x: ['shoulders'], r: '6 reps', t: 'From standing, walk your hands out to a plank, pause, and walk them back.' },
+    { n: 'Plank', g: [], l: 1, r: '30 sec', t: 'On your forearms, ribs down, glutes tight.' },
+  ] },
+  packout: { area: 'legs', log: true, rungs: [
+    { n: 'Sandbag to Shoulder', g: ['sandbag'], l: 2, x: ['back', 'shoulders'], r: '3 reps each side', t: 'Use a bag you can shoulder cleanly 5 times. Drive with your hips.' },
+    { n: 'Pack to Shoulder', g: [], l: 1, x: ['back', 'shoulders'], r: '4 reps each side', t: 'Lift a loaded pack from the floor to one shoulder, flat back. Start light. It’s practice for hoisting a quarter.' },
+  ] },
+  shcarry: { area: 'legs', log: true, rungs: [
+    { n: 'Sandbag Shoulder Carry', g: ['sandbag'], l: 2, x: ['back', 'shoulders'], r: '40 ft each side', t: 'Bag on one shoulder, walk braced and controlled.' },
+    { n: 'One-Shoulder Pack Carry', g: [], l: 1, x: ['back', 'shoulders'], r: '50 ft each side', t: 'Loaded pack on one shoulder, walk tall.' },
+  ] },
+  hug: { area: 'legs', log: true, rungs: [
+    { n: 'Sandbag Hug Carry', g: ['sandbag'], l: 2, x: ['back'], r: '40 ft', t: 'Hug the bag to your chest and stay braced.' },
+    { n: 'Front Pack Carry', g: [], l: 1, x: ['back'], r: '60 ft', t: 'Hug a loaded pack to your chest and walk tall.' },
+    { n: 'Dead Bug', g: [], l: 1, r: '8 reps each side', t: 'On your back, reach the opposite arm and leg. Keep your low back on the floor.' },
+  ] },
+  slam: { area: 'legs', rungs: [
+    { n: 'Sandbag Slam', g: ['sandbag'], l: 2, x: ['back', 'shoulders'], r: '5 reps', t: 'Lift it, throw it down, reset.' },
+    { n: 'Fast Hip Bridge', g: [], l: 1, r: '20 reps', t: 'Drive up fast, lower with control.' },
+  ] },
+  drag: { area: 'legs', rungs: [
+    { n: 'Sandbag Drag', g: ['sandbag'], l: 2, x: ['back'], r: '20 ft each way', t: 'Hips low, drag it toward you.' },
+    { n: 'Bear Crawl', g: [], l: 1, x: ['shoulders', 'knees'], r: '20 ft each way', t: 'Knees just off the floor, small steps.' },
+  ] },
+  halo: { area: 'push', rungs: [
+    { n: 'Mace Halo', g: ['mace'], l: 1, x: ['shoulders'], r: '10 reps each way', t: 'Slow circles around your head.' },
+    { n: 'Light Kettlebell Halo', g: ['kb'], l: 2, x: ['shoulders'], r: '8 reps each way', t: 'Circle a light bell around your head without leaning.' },
+    { n: 'Arm Circles', g: [], l: 1, r: '10 reps each way', t: 'Start small and make them bigger.' },
+  ] },
+  rotate: { area: 'push', rungs: [
+    { n: 'Mace Swing, 10 to 2', g: ['mace'], l: 2, x: ['shoulders', 'back'], r: '10 reps', t: 'Smooth arc, core tight.' },
+    { n: 'Band Chop', g: ['bands'], l: 1, x: ['back'], r: '10 reps each side', t: 'Anchor the band high and pull it across to the opposite hip. Turn with your chest.' },
+    { n: 'Slow Mountain Climber', g: [], l: 1, r: '10 reps each side', t: 'From a high plank, bring one knee in at a time without rocking.' },
+  ] },
+  bandpull: { area: 'pull', keep: 'bands', rungs: [
+    { n: 'Face-Down Y Raise', g: [], l: 1, r: '12 reps', t: 'Lie face down, arms in a Y, thumbs up. Lift and pause.' },
+  ] },
+  rotcuff: { area: 'pull', keep: 'bands', rungs: [
+    { n: 'Side-Lying Arm Rotation', g: [], l: 1, r: '15 reps each side', t: 'Lie on your side, elbow at your ribs, and rotate your forearm up. A soup can is enough weight.' },
+  ] },
+  curl: { area: 'pull', log: true, rungs: [
+    { n: 'Dumbbell Curl', g: ['db'], l: 1, r: '10–12 reps', t: `Slow on the way down. ${TANK}` },
+    { n: 'Kettlebell Curl', g: ['kb'], l: 1, r: '8–10 reps', t: 'Hold the bell by the horns, slow on the way down.' },
+    { n: 'Band Curl', g: ['bands'], l: 1, r: '15 reps', t: 'Stand on the band, elbows at your sides.' },
+    { n: 'Pack Curl', g: [], l: 1, r: '12 reps', t: 'Hold a loaded pack by the top handle with both hands.' },
+  ] },
+  raise: { area: 'push', log: true, rungs: [
+    { n: 'Dumbbell Side Raise', g: ['db'], l: 1, x: ['shoulders'], r: '12 reps', t: 'Light weight, 3 seconds to lower.' },
+    { n: 'Band Side Raise', g: ['bands'], l: 1, x: ['shoulders'], r: '15 reps', t: 'Stand on the band and raise to shoulder height.' },
+    { n: 'Face-Down T Raise', g: [], l: 1, r: '12 reps', t: 'Lie face down, arms straight out, thumbs up. Lift and pause.' },
+  ] },
+  tri: { area: 'push', rungs: [
+    { n: 'Band Triceps Extension', g: ['bands'], l: 1, r: '15 reps', t: 'Elbows still, straighten your arms fully.' },
+    { n: 'Dumbbell Triceps Extension', g: ['db'], l: 1, r: '12 reps', t: 'On your back, elbows pointed up, lower beside your ears.' },
+    { n: 'Close-Hand Counter Push-Up', g: [], l: 1, r: '10–15 reps', t: 'Hands close together on a sturdy counter.' },
+  ] },
+  antirot: { area: 'pull', keep: 'bands', rungs: [
+    { n: 'Plank Shoulder Tap', g: [], l: 1, x: ['shoulders'], r: '8 reps each side', t: 'High plank, feet wide. Tap the opposite shoulder without rocking.' },
+    { n: 'Dead Bug', g: [], l: 1, r: '8 reps each side', t: 'On your back, reach the opposite arm and leg. Keep your low back on the floor.' },
+  ] },
+  draw: { area: 'pull', keep: 'bands', rungs: [
+    { n: 'Bow Draw and Hold', g: [], l: 1, x: ['shoulders'], r: '5 reps', t: 'At a range or a safe backstop, draw with an arrow nocked, hold for 5 seconds, and let down slowly. Never release the string without an arrow.' },
+    { n: 'Side-Lying Arm Rotation', g: [], l: 1, r: '15 reps each side', t: 'Lie on your side, elbow at your ribs, and rotate your forearm up. Go back to drawing when your shoulder is ready.' },
+  ] },
+  hang: { area: 'pull', rungs: [
+    { n: 'Dead Hang', g: ['pullup'], l: 1, x: ['shoulders'], r: '30–45 sec', t: 'Relax and let your shoulders open. Keep your toes on a step if you need to.' },
+    { n: 'Doorframe Lat Stretch', g: [], l: 1, r: '30 sec each side', t: 'Hold a doorframe, sit your hips back and reach long.' },
+  ] },
+  grip: { area: 'pull', rungs: [
+    { n: 'Longest Hang', g: ['pullup'], l: 1, x: ['shoulders'], r: '3 tries', t: 'Rest a minute between tries. Write down your best time.' },
+    { n: 'Heavy Hold', g: [], l: 1, r: '3 × 30 sec', t: 'Hold the heaviest things you own at your sides, one in each hand.' },
+  ] },
+  nordic: { area: 'legs', rungs: [
+    { n: 'Hamstring Lower', g: [], l: 3, x: ['knees', 'back'], r: '3–5 reps', t: 'Kneel on something soft with your feet anchored. Lower toward the floor as slowly as you can and catch yourself with your hands.' },
+    { n: 'Hip Bridge Walkout', g: [], l: 1, r: '6 reps', t: 'From a hip bridge, walk your heels out in small steps, then back in.' },
+  ] },
+  jump: { area: 'legs', rungs: [
+    { n: 'Jump Squat', g: [], l: 3, x: ['knees', 'back'], r: '8–10 reps', t: 'Land softly and reset every rep.' },
+    { n: 'Fast Stand-Up', g: [], l: 1, r: '10 reps', t: 'Sit to a chair slowly, then stand as fast as you can. Feet stay down.' },
+  ] },
+  jumplunge: { area: 'legs', rungs: [
+    { n: 'Jump Lunge', g: [], l: 3, x: ['knees', 'back'], r: '5 reps each leg', t: 'Switch legs in the air and land softly.' },
+    { n: 'Reverse Lunge', g: [], l: 1, x: ['knees'], r: '8 reps each leg', t: 'Step back, lower slowly, stand up through the front heel.' },
+    { n: 'One-Leg Hip Bridge', g: [], l: 1, r: '10 reps each leg', t: 'Lie on your back, drive through one heel and squeeze at the top.' },
+  ] },
+  lunge: { area: 'legs', log: true, rungs: [
+    { n: 'Hip Bridge March', only: ['knees'], g: [], l: 1, r: '10 reps each leg', t: 'Hold a hip bridge and lift one foot at a time.' },
+    { n: 'Dumbbell Lunge', g: ['db'], l: 2, x: ['knees'], r: '10–12 reps each leg', t: `Take 3 seconds to lower. ${TANK}` },
+    { n: 'Lunge', g: [], l: 1, x: ['knees'], r: '8–10 reps each leg', t: 'Take 3 seconds to lower. Hold a wall if you need to.' },
+  ] },
+  freesquat: { area: 'legs', rungs: [
+    { n: 'Squat to a Chair', only: ['knees'], g: [], l: 1, r: '12 reps', t: 'Sit back until you just touch the chair, then stand.' },
+    { n: 'Squat', g: [], l: 1, r: '15–20 reps', t: 'Full depth with your heels down, steady pace.' },
+  ] },
+  ankle: { area: 'legs', keep: 'bands', rungs: [
+    { n: 'Ankle Rock at a Wall', g: [], l: 1, r: '10 reps each side', t: 'Foot a few inches from a wall. Push your knee toward it with your heel down.' },
+  ] },
+  sidewalk: { area: 'legs', keep: 'bands', rungs: [
+    { n: 'Side-Lying Leg Raise', g: [], l: 1, r: '12 reps each side', t: 'Lie on your side, toes pointed slightly down, and lift your top leg slowly.' },
+  ] },
+  hamstretch: { area: 'legs', keep: 'bands', rungs: [
+    { n: 'Hamstring Stretch With a Towel', g: [], l: 1, r: '45 sec each side', t: 'Lie on your back, loop a towel around one foot and raise that leg until you feel a stretch.' },
+  ] },
+  stepdown: { area: 'legs', rungs: [
+    { n: 'Low Step-Down', only: ['knees'], g: [], l: 1, r: '8 reps each leg', t: 'Use a low step, 4 inches or so. Lower one heel to the floor for 3 seconds. Stop if it hurts.' },
+    { n: 'Slow Step-Down', g: [], l: 1, r: '8–10 reps each leg', t: 'Stand on a stair or low bench and take 5 seconds to lower the other foot to the floor.' },
+  ] },
+};
+
+// Which ladder an exercise belongs to, by name. First match wins.
+const SLOT_RULES = [
+  [/Fatigue Generator|KB Swing|KB Swings|Every Minute on the Minute/, 'power'], [/Band Draw/, 'draw'],
+  [/Scapular Pulls|^Dead Hang/, 'hang'], [/^Max Hang/, 'grip'],
+  [/Weighted Pull-Up|^Chin-Up|^Pull-Up/, 'vpull'], [/Weighted Dip/, 'dip'],
+  [/DB Curl \+/, 'curl'], [/DB Curl|Bicep/, 'curl'], [/Skull Crusher|Tricep/, 'tri'], [/Lateral Raise/, 'raise'],
+  [/Pull-Apart \+ Face Pull|Pull-Apart|Face Pull/, 'bandpull'], [/External Rotation/, 'rotcuff'], [/Pallof/, 'antirot'],
+  [/Inverted Row|Bent-Over Row|Renegade Row|Single-Arm Row/, 'hpull'],
+  [/Band Resisted Push-Up|Fast Push-Up|^Push-Up(?! to)/, 'hpush'], [/Overhead Press/, 'ohp'], [/Overhead Carry/, 'ohcarry'],
+  [/Farmer Carry/, 'carry'], [/Suitcase Carry/, 'suitcase'],
+  [/Clean to Shoulder/, 'packout'], [/Shoulder Carry/, 'shcarry'], [/Bear Hug (Carry|Walk)/, 'hug'], [/Slam/, 'slam'], [/Drag/, 'drag'],
+  [/Bulgarian/, 'split'], [/RDL/, 'hinge'], [/Deadlift/, 'dead'], [/Front Rack Squat|Goblet Squat|Bear Hug Squat/, 'squat'],
+  [/Mace Halo/, 'halo'], [/Mace 10/, 'rotate'], [/Nordic/, 'nordic'], [/Jump Squat/, 'jump'], [/Split Jump/, 'jumplunge'],
+  [/DB Lunge|Walking Lunge/, 'lunge'], [/Bodyweight Squat/, 'freesquat'], [/Step-Down/, 'stepdown'],
+  [/Banded Ankle/, 'ankle'], [/Lateral Band Walk/, 'sidewalk'], [/Band or Strap/, 'hamstretch'],
+];
+function exKey(name) { return name.replace(/^[A-D]\d — /, ''); }
+function slotOf(ex, workoutId) {
+  const name = exKey(ex.name);
+  const rule = SLOT_RULES.find(([re]) => re.test(name));
+  if (!rule) return null;
+  // The kettlebell program assumes a kettlebell; only its pull-ups and push-ups adapt
+  if (workoutId.startsWith('kb_') && !['vpull', 'hpush'].includes(rule[1])) return null;
+  return rule[1];
+}
+function hasGear(rung, gear) { return rung.g.every(need => need.split('|').some(k => gear.includes(k))); }
+function rungFits(rung, area, p) {
+  return hasGear(rung, p.gear) && p.level[area] >= rung.l
+    && !(rung.x || []).some(s => p.sore.includes(s)) && (!rung.only || rung.only.some(s => p.sore.includes(s)));
+}
+function scalePack(text) {
+  const p = state.profile;
+  if (!p) return text;
+  const f = [0, .6, .8, 1][p.level.pack] * (p.species === 'deer' ? .8 : 1);
+  const one = n => Math.max(10, Math.round(n * f / 5) * 5);
+  return text.replace(/(?:(\d+)–)?(\d+) lb/g, (m, a, b) => a && one(+a) !== one(+b) ? `${one(+a)}–${one(+b)} lb` : `${one(+b)} lb`);
+}
+
+// Returns the exercise to show, or null when nothing suits (it's then left out)
+function fitExercise(ex, workoutId, used = new Set()) {
+  const key = exKey(ex.name), slot = slotOf(ex, workoutId), p = state.profile;
+  const prefix = ex.name.slice(0, ex.name.length - key.length);
+  const base = { ...ex, key, slot, title: key };
+  if (/Pack|Backpack/.test(ex.equip)) base.detail = scalePack(ex.detail);
+  if (!slot) return p ? plainDetail(base) : base;
+  const ladder = LADDERS[slot];
+  const asRung = rung => ({ ...ex, name: prefix + rung.n, title: rung.n, key, slot, detail: `${rung.r} — ${rung.t}`, equip: rungGear(rung), changed: true });
+  const swap = state.swaps && state.swaps[key];
+  const swapped = swap && ladder.rungs.find(r => r.n === swap);
+  if (swapped && swapSuits(swapped, p)) { used.add(swapped.n); return { ...asRung(swapped), swapped: true }; }
+  if (!p || (ladder.keep && p.gear.includes(ladder.keep) && !(slot === 'draw' && p.sore.includes('shoulders')))) return p ? { ...base, detail: base.detail.replace(/ (?:high )?on station\b/, '') } : base;
+  const fits = ladder.rungs.filter(r => rungFits(r, ladder.area, p));
+  const pick = fits.find(r => !used.has(r.n));
+  if (!pick) return null;
+  used.add(pick.n);
+  return asRung(pick);
+}
+// Stretches and warm-ups sometimes mention lifts this hunter won't have done; drop those sentences
+function plainDetail(ex) {
+  const cut = ex.detail.indexOf(' — '), lead = cut > 0 ? ex.detail.slice(0, cut) : '', rest = cut > 0 ? ex.detail.slice(cut + 3) : ex.detail;
+  const keep = rest.split(/(?<=\.)\s+/).filter(t => !/sandbag|weighted|\b(160|70|45) lb|\bKBs?\b|\bstation\b|\bBSS\b|bag day|front rack/i.test(t));
+  return { ...ex, detail: keep.length ? (lead ? lead + ' — ' : '') + keep.join(' ') : lead || ex.detail };
+}
+function rungGear(rung) {
+  const names = { db: 'Dumbbells', kb: 'Kettlebell', kb2: 'Two kettlebells', barbell: 'Barbell', pullup: 'Pull-up bar', dip: 'Dip bars', bands: 'Bands', sandbag: 'Sandbag', mace: 'Mace' };
+  const gear = state.profile ? state.profile.gear : GEAR.map(g => g[0]);
+  if (!rung.g.length) return /Pack/.test(rung.n) ? 'Pack' : 'No gear';
+  return rung.g.map(need => names[need.split('|').find(k => gear.includes(k)) || need.split('|')[0]]).join(' + ');
+}
+function fitBlock(block, workoutId) {
+  const used = new Set();
+  const exercises = block.exercises.map(ex => fitExercise(ex, workoutId, used)).filter(Boolean);
+  const changed = exercises.some(e => e.changed) || exercises.length < block.exercises.length;
+  const p = state.profile;
+  // Beginners do one round fewer
+  const time = p && p.level.legs === 1 && !workoutId.startsWith('kb_') ? (block.time || '').replace(/\b([3-9]) (rounds|sets)\b/, (m, n, t) => `${n - 1} ${t}`) : block.time;
+  // "Straight into A2" only makes sense when A2 is still there
+  if (changed) exercises.forEach(e => {
+    if (e.note) e.note = e.note.replace(/(?:Straight|Immediately) into [A-D]\d\b/, 'Straight into the next one').replace(/repeat [A-D]\d\b/, 'repeat')
+      .split(' · ').filter(t => !/heavy version|per 10 days|same DBs/i.test(t)).join(' · ');
+  });
+  if (changed && exercises.length) { const last = exercises[exercises.length - 1]; if (/^Straight into/.test(last.note || '')) last.note = 'Rest 60 to 90 sec, then repeat'; }
+  // Warm-ups use the same moves, but light
+  if (/^warm.?up/i.test(block.label)) exercises.forEach(e => { if (e.changed && LADDERS[e.slot].log) e.detail = `${/each/.test(e.detail) ? '6 reps each side' : '8 reps'} — Easy and light, just to warm up.`; });
+  const main = exercises.filter(e => e.slot);
+  if (changed && exercises.length) {
+    const was = block.title + block.exercises.map(e => e.detail).join(' '), last = exercises[exercises.length - 1];
+    if (/every minute|each minute/i.test(was)) last.note = 'Do one set at the start of each minute, then rest until the next.';
+    else if (/AMRAP|Cycle both/.test(was)) last.note = `Keep rotating for ${(block.time || 'the time').replace('min', 'minutes')} at a pace you can hold.`;
+  }
+  return { ...block, time, exercises, title: changed && main.length ? [...new Set(main.map(e => e.title))].slice(0, 2).join(' + ') : block.title };
+}
+
+// Rucks for hunters with a profile: [load and time, shorter time for beginners, how to do it]
+const RUCK_FIT = {
+  1: ['25 lb · 60–75 min', '45–60 min', 'Wear the boots you’ll hunt in so your feet can toughen up. Keep it easy: you should be able to talk the whole way.'],
+  3: ['25–30 lb · 75–90 min', '60–75 min', 'Add a little weight or 15 minutes, not both on the same day. Look for uneven ground.'],
+  5: ['30 lb · 2 hours', '90 min', 'Your first long one. If you still feel strong in the last half hour, the weight is right.'],
+  6: ['Light pack · easy 60 min', '45 min', 'An easy week, on purpose. The rest is what makes next week feel strong.'],
+  7: ['35–45 lb · 2–3 hrs', '1.5–2 hrs', 'Go find hills. Add a little weight each week, and slow down before you lose your breath.'],
+  10: ['45–50 lb · 3–4 hrs with descents', '2–3 hrs with descents', 'Walk downhill on purpose. Short steps, soft knees, poles if you have them. Going down loaded is what makes legs sore on day two.'],
+  12: ['Light pack · easy 60 min', '45 min', 'An easy week before the hardest part. Don’t skip it.'],
+  13: ['50 lb · 4–5 hrs with vertical', '3 hrs with some climbing', 'The closest thing to the hunt. Bring food and water, tell someone your route, and take breaks.'],
+  15: ['50 lb · 4 hrs with vertical', '3 hrs with some climbing', 'Your biggest rucks. If you feel good the next day, take an easy walk to see how your legs hold up on day two.'],
+  17: ['Light pack · easy 75 min', '60 min', 'Ease off. The hard work is done.'],
+  18: ['35–40 lb · 60–90 min', '60 min', 'Shorter and lighter. You’re getting fresh now, not fit.'],
+  20: ['30 lb · 60 min easy', '45 min easy', 'One easy ruck to keep your legs moving. It should feel almost too easy.'],
+  21: ['Walk only, no pack', '', 'Easy walks to stay loose. Trust the work you’ve done.'],
+};
+function fitRuck(r) {
+  const p = state.profile, f = RUCK_FIT[r.from];
+  if (!p) return r;
+  const [load, time] = f[0].split(' · ');
+  return { ...r, spec: scalePack(time ? `${load} · ${p.level.pack === 1 ? f[1] : time}` : load), detail: f[2] };
+}
+function ruckBlock(week) {
+  const w = planSchedule('guided')[week - 1];
+  const r = w && RUCK_DATA.find(x => w.from >= x.from && w.from <= x.to);
+  if (!r) return null;
+  const fit = fitRuck(r);
+  return { label: 'This week', badge: 'badge-a', title: fit.spec, time: `Week ${week}`, exercises: [
+    { name: 'Your ruck', detail: fit.detail, equip: 'Pack', eqClass: 'eq-bw' },
+    { name: 'If it’s too much', detail: 'Take out 5 to 10 lb or cut the time. Try the full load again next week.', equip: 'Pack', eqClass: 'eq-bw' }] };
+}
+function workoutBlocks(id, context) {
+  const w = WORKOUTS[id];
+  const m = /^w(\d+)-/.exec(context || '');
+  let blocks = w.blocks;
+  if (id === 'zone2' && state.profile) {
+    const mine = ruckBlock(m ? +m[1] : getCurrentWeek('guided'));
+    if (mine) blocks = blocks.map(b => b.label === 'Ruck Load' ? mine : b);
+  }
+  return blocks.map(b => fitBlock(b, id)).filter(b => b.exercises.length);
+}
+function sessionTip(id) {
+  const p = state.profile;
+  if (!p) return '';
+  if (/run|sprint/.test(id) && p.sore.includes('knees')) return 'With sore knees, hike uphill fast instead of running, and walk down slowly.';
+  if (/run|sprint/.test(id) && p.level.pack === 1) return 'New to running? Jog a minute, walk a minute, and add jogging as it gets easier.';
+  if (id === 'stepups' && p.sore.includes('knees')) return 'Keep the step low, 8 inches or less, and stop if your knees hurt.';
+  if (id.startsWith('kb_') && !p.gear.includes('kb')) return 'You’ll need a kettlebell for this one. You can add it under Your setup in Stats.';
+  if (id.startsWith('kb_') && p.sore.some(s => s !== 'knees')) return 'Swings and presses are hard on a sore back or shoulders. Check with your doctor or a coach before you start this program.';
+  if (p.sore.length && ['fullbody', 'upper', 'legs', 'push', 'pull', 'core', 'bagday', 'conditioning', 'gripcarry', 'legblaster'].includes(id)) return 'We left out moves that are hard on your sore spots. Stop anything that hurts.';
+  return '';
+}
+function libraryList() {
+  const p = state.profile;
+  return Object.values(WORKOUTS).filter(w => !w.hideInLibrary && !(p && (
+    (w.id === 'bagday' && (!p.gear.includes('sandbag') || p.level.legs < 2 || p.sore.includes('back')))
+    || (w.id === 'archery' && p.weapon && p.weapon !== 'bow') || (w.id === 'rifle' && p.weapon === 'bow')
+    || (w.id.startsWith('kb_') && !p.gear.includes('kb')))));
+}
+
+// ── The week, built around the days someone has ──
+const FIT_LABELS = {
+  1: 'Get started — learn the moves', 2: 'Settle into the week', 3: 'Shooting practice begins', 4: 'A little more pack weight', 5: 'Your biggest base week',
+  7: 'Build starts — heavier pack', 8: 'Longer step-ups', 9: 'Hills and power', 10: 'Your strongest week', 11: 'Practice the downhill',
+  12: 'Easy week before the hard part', 13: 'Train like the hunt', 14: 'Long ruck, then shoot', 15: 'Downhill legs peak', 16: 'Your biggest ruck week',
+  17: 'Ease off before the taper', 18: 'Taper starts — do less, stay sharp', 19: 'Deep taper — legs come back', 20: 'Final tune-up — nothing heavy', 21: 'Stay loose — the work is done',
+};
+function profileWeek(w) {
+  const p = state.profile;
+  const note = scalePack(w.note).replace(/ · 12″ box/, ', low step').replace(' · 4–5 hrs', '').replace(' · back-to-back', '');
+  let label = FIT_LABELS[w.from] || w.label;
+  if (/^Hold your base/.test(w.label)) label = 'Hold your base — a repeat of a solid week';
+  if (w.from === 3 && !p.weapon) label = 'Add a little pack weight';
+  if (w.from === 14 && !p.weapon) label = 'Your longest hike yet';
+  if (p.sore.includes('knees') && (w.from === 11 || w.from === 15)) label = 'Steady step-ups, strong pack';
+  return { ...w, note, label, days: profileDays(w, p) };
+}
+function profileDays(w, p) {
+  const shoot = p.weapon === 'bow' ? 'archery' : p.weapon ? 'rifle' : 'mobility';
+  const day = Array(7).fill('rest'), odd = w.week % 2 === 1;
+  if (w.hunt) {
+    const open = (getHuntDate().getDay() + 6) % 7;
+    for (let i = 0; i < 7; i++) day[i] = i >= open ? 'hunt' : 'rest';
+    if (open >= 1) day[open - 1] = 'walk';
+    if (open >= 3) { day[0] = 'mobility'; day[open - 2] = open - 2 > 0 ? shoot : 'mobility'; }
+    return day;
+  }
+  // Which weekday each session lands on, for 3 to 6 days, with the long ruck on Saturday
+  const slots = { 3: [0, 2, 5], 4: [0, 1, 3, 5], 5: [0, 1, 2, 3, 5], 6: [0, 1, 2, 3, 4, 5] }[p.days];
+  const easy = w.deload || w.from >= 19;
+  let list;
+  if (easy) {
+    list = { 3: ['upper', 'easyrun', 'zone2'], 4: ['upper', 'easyrun', 'balance', 'zone2'], 5: ['upper', 'easyrun', 'balance', shoot, 'zone2'],
+      6: ['upper', 'easyrun', 'balance', shoot, 'mobility', 'zone2'] }[p.days];
+  } else {
+    const knees = p.sore.includes('knees');
+    const main = p.days >= 5 && w.week % 4 === 0 ? 'legs' : 'fullbody';
+    const legs = knees || odd ? 'stepups' : 'legblaster';
+    let cardio = /run|sprint/.test(w.days[1]) ? w.days[1] : 'easyrun';
+    if (p.level.pack === 1) cardio = { temporun: 'easyrun', longrun: 'easyrun', hillsprints: 'intervalrun', sprintday: 'intervalrun' }[cardio] || cardio;
+    const skill = w.from >= 3 && (w.week % 2 === 0 || w.from >= 13) ? shoot : 'upper';
+    const extra = ['pull', 'gripcarry', 'push', 'core'][w.week % 4];
+    list = { 3: [main, legs, 'zone2'], 4: [main, cardio, legs, 'zone2'], 5: [main, cardio, skill, legs, 'zone2'], 6: [main, cardio, legs, skill, extra, 'zone2'] }[p.days];
+  }
+  const shift = p.longDay === 'sun' ? 1 : 0;
+  list.forEach((d, i) => { day[slots[i] + shift] = d; });
+  return day;
+}
+
 // ── Plan helpers (guided 21-week vs kettlebell 36-week) ──
 function activePlan() { return state.mode === 'kb' ? 'kb' : 'guided'; }
-function planSchedule(plan) { return plan === 'kb' ? KB_SCHEDULE : fitPlan(planLen('guided')); }
+function planSchedule(plan) { 
+  if (plan === 'kb') return KB_SCHEDULE;
+  const weeks = fitPlan(planLen('guided'));
+  return state.profile ? weeks.map(profileWeek) : weeks;
+}
 function planLen(plan) {
   if (plan === 'kb') return KB_LEN;
   if (!state.planStart) return 21;
@@ -2173,16 +2734,16 @@ function renderKbWeeks() {
     <details class="kb-info">
       <summary>How this program works</summary>
       <div class="kb-info-body">
-        <p>A Pavel Tsatsouline-style year built from his published programs: Simple &amp; Sinister, Rite of Passage, StrongFirst Plan 025 and The Quick &amp; the Dead. Every week looks the same: kettlebells Mon/Wed/Fri, easy cardio Tue/Thu, a long outing Saturday, Sunday off.</p>
-        <p><b>The rules:</b> practice, don't work out · low reps · rest by the talk test · stop at the first Stop Sign (speed drops, form changes, effort above 8/10, ragged breathing) · no burn · finish fresher than you started.</p>
-        <p><b>Bells (men):</b> 16 kg (35 lb), 24 kg (53 lb), 32 kg (70 lb). Most start swinging the 24.</p>
+        <p>Every week has the same shape: kettlebells Monday, Wednesday and Friday, easy cardio Tuesday and Thursday, a long outing Saturday, and Sunday off.</p>
+        <p><b>Keep it crisp.</b> Rest until you can talk. Stop a block when the bell slows down or your form changes. You should finish with something left.</p>
+        <p><b>Picking a bell.</b> Your swing bell is one you can swing 15 times with good form. Many men start around 35 to 53 lb and many women around 18 to 35 lb. You’ll want a lighter one for get-ups and presses.</p>
+        <p><b>New to kettlebells?</b> Have a coach check your swing and get-up before you add weight.</p>
       </div>
     </details>
     <details class="kb-info">
-      <summary>Weekday grease-the-groove</summary>
+      <summary>Small sets through the day</summary>
       <div class="kb-info-body">
-        <p>Instead of high-rep circuits, do one or two of these a few times a day on weekdays, at least 15 minutes apart: pull-ups or dips at <b>half your max</b>, 1–3 reps of a pistol squat progression, or 3–5 slow hanging leg raises. Never near failure.</p>
-        <p>Phase 2: skip pull-ups on ladder days. Phase 4: skip dips (033C covers them).</p>
+        <p>Want more? On weekdays, do an easy set a few times a day, at least 15 minutes apart: pull-ups or push-ups at about half of what you could do. Never go near your limit, and skip it on days you feel beat up.</p>
       </div>
     </details>`;
   let lastPhase = '';
@@ -2196,7 +2757,7 @@ function renderKbWeeks() {
   html += `
     <div class="phase-card-stat">
       <h3>In season</h3>
-      <p>The hunting is the training. Two short sessions a week when you're home: 033C at 2 series of 5/4, or S&amp;S with fewer swing sets. Take 2–3 rest days after packing out meat. In December, return to S&amp;S and retest.</p>
+      <p>The hunting is the training. When you’re home, do two short sessions a week: Sharpen Up, or Swing and Get-Up with fewer sets. Take 2 to 3 easy days after packing out meat. In December, go back to Foundation and retest.</p>
     </div>`;
   container.innerHTML = html;
 }
@@ -2204,7 +2765,7 @@ function renderKbWeeks() {
 // ═══════════════════════════════════════════════
 // STATE
 // ═══════════════════════════════════════════════
-let state = {
+function freshState() { return {
   mode: 'guided',
   completedDays: {}, // key: "w1-mon" etc
   sessionNotes: {}, // key: contextKey, value: note string
@@ -2215,7 +2776,20 @@ let state = {
   planStart: null,  // YYYY-MM-DD chosen start of the hunt plan; null = count back 21 weeks
   kbStart: null,    // the same for the kettlebell program; null = count back 36 weeks
   startDate: null,  // kept for older saves; no longer drives the current week
-};
+  profile: null,    // setup answers; null = the original plan, exactly as written
+  swaps: {},        // original exercise -> the one picked instead
+  lifts: {},        // exercise -> [{ k: session, d: date, s: [[lb, reps]] }]
+  agreed: null,     // { v: agreement version, d: date }
+}; }
+let state = freshState();
+
+// The kettlebell workouts were renamed when the program was rewritten; old progress carries over
+const KB_RENAMED = { kb_ss: 'kb_base', kb_rop_heavy: 'kb_strong', kb_rop_light: 'kb_easy', kb_rop_medium: 'kb_volume',
+  kb_025_med: 'kb_engine_long', kb_025_low: 'kb_engine_short', kb_025_test: 'kb_engine_long', kb_033c: 'kb_power', kb_mile: 'kb_carry' };
+function updateOldData() {
+  Object.entries(state.completedDays).forEach(([k, v]) => { if (KB_RENAMED[v]) state.completedDays[k] = KB_RENAMED[v]; });
+  Object.values(state.sessionLogs).forEach(log => { if (log && KB_RENAMED[log.workoutId]) log.workoutId = KB_RENAMED[log.workoutId]; });
+}
 
 // Local-time date helpers (toISOString() is UTC and flips the day in the evening)
 function isoDate(d) {
@@ -2269,7 +2843,9 @@ function loadState() {
       const parsed = JSON.parse(saved);
       state = { ...state, ...parsed };
     }
-    if (!state.completedAt) state.completedAt = {};
+    ['completedAt', 'completedDays', 'sessionLogs', 'sessionNotes', 'swaps', 'lifts'].forEach(k => { if (!state[k]) state[k] = {}; });
+    state.profile = cleanProfile(state.profile);
+    updateOldData();
     if (!state.huntDate) state.huntDate = defaultHuntDate();
     if (!state.startDate) state.startDate = todayISO();
     saveState();
@@ -2338,7 +2914,7 @@ function getWeeklyStats() {
   const currentWeek = getCurrentWeek(plan);
   const week = planSchedule(plan)[currentWeek - 1];
   if (!week) return { gym: 0, runs: 0, walks: 0, total: 0, gymTotal: 0, runTotal: 0, walkTotal: 0 };
-  const gymTypes = ['fullbody','upper','legs','core','push','pull','bagday','archery','conditioning','gripcarry','stepups','legblaster','balance','kb_ss','kb_rop_heavy','kb_rop_light','kb_rop_medium','kb_025_med','kb_025_low','kb_025_test','kb_strength_run','kb_033c','kb_taper','kb_mile'];
+  const gymTypes = ['fullbody','upper','legs','core','push','pull','bagday','archery','conditioning','gripcarry','stepups','legblaster','balance','kb_base','kb_strong','kb_easy','kb_volume','kb_engine_long','kb_engine_short','kb_strength_run','kb_power','kb_taper','kb_carry','rifle'];
   const runTypes = ['easyrun','temporun','intervalrun','longrun','hillsprints','sprintday','kb_run'];
   const walkTypes = ['walk','zone2','activerecovery','mobility','kb_hike','kb_ruck_stepups','kb_long_ruck'];
   let gym = 0, runs = 0, walks = 0, gymTotal = 0, runTotal = 0, walkTotal = 0;
@@ -2377,28 +2953,28 @@ const DAY_TYPE_MAP = {
   mobility: { icon: 'heart', label: 'Mobility', dot: 'rest' },
   sprintday: { icon: 'bolt', label: 'Sprints', dot: 'workout' },
   stepups: { icon: 'steps', label: 'Step-Ups', dot: 'workout' },
-  legblaster: { icon: 'blast', label: 'Leg Blaster', dot: 'workout' },
+  legblaster: { icon: 'blast', label: 'Downhill Legs', dot: 'workout' },
   balance: { icon: 'balance', label: 'Balance', dot: 'rest' },
+  rifle: { icon: 'core', label: 'Rifle Practice', dot: 'workout' },
   zone2: { icon: 'pack', label: 'Zone 2/Ruck', dot: 'zone2' },
   walk: { icon: 'boot', label: 'Daily Walk', dot: 'zone2' },
   rest: { icon: 'moon', label: 'Rest', dot: 'rest' },
   hunt: { icon: 'elk', label: 'Hunt', dot: 'workout' },
 };
 Object.assign(DAY_TYPE_MAP, {
-  kb_ss: { icon: 'kettle', label: 'Simple & Sinister', dot: 'workout' },
-  kb_rop_heavy: { icon: 'kettle', label: 'Ladders · Heavy', dot: 'workout' },
-  kb_rop_light: { icon: 'kettle', label: 'Ladders · Light', dot: 'workout' },
-  kb_rop_medium: { icon: 'kettle', label: 'Ladders · Medium', dot: 'workout' },
-  kb_025_med: { icon: 'kettle', label: 'Plan 025 · 80%', dot: 'workout' },
-  kb_025_low: { icon: 'kettle', label: 'Plan 025 · 60%', dot: 'workout' },
-  kb_025_test: { icon: 'kettle', label: 'Plan 025 · 100%', dot: 'workout' },
+  kb_base: { icon: 'kettle', label: 'Swing and Get-Up', dot: 'workout' },
+  kb_strong: { icon: 'kettle', label: 'Press and Squat', dot: 'workout' },
+  kb_easy: { icon: 'kettle', label: 'Easy Skill Day', dot: 'workout' },
+  kb_volume: { icon: 'kettle', label: 'Ladders and Swings', dot: 'workout' },
+  kb_engine_long: { icon: 'kettle', label: 'Swing Engine, Long', dot: 'workout' },
+  kb_engine_short: { icon: 'kettle', label: 'Swing Engine, Short', dot: 'workout' },
   kb_strength_run: { icon: 'dumbbell', label: 'Strength + Run', dot: 'workout' },
-  kb_033c: { icon: 'dice', label: '033C Swings + Dips', dot: 'workout' },
-  kb_taper: { icon: 'dice', label: '033 Taper', dot: 'workout' },
+  kb_power: { icon: 'bolt', label: 'Hard and Fast', dot: 'workout' },
+  kb_taper: { icon: 'bolt', label: 'Sharpen Up', dot: 'workout' },
   kb_run: { icon: 'run', label: 'Easy Run', dot: 'zone2' },
   kb_hike: { icon: 'boot', label: 'Long Hike', dot: 'zone2' },
   kb_ruck_stepups: { icon: 'steps', label: 'Ruck + Step-Ups', dot: 'zone2' },
-  kb_mile: { icon: 'kettle', label: 'KB Mile + Run', dot: 'workout' },
+  kb_carry: { icon: 'kettle', label: 'Long Carry + Run', dot: 'workout' },
   kb_long_ruck: { icon: 'pack', label: 'Long Hill Ruck', dot: 'zone2' },
 });
 
@@ -2517,7 +3093,7 @@ function renderFreestyle() {
 }
 
 function renderLibraryCards() {
-  return Object.values(WORKOUTS).filter(w => !w.hideInLibrary).map(w => `
+  return libraryList().map(w => `
     <button class="lib-card" onclick="openWorkout('${w.id}')">
       ${ico(w.icon)}
       <span class="lib-name">${w.name}</span>
@@ -2655,7 +3231,7 @@ function renderOutLogHistory() {
 
 function renderRuck() {
   const list = document.getElementById('ruck-list');
-  list.innerHTML = RUCK_DATA.filter(r => weekRange(r.from, r.to)).map(r => `
+  list.innerHTML = RUCK_DATA.filter(r => weekRange(r.from, r.to)).map(fitRuck).map(r => `
     <div class="ruck-card">
       <div class="ruck-week-badge">${weekRange(r.from, r.to)}${r.tag ? ` (${r.tag})` : ''}</div>
       <div class="ruck-spec">${r.spec}</div>
@@ -2665,10 +3241,10 @@ function renderRuck() {
 }
 
 const PHASES = [
-  { name: 'Base', from: 1, to: 6, text: 'Establish the pattern. Step-ups, balance and leg blasters start early, and rucks build from 25 toward 35 lb. Ends with an easy week when there’s time.' },
-  { name: 'Build', from: 7, to: 12, text: 'A heavier pack, plus intervals, hill sprints and bag day as the weeks allow. Pack weight climbs from 35 lb.' },
-  { name: 'Hunt Specific', from: 13, to: 17, text: 'Long rucks at 50 lb with vertical, a ruck-then-shoot day and back-to-back rucks, then an easier week if your plan has room.' },
-  { name: 'Taper', from: 18, to: 21, text: 'Volume drops, intensity stays sharp, archery stays regular. Arrive at opening day fresh, not carrying fatigue.' },
+  { name: 'Base', from: 1, to: 6, fit: 'Build the habit. Learn the lifts, get used to your boots and pack, and add a little weight every week or two. Ends with an easy week when there’s time.', text: 'Establish the pattern. Step-ups, balance and Downhill Legs start early, and rucks build from 25 toward 35 lb. Ends with an easy week when there’s time.' },
+  { name: 'Build', from: 7, to: 12, fit: 'A heavier pack, longer step-ups and harder cardio. This is where most of your strength comes from.', text: 'A heavier pack, plus intervals, hill sprints and bag day as the weeks allow. Pack weight climbs from 35 lb.' },
+  { name: 'Hunt Specific', from: 13, to: 17, fit: 'Train the way you’ll hunt: long hikes with your heaviest pack, then an easier week if your plan has room.', text: 'Long rucks at 50 lb with vertical, a ruck-then-shoot day and back-to-back rucks, then an easier week if your plan has room.' },
+  { name: 'Taper', from: 18, to: 21, fit: 'Do less so you show up fresh. Short sessions, light packs, and practice with what you’ll carry.', text: 'Volume drops, intensity stays sharp, archery stays regular. Arrive at opening day fresh, not carrying fatigue.' },
 ];
 // Where weeks from-to of the full schedule land in this hunter's plan, such as "Weeks 1–4"
 function weekRange(from, to) {
@@ -2680,6 +3256,9 @@ function weekRange(from, to) {
 }
 
 function renderStats() {
+  document.getElementById('setup-card').innerHTML = setupCard();
+  document.getElementById('lift-list').innerHTML = liftsHTML();
+  document.getElementById('backup-note').textContent = state.lastBackup ? `Last saved ${shortDate(parseISODate(state.lastBackup))}.` : 'You haven’t saved one yet.';
   const completed = getCompletedCount();
   const totalDays = getDaysToHunt();
   const plan = activePlan();
@@ -2718,7 +3297,7 @@ function renderStats() {
       </div>`).join('');
   } else document.getElementById('phase-breakdown').innerHTML = PHASES.map(p => {
     const weeks = weekRange(p.from, p.to);
-    return weeks ? `<div class="phase-card-stat"><div class="phase-weeks">${weeks}</div><h3>${p.name}</h3><p>${p.text}</p></div>` : '';
+    return weeks ? `<div class="phase-card-stat"><div class="phase-weeks">${weeks}</div><h3>${p.name}</h3><p>${state.profile ? p.fit : p.text}</p></div>` : '';
   }).join('');
   // Streak — last 21 days
   const today = new Date();
@@ -2744,7 +3323,7 @@ function doneLabel(isDone) { return isDone ? `${ico('check')}Completed` : 'Mark 
 
 // One workout block, used on the workout screen and inside an open day.
 // "5–6 reps — dead hang every rep" shows the reps on their own line.
-function blockHTML(block) {
+function blockHTML(block, live) {
   return `<div class="block">
     <div class="block-label"><span>${block.label}</span>${block.time ? `<span class="block-time">${block.time}</span>` : ''}</div>
     <h3 class="block-title">${block.title}</h3>
@@ -2752,12 +3331,15 @@ function blockHTML(block) {
       const cut = ex.detail.indexOf(' — ');
       const lead = cut > 0 && cut <= 40 ? ex.detail.slice(0, cut) : '';
       const rest = lead ? ex.detail.slice(cut + 3) : ex.detail;
+      const log = live && !/^warm/i.test(block.label) && canLog(ex), swap = live && ex.slot && (ex.swapped || swapOptions(ex).length), id = log || swap ? trackEx(ex) : 0;
       return `<div class="ex-row">
         <span class="ex-equip">${ex.equip}</span>
         <div class="ex-name">${ex.name}</div>
         ${lead ? `<div class="ex-lead">${lead}</div>` : ''}
         <div class="ex-detail">${rest.charAt(0).toUpperCase() + rest.slice(1)}</div>
         ${ex.note ? `<div class="ex-note">${ex.note}</div>` : ''}
+        ${id ? `<div class="ex-acts">${log ? `<button class="ex-act" id="log-btn-${id}" aria-expanded="false" onclick="toggleLog(${id})">Log sets</button>` : ''}${swap ? `<button class="ex-act" aria-label="Swap ${ex.title}" onclick="openSwap(${id})">Swap</button>` : ''}</div>` : ''}
+        ${log ? `<div id="log-${id}">${logBoxHTML(id)}</div>` : ''}
       </div>`;
     }).join('')}
   </div>`;
@@ -2777,7 +3359,7 @@ function openWorkout(workoutId, context) {
   // Determine workout category for log panel type
   const LOG_TYPE = (() => {
     if (['archery'].includes(workoutId)) return 'archery';
-    if (['easyrun','temporun','intervalrun','longrun','hillsprints','sprintday','zone2','kb_run','kb_hike','kb_long_ruck','kb_mile'].includes(workoutId)) return 'endurance';
+    if (['easyrun','temporun','intervalrun','longrun','hillsprints','sprintday','zone2','rifle','kb_run','kb_hike','kb_long_ruck'].includes(workoutId)) return 'endurance';
     if (['stepups','legblaster','kb_ruck_stepups'].includes(workoutId)) return 'strength-cardio';
     return 'strength';
   })();
@@ -2842,7 +3424,7 @@ function openWorkout(workoutId, context) {
   const html = `
     <h1 class="workout-name">${w.name}</h1>
     <p class="workout-meta">${w.meta}</p>
-    ${w.blocks.map(b => `<div class="block-card">${blockHTML(b)}</div>`).join('')}
+    <div id="workout-blocks"></div>
     <div class="rest-timer-bar" id="rest-timer-bar">
       <div class="rest-timer-label">Rest</div>
       <div class="rest-timer-btns">
@@ -2860,12 +3442,14 @@ function openWorkout(workoutId, context) {
     ${metricSection}
     <div class="log-section">
       <label class="log-section-title" for="session-notes-input">Notes</label>
-      <textarea class="session-notes-input" id="session-notes-input" placeholder="Weights used, conditions, anything that hurt">${escapeHTML(savedNote)}</textarea>
+      <textarea class="session-notes-input" id="session-notes-input" placeholder="How it went, conditions, anything that hurt">${escapeHTML(savedNote)}</textarea>
     </div>
     <button class="btn-main done-btn ${isDone ? 'completed' : ''}" id="main-done-btn" onclick="toggleWorkoutDone()">${doneLabel(isDone)}</button>
   `;
 
   document.getElementById('workout-content').innerHTML = html;
+  openLogs = new Set();
+  renderWorkoutBlocks();
   document.getElementById('workout-screen').style.display = 'flex';
   document.getElementById('workout-screen').classList.add('active');
   document.getElementById('app').style.display = 'none';
@@ -3148,7 +3732,7 @@ function renderDayDetail(week, i, dayType, plan) {
   const isDone = state.completedDays[planKey(plan, week.week, dayKey)];
   const args = `${week.week}, '${dayKey}', '${dayType}', '${plan}'`;
   return `<div class="day-detail" onclick="event.stopPropagation()">
-    ${w.blocks.map(blockHTML).join('')}
+    ${workoutBlocks(dayType, planKey(plan, week.week, dayKey)).map(b => blockHTML(b)).join('')}
     <div class="day-detail-actions">
       <button class="day-detail-btn ${isDone ? 'done' : ''}" onclick="event.stopPropagation(); toggleDayDone(${args})">${doneLabel(isDone)}</button>
       <button class="day-detail-btn ghost" onclick="event.stopPropagation(); openWorkout('${dayType}', '${planKey(plan, week.week, dayKey)}')">Log and timer</button>
@@ -3251,7 +3835,7 @@ function openSubstituteSheet(weekNum, dayKey, defaultType, contextKey) {
   document.getElementById('sheet-title').textContent = dayLabel;
   document.getElementById('sheet-sub').textContent = 'Pick a workout';
 
-  let optHtml = Object.values(WORKOUTS).map(w => `
+  let optHtml = (state.profile ? libraryList() : Object.values(WORKOUTS)).map(w => `
     <button class="sheet-option" onclick="closeSheet(); openWorkout('${w.id}', '${contextKey}')">
       ${ico(w.icon)}
       <div class="sheet-opt-info">
@@ -3285,7 +3869,7 @@ function openFreeDay(dayKey) {
   document.getElementById('sheet-title').textContent = dayLabel;
   document.getElementById('sheet-sub').textContent = 'Pick a workout, or mark the day done';
 
-  let optHtml = Object.values(WORKOUTS).map(w => `
+  let optHtml = (state.profile ? libraryList() : Object.values(WORKOUTS)).map(w => `
     <button class="sheet-option" onclick="closeSheet(); openWorkout('${w.id}', '${contextKey}')">
       ${ico(w.icon)}
       <div class="sheet-opt-info">
@@ -3391,6 +3975,403 @@ function refreshCurrentTab() {
 }
 
 // ═══════════════════════════════════════════════
+// SETUP: hunt, week, gear, starting point
+// ═══════════════════════════════════════════════
+// What someone gets if they skip setup: four days, no gear, starting light
+const DEFAULT_PROFILE = { species: 'elk', weapon: '', days: 4, longDay: 'sat', gear: [], pushups: 1, pullups: 1, pack: 1, sore: [] };
+const SETUP_CHOICES = {
+  species: [['elk', 'Elk or other large game'], ['deer', 'Deer']],
+  weapon: [['bow', 'Bow'], ['rifle', 'Rifle'], ['muzzleloader', 'Muzzleloader']],
+  days: [[3, '3 days'], [4, '4 days'], [5, '5 days'], [6, '6 days']],
+  longDay: [['sat', 'Saturday'], ['sun', 'Sunday']],
+  pushups: [[1, 'Under 10'], [2, '10 to 30'], [3, 'Over 30']],
+  pullups: [[1, 'None yet'], [2, '1 to 7'], [3, '8 or more']],
+  pack: [[1, 'Under 20 lb, or never tried'], [2, '20 to 35 lb'], [3, 'Over 35 lb']],
+  sore: [['knees', 'Knees'], ['back', 'Back'], ['shoulders', 'Shoulders']],
+};
+// Checks every field, works out levels, and drops anything unknown (backups come through here too)
+function cleanProfile(raw) {
+  if (!raw || typeof raw !== 'object') return null;
+  const p = { ...DEFAULT_PROFILE };
+  ['species', 'weapon', 'days', 'longDay', 'pushups', 'pullups', 'pack'].forEach(k => {
+    if (SETUP_CHOICES[k].some(([v]) => v === raw[k])) p[k] = raw[k];
+  });
+  const list = (v, allowed) => Array.isArray(v) ? allowed.filter(k => v.includes(k)) : [];
+  p.gear = list(raw.gear, GEAR.map(g => g[0]));
+  if (p.gear.includes('kb2') && !p.gear.includes('kb')) p.gear.push('kb');
+  p.sore = list(raw.sore, SETUP_CHOICES.sore.map(s => s[0]));
+  p.level = { push: p.pushups, pull: p.pullups, pack: p.pack, legs: Math.min(p.pushups, p.pullups, p.pack) };
+  return p;
+}
+
+const SETUP_STEPS = 4;
+let setupAt = 1, setupFirst = false, setupDraft = null;
+function openSetup(first = false) {
+  setupFirst = first;
+  setupDraft = JSON.parse(JSON.stringify(state.profile || DEFAULT_PROFILE));
+  setupAt = 1;
+  renderSetup();
+  document.getElementById('setup').classList.add('open');
+}
+function closeSetup() { document.getElementById('setup').classList.remove('open'); }
+function pickSetup(field, i) { setupDraft[field] = SETUP_CHOICES[field][i][0]; renderSetup(true); }
+function toggleSetup(field, value) {
+  const list = setupDraft[field], at = list.indexOf(value);
+  if (at >= 0) list.splice(at, 1); else list.push(value);
+  // Two matching bells means you have one, and no bell means no pair
+  if (value === 'kb2' && at < 0 && !list.includes('kb')) list.push('kb');
+  if (value === 'kb' && at >= 0) setupDraft[field] = list.filter(v => v !== 'kb2');
+  renderSetup(true);
+}
+function setupStep(n) {
+  if (n > SETUP_STEPS) { saveSetup(); return; }
+  if (n < 1) { closeSetup(); return; }
+  setupAt = n;
+  renderSetup();
+}
+function renderSetup(keepScroll) {
+  const el = document.getElementById('setup'), d = setupDraft, top = keepScroll ? el.scrollTop : 0;
+  const focus = keepScroll && document.activeElement && document.activeElement.id;
+  const pills = (field, title, hint = '') => `<fieldset class="set-group"><legend>${title}</legend>${hint ? `<p class="set-hint">${hint}</p>` : ''}
+    <div class="pills">${SETUP_CHOICES[field].map(([v, t], i) => `<button class="pill ${d[field] === v ? 'active' : ''}" id="set-${field}-${i}" aria-pressed="${d[field] === v}" onclick="pickSetup('${field}', ${i})">${t}</button>`).join('')}</div></fieldset>`;
+  const pages = {
+    1: ['Your hunt', 'We’ll match your shooting practice and pack weights to it.',
+      pills('species', 'What are you after?') + pills('weapon', 'What do you carry?')],
+    2: ['Your week', 'Pick what you can do most weeks, not your best week.',
+      pills('days', 'How many days can you train?') + pills('longDay', 'Best day for a long hike?')],
+    3: ['Your gear', 'Tap everything you can use. No gear is fine too. You’ll need a sturdy backpack and a stair or low bench.',
+      `<div class="gear-grid">${GEAR.map(([k, t, i]) => `<button class="gear ${d.gear.includes(k) ? 'active' : ''}" id="gear-${k}" aria-pressed="${d.gear.includes(k)}" onclick="toggleSetup('gear', '${k}')">${ico(d.gear.includes(k) ? 'check' : i)}<span>${t}</span></button>`).join('')}</div>`],
+    4: ['Where you’re starting', 'Your best guess is fine. If you’re not sure, pick the lower one.',
+      pills('pushups', 'Push-ups in a row') + pills('pullups', 'Pull-ups in a row') + pills('pack', 'Weight you could carry for 3 miles')
+      + `<fieldset class="set-group"><legend>Anything sore or injured?</legend><p class="set-hint">We’ll leave out the moves that are hardest on it. We can’t treat an injury, so see a doctor or physical therapist for pain.</p>
+        <div class="pills">${SETUP_CHOICES.sore.map(([v, t], i) => `<button class="pill ${d.sore.includes(v) ? 'active' : ''}" id="set-sore-${i}" aria-pressed="${d.sore.includes(v)}" onclick="toggleSetup('sore', '${v}')">${t}</button>`).join('')}</div></fieldset>`],
+  };
+  const [title, sub, body] = pages[setupAt];
+  el.innerHTML = `<div class="page">
+    <div class="page-top">${setupAt > 1 || !setupFirst ? `<button class="round-btn" aria-label="Back" onclick="setupStep(${setupAt - 1})">${ico('back')}</button>` : '<span></span>'}
+      <span class="page-step">Step ${setupAt} of ${SETUP_STEPS}</span>
+      <button class="wel-skip" onclick="${setupFirst ? 'skipSetup()' : 'closeSetup()'}">${setupFirst ? 'Skip' : 'Cancel'}</button></div>
+    <div class="page-body"><h1>${title}</h1><p class="page-sub">${sub}</p>${body}</div>
+    <div class="page-foot"><button class="btn-main" onclick="setupStep(${setupAt + 1})">${setupAt < SETUP_STEPS ? 'Next' : setupFirst ? 'Build my plan' : 'Save'}</button></div></div>`;
+  el.scrollTop = top;
+  if (focus) { const b = document.getElementById(focus); if (b) b.focus({ preventScroll: true }); }
+}
+function applyProfile(profile) {
+  if (!state.profile && !setupFirst) state.hadOriginal = true;
+  state.profile = profile;
+  if (profile) {
+    // Forget swaps that no longer suit the gear or sore spots
+    Object.keys(state.swaps).forEach(k => {
+      const rung = Object.values(LADDERS).flatMap(l => l.rungs).find(r => r.n === state.swaps[k]);
+      if (!rung || !swapSuits(rung, profile)) delete state.swaps[k];
+    });
+  }
+  delete state.setupPending;
+  saveState();
+  openDays.clear();
+  renderMainLibrary();
+  refreshCurrentTab();
+  if (currentTab === 'ruck') renderRuck();
+}
+function saveSetup() { applyProfile(cleanProfile(setupDraft)); closeSetup(); checkAgreement(); }
+function skipSetup() { applyProfile(cleanProfile(DEFAULT_PROFILE)); closeSetup(); checkAgreement(); }
+function useOriginalPlan() { applyProfile(null); renderStats(); }
+
+function setupCard() {
+  const p = state.profile;
+  if (!p) return `<div class="phase-card-stat"><h3>The original plan</h3><p>This plan expects kettlebells, a sandbag, a pull-up and dip station, and six days most weeks. Answer a few questions and it will fit your own gear and days.</p>
+    <button class="btn-line" onclick="openSetup()">Fit it to me</button></div>`;
+  const say = (field, v) => SETUP_CHOICES[field].find(o => o[0] === v)[1];
+  const rows = [['Hunt', [p.species === 'deer' ? 'Deer' : 'Elk or other large game', p.weapon && say('weapon', p.weapon).toLowerCase()].filter(Boolean).join(', ')],
+    ['Week', `${p.days} days, long hike on ${say('longDay', p.longDay)}`],
+    ['Gear', p.gear.length ? GEAR.filter(g => p.gear.includes(g[0])).map((g, i) => i ? g[1].charAt(0).toLowerCase() + g[1].slice(1) : g[1]).join(', ') : 'Backpack only'],
+    ['Start', `Push-ups: ${say('pushups', p.pushups).toLowerCase()}. Pull-ups: ${say('pullups', p.pullups).toLowerCase()}. Pack: ${say('pack', p.pack).toLowerCase()}`],
+    ...(p.sore.length ? [['Going easy on', p.sore.join(', ').replace(/^./, c => c.toUpperCase())]] : [])];
+  return `<div class="phase-card-stat">${rows.map(([a, b]) => `<div class="set-row"><span>${a}</span><strong>${b}</strong></div>`).join('')}
+    <button class="btn-line" onclick="openSetup()">Change my setup</button>
+    ${state.hadOriginal ? `<button class="btn-text" onclick="useOriginalPlan()">Go back to the original plan</button>` : ''}</div>`;
+}
+
+// ═══════════════════════════════════════════════
+// SWAPS + SET LOGGING
+// ═══════════════════════════════════════════════
+function swapSuits(rung, p) {
+  return !p || (hasGear(rung, p.gear) && !(rung.x || []).some(s => p.sore.includes(s)) && (!rung.only || rung.only.some(s => p.sore.includes(s))));
+}
+let shownEx = {};   // the exercises on screen, so buttons can point to one by number
+let shownCount = 0;
+function trackEx(ex) { const id = ++shownCount; shownEx[id] = ex; return id; }
+function swapOptions(ex) { const p = state.profile; return LADDERS[ex.slot].rungs.filter(r => r.n !== ex.title && swapSuits(r, p) && !(r.only && !p)); }
+function openSwap(id) {
+  const ex = shownEx[id], ladder = LADDERS[ex.slot], p = state.profile, options = swapOptions(ex);
+  document.getElementById('sheet-title').textContent = 'Swap exercise';
+  document.getElementById('sheet-sub').textContent = `In place of ${ex.title}. It changes everywhere this exercise shows up.`;
+  document.getElementById('sheet-options').innerHTML = (state.swaps[ex.key] ? `<button class="sheet-option" onclick="setSwap(${id}, -1)">${ico('back')}<div class="sheet-opt-info"><div class="sheet-opt-name">Go back to the plan’s pick</div></div></button>` : '')
+    + options.map(r => {
+      const harder = p && r.l > p.level[ladder.area];
+      return `<button class="sheet-option" onclick="setSwap(${id}, ${ladder.rungs.indexOf(r)})"><div class="sheet-opt-info"><div class="sheet-opt-name">${r.n}</div><div class="sheet-opt-meta">${rungGear(r)}${harder ? '. Harder than your level, so go easy' : ''}</div></div></button>`;
+    }).join('');
+  document.getElementById('day-sheet').classList.add('open');
+}
+function setSwap(id, i) {
+  const ex = shownEx[id];
+  if (i < 0) delete state.swaps[ex.key]; else state.swaps[ex.key] = LADDERS[ex.slot].rungs[i].n;
+  saveState();
+  closeSheet();
+  if (document.getElementById('workout-screen').classList.contains('active')) renderWorkoutBlocks(); else rerenderPlan(activePlan());
+}
+
+// state.lifts[exercise] = [{ k: session, d: date, s: [[lb, reps], ...] }], newest first
+function canLog(ex) { return ex.slot ? !!LADDERS[ex.slot].log : /KB|DB|Dumbbell|Sandbag|Bag|Barbell/.test(ex.equip); }
+function liftsFor(name) { return Object.prototype.hasOwnProperty.call(state.lifts, name) ? state.lifts[name] : []; }
+function setsText(sets) {
+  // 35 lb × 8, 8, 6 · 45 lb × 5
+  const groups = [];
+  sets.forEach(([w, r]) => { const g = groups[groups.length - 1]; if (g && g[0] === w) g[1].push(r); else groups.push([w, [r]]); });
+  return groups.map(([w, r]) => w ? `${w} lb × ${r.join(', ')}` : `${r.join(', ')} reps`).join(' · ');
+}
+// Two sessions running with 3 or more reps left at the same weight: time to go up
+function goUp(name) {
+  const past = liftsFor(name).filter(e => e.k !== currentWorkoutContext).slice(0, 2);
+  if (past.length < 2) return '';
+  const top = e => Math.max(...e.s.map(s => s[0]));
+  const easy = e => { const log = state.sessionLogs[e.k]; return log && log.rir >= 3; };
+  if (!past.every(easy) || top(past[0]) !== top(past[1])) return '';
+  return top(past[0]) ? 'That looked easy twice in a row. If nothing hurts, go up one size, or about 5 lb.' : 'That looked easy twice in a row. If nothing hurts, add a few reps or swap to a harder version.';
+}
+let openLogs = new Set();
+function toggleLog(id) { const n = shownEx[id].title; if (openLogs.has(n)) openLogs.delete(n); else openLogs.add(n); renderLogBox(id); }
+function renderLogBox(id) {
+  const box = document.getElementById('log-' + id), btn = document.getElementById('log-btn-' + id);
+  box.innerHTML = logBoxHTML(id);
+  const on = openLogs.has(shownEx[id].title);
+  btn.textContent = on ? 'Close' : 'Log sets';
+  btn.setAttribute('aria-expanded', on);
+}
+function logBoxHTML(id) {
+  const name = shownEx[id].title, all = liftsFor(name);
+  const now = all.find(e => e.k === currentWorkoutContext), last = all.find(e => e.k !== currentWorkoutContext);
+  const tip = goUp(name), on = openLogs.has(name);
+  const fill = now ? now.s[now.s.length - 1] : last ? last.s[0] : null;
+  return `${last ? `<div class="set-last">Last time: ${setsText(last.s)}</div>` : ''}${tip ? `<div class="set-tip">${tip}</div>` : ''}
+    ${now ? `<div class="set-chips">${now.s.map((s, i) => `<button class="set-chip" aria-label="Remove set ${i + 1}, ${setsText([s])}" onclick="removeSet(${id}, ${i})">${setsText([s])}${ico('close')}</button>`).join('')}</div>` : ''}
+    ${on ? `<div class="set-form"><label>Weight, lb<input type="number" inputmode="decimal" min="0" max="999" id="set-w-${id}" value="${fill && fill[0] ? fill[0] : ''}" placeholder="0"></label>
+      <label>Reps<input type="number" inputmode="numeric" min="1" max="999" id="set-r-${id}" value="${fill ? fill[1] : ''}" placeholder="8"></label>
+      <button class="set-add" onclick="addSet(${id})">Save set</button></div>` : ''}`;
+}
+function addSet(id) {
+  const w = parseFloat(document.getElementById('set-w-' + id).value) || 0, input = document.getElementById('set-r-' + id);
+  const r = Math.round(parseFloat(input.value) || 0);
+  if (r < 1 || r > 999 || w < 0 || w > 999) { input.focus(); return; }
+  const name = shownEx[id].title, list = liftsFor(name).slice();
+  let now = list.find(e => e.k === currentWorkoutContext);
+  if (!now) { now = { k: currentWorkoutContext, d: todayISO(), s: [] }; list.unshift(now); }
+  if (now.s.length < 20) now.s.push([Math.round(w * 10) / 10, r]);
+  state.lifts[name] = list.slice(0, 40);
+  saveState();
+  renderLogBox(id);
+}
+function removeSet(id, i) {
+  const name = shownEx[id].title, now = liftsFor(name).find(e => e.k === currentWorkoutContext);
+  if (!now) return;
+  now.s.splice(i, 1);
+  if (!now.s.length) state.lifts[name] = liftsFor(name).filter(e => e !== now);
+  if (!state.lifts[name].length) delete state.lifts[name];
+  saveState();
+  renderLogBox(id);
+}
+function renderWorkoutBlocks() {
+  shownEx = {};
+  const tip = sessionTip(currentWorkoutId);
+  document.getElementById('workout-blocks').innerHTML = (tip ? `<div class="tip">${tip}</div>` : '')
+    + workoutBlocks(currentWorkoutId, currentWorkoutContext).map(b => `<div class="block-card">${blockHTML(b, true)}</div>`).join('');
+}
+function liftsHTML() {
+  const list = Object.entries(state.lifts).filter(([, e]) => e.length).sort((a, b) => b[1][0].d < a[1][0].d ? -1 : 1).slice(0, 8);
+  if (!list.length) return '<div class="empty">Tap Log sets in any workout and your weights show up here.</div>';
+  return `<div class="phase-card-stat">${list.map(([name, e]) => `<div class="set-row"><span>${escapeHTML(name)}</span><strong>${setsText(e[0].s)}</strong></div>`).join('')}</div>`;
+}
+
+// ═══════════════════════════════════════════════
+// BACKUP
+// ═══════════════════════════════════════════════
+async function saveBackup() {
+  const name = `hunt-training-backup-${todayISO()}.json`;
+  const text = JSON.stringify({ app: 'hunt-prep', version: 1, saved: todayISO(), state });
+  const done = () => { state.lastBackup = todayISO(); saveState(); renderStats(); };
+  // Phones get the share sheet (Files, email, AirDrop); everything else downloads
+  try {
+    const file = new File([text], name, { type: 'application/json' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file] }); done(); return; }
+  } catch (e) { if (e && e.name === 'AbortError') return; }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
+  a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+  done();
+}
+// A backup is a file from outside, so nothing in it is used until it has been checked field by field
+function cleanBackup(raw) {
+  const s = raw && raw.app === 'hunt-prep' && raw.state;
+  if (!s || typeof s !== 'object' || Array.isArray(s)) return null;
+  const obj = v => v && typeof v === 'object' && !Array.isArray(v) ? Object.entries(v) : [];
+  const day = v => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) && isoDate(parseISODate(v)) === v;
+  const slot = k => /^(?:(?:w|kb)\d{1,3}-(?:mon|tue|wed|thu|fri|sat|sun)|free-\d{4}-\d{2}-\d{2}-(?:mon|tue|wed|thu|fri|sat|sun)|daily-\d{4}-\d{2}-\d{2})$/.test(k);
+  const own = (o, k) => typeof k === 'string' && Object.prototype.hasOwnProperty.call(o, k);
+  const num = (v, lo, hi) => typeof v === 'number' && isFinite(v) ? Math.min(hi, Math.max(lo, v)) : null;
+  const exName = k => /^[A-Za-z0-9 ,.'’()+\/×&″°–—-]{1,80}$/.test(k);
+  const rungs = Object.values(LADDERS).flatMap(l => l.rungs.map(r => r.n));
+  const out = freshState();
+  if (['guided', 'free', 'kb'].includes(s.mode)) out.mode = s.mode;
+  if (['free', 'kb'].includes(s.freeMode)) out.freeMode = s.freeMode;
+  if (s.kbSeen === true) out.kbSeen = true;
+  if (s.hadOriginal === true) out.hadOriginal = true;
+  ['huntDate', 'planStart', 'kbStart', 'startDate', 'lastBackup'].forEach(k => { if (day(s[k])) out[k] = s[k]; });
+  obj(s.completedDays).forEach(([k, v]) => {
+    v = own(KB_RENAMED, v) ? KB_RENAMED[v] : v;
+    if (slot(k) && (v === true || own(WORKOUTS, v) || own(DAY_TYPE_MAP, v))) out.completedDays[k] = v;
+  });
+  obj(s.completedAt).forEach(([k, v]) => { if (own(out.completedDays, k) && day(v)) out.completedAt[k] = v; });
+  obj(s.sessionNotes).forEach(([k, v]) => { if (slot(k) && typeof v === 'string') out.sessionNotes[k] = v.slice(0, 5000); });
+  obj(s.sessionLogs).forEach(([k, v]) => {
+    if (!slot(k) || !v || typeof v !== 'object') return;
+    const id = own(KB_RENAMED, v.workoutId) ? KB_RENAMED[v.workoutId] : v.workoutId;
+    if (!own(WORKOUTS, id)) return;
+    const log = { workoutId: id, note: typeof v.note === 'string' ? v.note.slice(0, 5000) : '' };
+    [['readiness', 0, 5, 0], ['rir', 0, 5, 2], ['rpe', 1, 10, 5], ['arrows', 0, 9999, 0], ['hits', 0, 9999, 0]].forEach(([f, lo, hi, d]) => { const n = num(v[f], lo, hi); log[f] = n === null ? d : Math.round(n); });
+    log.ts = num(v.ts, 0, 4e12) || 0;
+    out.sessionLogs[k] = log;
+  });
+  (Array.isArray(s.outLogs) ? s.outLogs : []).slice(0, 5000).forEach(e => {
+    if (!e || !['ruck', 'run'].includes(e.type) || typeof e.date !== 'string' || isNaN(Date.parse(e.date))) return;
+    const row = { type: e.type, date: new Date(e.date).toISOString() };
+    ['packLb', 'distMi', 'elevFt', 'durMin', 'rpe', 'loadVert'].forEach(f => { const n = num(e[f], 0, 1e8); if (n !== null) row[f] = n; });
+    if (typeof e.pace === 'string' && /^\d{1,3}:\d{2}$/.test(e.pace)) row.pace = e.pace;
+    out.outLogs.push(row);
+  });
+  obj(s.lifts).forEach(([name, list]) => {
+    if (!exName(name) || !Array.isArray(list)) return;
+    const good = list.slice(0, 40).filter(e => e && typeof e.k === 'string' && slot(e.k) && day(e.d) && Array.isArray(e.s)).map(e => ({ k: e.k, d: e.d,
+      s: e.s.slice(0, 20).filter(x => Array.isArray(x) && num(x[0], 0, 999) !== null && num(x[1], 1, 999) !== null).map(x => [num(x[0], 0, 999), Math.round(num(x[1], 1, 999))]) })).filter(e => e.s.length);
+    if (good.length) out.lifts[name] = good;
+  });
+  obj(s.swaps).forEach(([k, v]) => { if (exName(k) && rungs.includes(v)) out.swaps[k] = v; });
+  out.profile = cleanProfile(s.profile);
+  return out;
+}
+let pendingRestore = null;
+function readBackup(input) {
+  const file = input.files[0];
+  input.value = '';
+  if (!file) return;
+  const fail = () => showSheet('That file didn’t work', 'Pick the backup file you saved from this app. Its name starts with hunt-training-backup. Nothing on this phone has changed.', '');
+  if (file.size > 10e6) { fail(); return; }
+  file.text().then(text => {
+    pendingRestore = cleanBackup(JSON.parse(text));
+    if (!pendingRestore) { fail(); return; }
+    const n = Object.keys(pendingRestore.completedDays).length, saved = JSON.parse(text).saved;
+    const when = typeof saved === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(saved) ? ` from ${parseISODate(saved).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}` : '';
+    showSheet('Restore this backup?', `It has ${n} finished day${n === 1 ? '' : 's'}${when}. It replaces everything in the app on this phone, and you can’t undo that.`,
+      '<button class="btn-main" onclick="applyRestore()">Replace what’s here</button><button class="btn-text" onclick="closeSheet()">Keep what I have</button>');
+  }).catch(fail);
+}
+function applyRestore() {
+  if (!pendingRestore) return;
+  state = { ...pendingRestore, agreed: state.agreed };
+  pendingRestore = null;
+  if (!state.huntDate) state.huntDate = defaultHuntDate();
+  if (!state.startDate) state.startDate = todayISO();
+  saveState();
+  closeSheet();
+  openWeeks.clear(); openDays.clear();
+  renderMainLibrary();
+  applyModeUI(state.mode);
+  showTab('schedule');
+}
+function showSheet(title, sub, body) {
+  document.getElementById('sheet-title').textContent = title;
+  document.getElementById('sheet-sub').textContent = sub;
+  document.getElementById('sheet-options').innerHTML = body;
+  document.getElementById('day-sheet').classList.add('open');
+}
+function askErase() {
+  showSheet('Erase everything?', 'This deletes your plan, workouts, notes and journal from this phone. You can’t undo it. Save a backup first if you might want them.',
+    '<button class="btn-main" onclick="eraseAll()">Erase everything</button><button class="btn-text" onclick="closeSheet()">Keep my data</button>');
+}
+function eraseAll() { try { localStorage.removeItem('huntprep_state'); } catch (e) {} location.reload(); }
+
+// ═══════════════════════════════════════════════
+// AGREEMENT, PRIVACY, SOURCES
+// Have a lawyer review the wording before the app is sold or shared widely.
+// Raise AGREEMENT_VERSION when it changes, and everyone is asked again.
+// ═══════════════════════════════════════════════
+const AGREEMENT_VERSION = 1;
+const APP_OWNER = 'the people who make and run this app';
+const DOCS = {
+  agreement: { title: 'Agreement and waiver', html: `
+    <p><b>Please read this. It limits your right to sue.</b> “We” and “us” mean ${APP_OWNER}. By tapping Agree, you accept all of it.</p>
+    <h3>This isn’t medical advice</h3>
+    <p>The app gives general fitness information. We aren’t your doctor, physical therapist or personal trainer, and nobody here has examined you. Talk with a doctor before you start, above all if you are pregnant, have been inactive, take medicine, or have a heart, lung, blood pressure, joint or other health problem.</p>
+    <h3>When to stop</h3>
+    <p>Stop right away if you have chest pain or pressure, trouble breathing, fainting, dizziness, an uneven heartbeat, or sharp or sudden pain. Call 911 or your local emergency number if it could be an emergency.</p>
+    <h3>The risks</h3>
+    <p>Lifting, carrying a heavy pack, running, jumping, hiking in rough country and practicing with a bow or firearm are dangerous. They can cause muscle, joint, bone, back and head injuries, heat or cold illness, heart attack, permanent disability and death. Mistakes in the app, including mistakes caused by our carelessness, could add to those risks.</p>
+    <h3>You accept those risks</h3>
+    <p>You choose to train, and you choose which exercises, weights, places and gear are safe for you. You are responsible for learning proper form, checking your gear and training within your limits. The app’s suggestions come from simple rules and your own answers, and they can be wrong for you.</p>
+    <h3>Bows and firearms</h3>
+    <p>You are responsible for safe handling and for following the law and the maker’s instructions. Treat every firearm as loaded, keep ammunition out of the room when you practice, and never draw or release a bow without a safe backstop.</p>
+    <h3>Release</h3>
+    <p>As far as the law allows, you give up any claim against us for injury, death, or loss that comes from using the app or doing the training in it, <b>including claims that we were negligent</b>. This also applies to your family, heirs and anyone acting for you. It does not cover harm we cause on purpose, gross negligence, or anything else the law says can’t be waived.</p>
+    <h3>No promises</h3>
+    <p>The app comes as it is. We don’t promise results, or that it will always work, be free of mistakes, or keep your data. Save backups.</p>
+    <h3>The rest</h3>
+    <p>You must be 18 or older. Montana law applies. If a court finds part of this can’t be enforced, the rest still counts. If we change this agreement, the app will ask you to agree again.</p>` },
+  privacy: { title: 'Privacy', html: `
+    <p><b>Your training stays on your phone.</b> There’s no account, no ads and no tracking, and we can’t see anything you enter.</p>
+    <h3>What the app keeps</h3>
+    <p>Your hunt date, setup answers (including sore spots), finished workouts, weights, notes, journal entries, and the date you accepted the agreement. They are saved in this browser’s storage on your device.</p>
+    <h3>What leaves your phone</h3>
+    <p>Nothing you enter, unless you save a backup file and send it somewhere. A backup isn’t locked with a password, so keep it somewhere you trust.</p>
+    <h3>Loading the app</h3>
+    <p>The app’s files come from GitHub Pages. Like any website host, GitHub can see your internet address when your phone loads them, and it handles that under its own privacy statement.</p>
+    <h3>Deleting it</h3>
+    <p>Go to Stats and tap Erase everything, or clear this site’s data in your browser. Clearing your browser or deleting the app can erase your training too, so save a backup now and then.</p>
+    <h3>Children</h3>
+    <p>The app is for adults 18 and older.</p>
+    <p>Last updated December 22, 2026.</p>` },
+  sources: { title: 'Sources', html: `
+    <p>Most of this plan comes from common training methods, not studies. We point to research in only two places.</p>
+    <h3>Training with a pack</h3>
+    <p>Knapik and colleagues (2012), <i>Journal of Strength and Conditioning Research</i>. A review of studies on training for carrying loads. Programs that included carrying loads helped most.</p>
+    <h3>Balance work and ankle sprains</h3>
+    <p>Wang and colleagues (2023), <i>Clinical Rehabilitation</i>. A review of 17 studies. Balance training was linked to about 4 in 10 fewer ankle sprains.</p>` },
+};
+function openDoc(name) {
+  const d = DOCS[name], sheet = document.getElementById('doc-sheet');
+  document.getElementById('doc-title').textContent = d.title;
+  document.getElementById('doc-body').innerHTML = d.html;
+  sheet.classList.add('open');
+  sheet.querySelector('.sheet').scrollTop = 0;
+}
+function closeDoc() { document.getElementById('doc-sheet').classList.remove('open'); }
+function hasAgreed() { return !!state.agreed && state.agreed.v === AGREEMENT_VERSION; }
+function checkAgreement() {
+  if (hasAgreed()) return;
+  document.getElementById('agree-box').checked = false;
+  document.getElementById('agree-btn').disabled = true;
+  document.getElementById('agree').classList.add('open');
+  document.getElementById('agree').scrollTop = 0;
+}
+function acceptAgreement() {
+  if (!document.getElementById('agree-box').checked) return;
+  state.agreed = { v: AGREEMENT_VERSION, d: todayISO() };
+  saveState();
+  document.getElementById('agree').classList.remove('open');
+}
+function gate() { if (state.setupPending) openSetup(true); else checkAgreement(); }
+
+// ═══════════════════════════════════════════════
 // INIT
 // ═══════════════════════════════════════════════
 function enterApp() {
@@ -3417,6 +4398,7 @@ function welcomeStep(n) {
   document.getElementById('splash').scrollTop = 0;
 }
 function updateWelcomeCount() {
+  document.getElementById('wel-go').textContent = welcomeFirst ? 'Next' : 'Done';
   const value = document.getElementById('wel-date').value;
   if (!value) return;
   const hunt = parseISODate(value);
@@ -3434,12 +4416,15 @@ function finishWelcome(saveDate) {
   const first = welcomeFirst;
   welcomeFirst = false;
   enterApp();
+  // Until setup is finished, a new user has the lightest plan, never the original one
+  if (first) { state.profile = cleanProfile(DEFAULT_PROFILE); state.setupPending = true; }
   if (saveDate && value) state.huntDate = value;
   if (first) {
     const late = standardStart('guided', getHuntDate()) < startNowDate();
     if (late || (saveDate && welcomeStart === 'now')) state.planStart = isoDate(startNowDate());
   }
   setHuntDate(state.huntDate);
+  gate();
 }
 
 // ── Choosing when the plan starts ──
@@ -3482,6 +4467,8 @@ function setPlanStart(plan, value) {
 }
 function replayWelcome() {
   closeHelp();
+  closeDoc();
+  if (!setupFirst) closeSetup();
   if (document.getElementById('workout-screen').classList.contains('active')) closeWorkout();
   document.getElementById('splash').classList.add('active');
   document.getElementById('splash').style.display = 'flex';
@@ -3507,15 +4494,17 @@ const HELP = {
     ['Guided and Freestyle', 'Guided is your hunt plan. Freestyle lets you build your own week or follow the kettlebell program. The hunt countdown keeps running either way.'],
     ['Rings', 'What you’ve finished this week. 2/4 under Gym means two of four gym workouts are done. Rucks also counts hikes and easy recovery days.'],
     ['Day buttons', 'Tap a day to mark it done. Tap again to undo it. To see the workouts, tap the week to open it, then tap a day’s name.', 'legend'],
-    ['Week streak', 'Weeks in a row with at least four workouts done.'],
+    ['Week streak', 'Weeks in a row with at least four workouts done, or all of them if you train three days.'],
     ['Base, Build, Hunt Specific, Taper', 'The phases of your plan. Base gets you started, Build adds load, Hunt Specific looks like your hunt, and Taper lets you arrive fresh. Deload weeks are easy on purpose.'],
   ] },
   workout: { title: 'Workout help', items: [
+    ['Log sets', 'Type your weight and reps, then tap Save set after each one. Next time, you’ll see what you did. If a weight looks easy twice in a row, the app suggests going up.'],
+    ['Swap', 'Trade an exercise for one that suits you better. It changes everywhere, and you can go back any time.'],
     ['Rest', 'Tap a time to start resting. It beeps and flashes when you’re done. Keep the screen on, because it can’t beep while your phone is locked.'],
     ['How do you feel today?', 'Rate yourself before you start. Over time you’ll see which weeks wore you down.'],
     ['Reps left in the tank', 'How many more good reps you could have done on your hard sets. 0 means nothing left. Coaches call this reps in reserve, or RIR.'],
     ['How hard was it?', 'For runs and rucks. 1 is very easy, 10 is all out. Coaches call this RPE.'],
-    ['Notes', 'Write down the weights you used. They save as you type.'],
+    ['Notes', 'Anything you want to remember. They save as you type.'],
   ] },
   workouts: { title: 'Library help', items: [
     ['Every workout in one place', 'Tap one to see it and log it. It counts as a session for today, but it doesn’t check off a day in your plan.'],
@@ -3527,6 +4516,8 @@ const HELP = {
     ['Zone 2', 'An easy pace where you can still talk. Most of your rucks and runs should feel like this.'],
   ] },
   stats: { title: 'Stats help', items: [
+    ['Your setup', 'Change your gear, days, starting point or sore spots here. Your plan updates right away, and finished workouts stay finished.'],
+    ['Backup', 'Saves everything to one file. Keep it somewhere other than this phone. To move to a new phone, open the app there and tap Restore a backup.'],
     ['Sessions done', 'Every workout you’ve marked complete, in any mode.'],
     ['Of the plan done', 'How far through the weeks you are, not how many workouts you’ve finished.'],
     ['Last 21 days', 'One box for each day, ending today. Gold means you finished something.'],
@@ -3575,6 +4566,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const saved = JSON.parse(localStorage.getItem('huntprep_state') || '{}');
     if (saved.startDate || saved.huntDate) {
       enterApp();
+      gate();
     } else {
       startWelcome(true);
     }
@@ -3588,6 +4580,8 @@ function pushNavState(page) {
 
 window.addEventListener('popstate', (e) => {
   closeHelp();
+  closeDoc();
+  if (!setupFirst) closeSetup();
   if (document.getElementById('workout-screen').classList.contains('active')) {
     closeWorkout();
   } else if (e.state && e.state.page === 'app') {
